@@ -1,0 +1,359 @@
+@import "tailwindcss";
+@import "./prose.css";
+
+/* ------------------------------------------------------------------------
+   Design tokens
+   Light = "paper": warm off-white, ink, a single vermilion signal colour.
+   Dark  = "graphite": near-black with warm ink.
+   Raw values live on :root; Tailwind utilities map to them via @theme inline,
+   so `bg-bg`, `text-ink`, `border-line`, `text-accent-ink` etc. follow the theme.
+   ------------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f5f3ee;
+  --bg-raised: #fbfaf7;
+  --bg-sunken: #ebe8e1;
+  --ink: #17171b;
+  --ink-muted: #4f4f58;
+  --ink-subtle: #62626b;
+  --line: #dcd8cf;
+  --line-strong: #bfbab0;
+
+  /* Accent for graphics/fills; accent-ink is the text-safe (≥4.5:1) variant. */
+  --accent: #e2481b;
+  --accent-ink: #b0350c;
+  --accent-wash: color-mix(in oklab, var(--accent) 10%, transparent);
+
+  /* "Active system" colour used sparingly in diagrams. */
+  --signal: #0e8c7a;
+  --signal-ink: #0a6f61;
+  --signal-wash: color-mix(in oklab, var(--signal) 12%, transparent);
+
+  --focus: #1f56e0;
+  --shadow-color: 30 20 10;
+  --grid-dot: color-mix(in oklab, var(--ink) 13%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1012;
+    --bg-raised: #17181b;
+    --bg-sunken: #0a0b0c;
+    --ink: #ecebe6;
+    --ink-muted: #b0afa8;
+    --ink-subtle: #8f8e88;
+    --line: #26282c;
+    --line-strong: #3b3d42;
+    --accent: #ff6b3d;
+    --accent-ink: #ff8f69;
+    --signal: #3ccfb4;
+    --signal-ink: #5ee0c8;
+    --focus: #8fb0ff;
+    --shadow-color: 0 0 0;
+    --grid-dot: color-mix(in oklab, var(--ink) 11%, transparent);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1012;
+  --bg-raised: #17181b;
+  --bg-sunken: #0a0b0c;
+  --ink: #ecebe6;
+  --ink-muted: #b0afa8;
+  --ink-subtle: #8f8e88;
+  --line: #26282c;
+  --line-strong: #3b3d42;
+  --accent: #ff6b3d;
+  --accent-ink: #ff8f69;
+  --signal: #3ccfb4;
+  --signal-ink: #5ee0c8;
+  --focus: #8fb0ff;
+  --shadow-color: 0 0 0;
+  --grid-dot: color-mix(in oklab, var(--ink) 11%, transparent);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-wash: var(--signal-wash);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+}
+
+/* ------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  hr {
+    border-color: var(--line);
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Components
+   ------------------------------------------------------------------------ */
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .container-site {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .container-site {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Mono label: section indices, metadata, technical annotations. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+
+  .token {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    color: var(--ink-muted);
+    background: var(--bg-raised);
+    white-space: nowrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms var(--ease-out-soft);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--ink) 85%, var(--accent));
+  }
+  .btn-secondary {
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+  }
+
+  .link {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* Arrow that nudges on hover/focus of its parent link. */
+  .arrow {
+    display: inline-block;
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  a:hover .arrow,
+  a:focus-visible .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Engineering-notebook dot grid. Purely decorative. */
+  .dot-grid {
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .panel {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow:
+      0 1px 0 rgb(var(--shadow-color) / 0.03),
+      0 12px 32px -18px rgb(var(--shadow-color) / 0.22);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 500;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Motion — progressive and always optional.
+   ------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Syntax highlighting (Shiki dual themes, keyed to the site theme).
+   ------------------------------------------------------------------------ */
+
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+}
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .astro-code,
+  :root:not([data-theme="light"]) .astro-code span {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
+    font-weight: var(--shiki-dark-font-weight);
+  }
+}

@@ -1,0 +1,51 @@
+---
+title: "Inside Learnly AI: the ingestion and retrieval pipeline"
+description: "How Learnly AI turns lecture files into grounded, retrievable context — and why heavy ingestion had to move off the request path."
+pubDate: 2026-11-01
+tags: ["learnly", "rag", "retrieval", "celery", "fastapi"]
+draft: true
+announce: true
+relatedProjects: ["learnly-ai"]
+---
+
+import { Callout, Flow } from "@/components/mdx";
+
+{/* DRAFT OUTLINE — not published. Fill in with real implementation detail. */}
+
+## The problem
+
+Educators upload long, messy course material: slides, PDFs, lecture notes. Quizzes need to be grounded in _that_ material, not in a model's general knowledge.
+
+## Ingestion
+
+<Flow
+  title="Ingestion pipeline (outline)"
+  steps={[
+    { label: "Upload", detail: "Lecture files via API" },
+    { label: "Queue", detail: "Celery task, Redis broker", active: true },
+    { label: "Parse & chunk", detail: "TODO: strategy" },
+    { label: "Embed & index", detail: "TODO: store" },
+    { label: "Ready", detail: "Status pushed to client" },
+  ]}
+/>
+
+<Callout kind="decision" title="Ingestion off the request path">
+  Processing large lecture files inline blocked other requests under concurrent use. Moving
+  ingestion to Celery workers with Redis as the broker kept the API responsive.
+</Callout>
+
+## Retrieval
+
+TODO
+
+## Generation and grounding
+
+TODO
+
+## Evaluation
+
+TODO
+
+## What I'd do differently
+
+TODO

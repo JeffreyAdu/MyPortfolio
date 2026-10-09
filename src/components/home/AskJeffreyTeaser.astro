@@ -1,0 +1,61 @@
+---
+// Server-rendered only: <Avatar> has no client directive, so this ships zero JS.
+import Avatar from "@/components/ask-jeffrey/Avatar";
+---
+
+<section aria-labelledby="ask-title" class="container-site mt-28 md:mt-36">
+  <div class="panel relative overflow-hidden p-6 sm:p-10 lg:p-14">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">
+          <span class="text-accent-ink">04</span> / Ask Jeffrey
+        </p>
+        <h2 id="ask-title" class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          Talk to an AI version of me,{" "}
+          <span class="font-serif font-normal italic">grounded in my actual work.</span>
+        </h2>
+        <p class="mt-5 max-w-lg leading-relaxed text-muted">
+          A voice-first conversation with live transcripts, citations back to projects and articles,
+          and full text fallback. It's in progress. The preview already searches this site and cites
+          what it finds.
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Planned capabilities">
+          <li class="token">realtime voice</li>
+          <li class="token">live transcript</li>
+          <li class="token">citations</li>
+          <li class="token">text fallback</li>
+          <li class="token">captions</li>
+        </ul>
+        <a href="/ask/" class="btn btn-primary mt-8">
+          Try the preview{" "}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="grid gap-4 sm:grid-cols-5" aria-hidden="true">
+          <div class="mx-auto w-40 sm:col-span-2 sm:w-full">
+            <Avatar state="listening" />
+          </div>
+          <div class="space-y-3 sm:col-span-3">
+            <div class="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-sm text-bg">
+              How did you keep Learnly responsive during ingestion?
+            </div>
+            <div class="rounded-xl border border-line bg-bg p-4 text-sm leading-relaxed text-ink">
+              <p class="mb-1 font-mono text-[0.6875rem] tracking-wider text-subtle uppercase">
+                Jeffrey · speaking
+              </p>
+              Heavy ingestion runs as Celery background tasks, off the main API thread…
+              <p class="mt-3 flex flex-wrap gap-2 font-mono text-xs text-accent-ink">
+                <span class="rounded border border-line px-1.5 py-0.5">[1] Learnly AI</span>
+                <span class="rounded border border-line px-1.5 py-0.5">[2] Ingestion pipeline</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

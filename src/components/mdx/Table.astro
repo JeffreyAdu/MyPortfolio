@@ -1,0 +1,10 @@
+---
+// Mapped to markdown `table` elements. Keeps native table semantics while
+// letting wide tables scroll horizontally (and be keyboard-scrollable).
+---
+
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+  <table>
+    <slot />
+  </table>
+</div>

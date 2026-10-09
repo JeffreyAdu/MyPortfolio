@@ -1,0 +1,104 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import AskJeffrey from "@/components/ask-jeffrey/AskJeffrey";
+import { buildKnowledge } from "@/components/ask-jeffrey/knowledge";
+import Flow from "@/components/mdx/Flow.astro";
+
+const knowledge = await buildKnowledge();
+const suggestions = [
+  "What is Learnly AI?",
+  "Have you built agentic workflows?",
+  "Tell me about media processing",
+  "How can I contact you?",
+];
+---
+
+<BaseLayout
+  title="Ask Jeffrey"
+  description="A voice-first AI version of Jeffrey Adu, grounded in his public work, with live transcripts and citations. Currently in text-only preview."
+>
+  <div class="container-site pt-14 md:pt-20">
+    <header class="grid gap-6 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-8">
+        <p class="eyebrow flex items-center gap-3">
+          Ask Jeffrey <span class="token">preview</span>
+        </p>
+        <h1 class="mt-4 text-[clamp(2.4rem,1.6rem+3vw,4rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
+          A conversation with my work,{" "}
+          <span class="font-serif font-normal italic">in my voice.</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Soon you'll be able to talk to an AI version of me. It will answer from my projects and
+          writing, cite its sources and always show a full transcript. Today's preview is text-only:
+          it searches the site and links what it finds.
+        </p>
+      </div>
+    </header>
+
+    <div class="mt-12">
+      <AskJeffrey client:visible knowledge={knowledge} suggestions={suggestions} />
+      <noscript>
+        <p class="panel mt-4 p-5 text-muted">
+          The interactive preview needs JavaScript. You can browse{" "}
+          <a class="link" href="/work/">
+            my work
+          </a>
+          , read{" "}
+          <a class="link" href="/writing/">
+            my writing
+          </a>{" "}
+          or{" "}
+          <a class="link" href="/contact/">
+            contact me
+          </a>
+          directly.
+        </p>
+      </noscript>
+    </div>
+
+    <section aria-labelledby="how-title" class="mt-28">
+      <div class="grid gap-8 border-t border-line pt-6 md:grid-cols-12">
+        <h2 id="how-title" class="eyebrow md:col-span-3">
+          How it will work
+        </h2>
+        <div class="space-y-8 md:col-span-9">
+          <Flow
+            title="Realtime pipeline (planned)"
+            steps={[
+              { label: "Your voice or text", detail: "Microphone or keyboard" },
+              { label: "Realtime transport", detail: "LiveKit, interruption-aware" },
+              { label: "Grounded retrieval", detail: "Only public site content", active: true },
+              { label: "Answer", detail: "With citations to projects & articles" },
+              { label: "Jeffrey's voice", detail: "Synthetic speech + captions" },
+            ]}
+            caption="Every answer appears in the transcript with its sources, whether you speak or type."
+          />
+          <dl class="grid gap-6 text-[0.9375rem] sm:grid-cols-3">
+            <div>
+              <dt class="font-semibold text-ink">Grounded, not invented</dt>
+              <dd class="mt-1.5 leading-relaxed text-muted">
+                Answers draw only on what's published here, and link back to it.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">Text is first-class</dt>
+              <dd class="mt-1.5 leading-relaxed text-muted">
+                Typing always works. Captions and transcripts are never optional.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">Clearly an AI</dt>
+              <dd class="mt-1.5 leading-relaxed text-muted">
+                A synthetic version of me, labelled as one.
+                <a class="link" href="/contact/">
+                  Contact me directly
+                </a>{" "}
+                for anything important.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

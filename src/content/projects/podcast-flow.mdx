@@ -1,0 +1,44 @@
+---
+title: "Podcast Flow"
+description: "A multi-tenant SaaS that turns long-form YouTube content into production-ready podcast episodes, end to end."
+problem: "Churches, educators and creators want to repurpose long-form spoken content into podcasts without doing the production work by hand."
+# TODO(jeffrey): add verified `role` and `startDate` (omitted until confirmed — nothing renders without them)
+kind: product
+status: live
+featured: true
+order: 2
+technologies: ["React", "TypeScript", "Node.js", "Supabase", "OpenAI API", "FFmpeg", "BullMQ", "Redis"]
+video:
+  src: "/media/podcast-flow-demo.mp4"
+  caption: "Podcast Flow product demo."
+links:
+  - { label: "Live app", href: "https://churchmediaautomation.netlify.app/", kind: live }
+outcomes:
+  - { label: "Fully automated path from a new YouTube upload to a published RSS episode" }
+  - { label: "Multi-tenant design that serves churches, educators, creators and organisations" }
+---
+
+import { Flow } from "@/components/mdx";
+
+## Context
+
+Podcast Flow monitors YouTube uploads and automatically prepares production-ready podcast episodes for distribution on platforms like Spotify and Apple Podcasts.
+
+## Pipeline
+
+<Flow
+  title="Media pipeline"
+  steps={[
+    { label: "Watch", detail: "New YouTube upload detected" },
+    { label: "Segment", detail: "Voice activity detection" },
+    { label: "Transcribe & analyse", detail: "AI transcription, OpenAI agents", active: true },
+    { label: "Produce", detail: "FFmpeg: branded intro/outro stitching" },
+    { label: "Publish", detail: "Metadata + dynamic RSS feed" },
+  ]}
+/>
+
+## Implementation
+
+Audio is processed with voice activity detection and AI transcription to find the meaningful spoken segments. The system then stitches in branded intros and outros, generates episode metadata, and publishes through a dynamic RSS feed that podcast platforms poll continuously. Supabase handles storage and the database. FFmpeg does the audio processing.
+
+{/* TODO(jeffrey): how BullMQ/Redis jobs map to these stages, tenancy model, retries, cost per episode, numbers. */}

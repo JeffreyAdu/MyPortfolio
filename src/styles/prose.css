@@ -1,0 +1,244 @@
+/* Long-form typography for articles and case studies.
+   Body copy is set in Newsreader for sustained reading; headings, UI and
+   code stay in Geist / Geist Mono to keep the technical register. */
+
+.prose {
+  --prose-measure: 42rem;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: var(--ink);
+  font-optical-sizing: auto;
+}
+
+.prose > * {
+  max-width: var(--prose-measure);
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose :where(h2, h3, h4) {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  scroll-margin-top: 6rem;
+}
+
+.prose h2 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 2.6em;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin-top: 2em;
+}
+
+.prose h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-top: 1.75em;
+}
+
+.prose :where(h2, h3, h4) + * {
+  margin-top: 0.75em;
+}
+
+.prose a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 65%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.prose a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose :where(ul, ol) {
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: none;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: 0.78em;
+  width: 0.4em;
+  height: 1px;
+  background: var(--ink-subtle);
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--ink-subtle);
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.1em 0 0.1em 1.25em;
+  font-style: italic;
+  font-size: 1.3125rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.prose blockquote p + p {
+  margin-top: 0.75em;
+}
+
+.prose hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Inline code */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.15em 0.35em;
+  border-radius: 0.3rem;
+  background: var(--bg-sunken);
+  border: 1px solid var(--line);
+  white-space: break-spaces;
+}
+
+/* Code blocks — allowed to break out of the measure slightly. */
+.prose pre {
+  max-width: min(100%, 48rem);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-sunken) !important;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.prose pre code {
+  font-family: inherit;
+}
+
+.prose .code-frame {
+  position: relative;
+  max-width: min(100%, 48rem);
+}
+.prose .code-frame pre {
+  max-width: 100%;
+}
+.prose .code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink-muted);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.prose .code-frame:hover .code-copy,
+.prose .code-copy:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .prose .code-copy {
+    opacity: 1;
+  }
+}
+
+/* Tables */
+.prose .table-scroll {
+  overflow-x: auto;
+  max-width: min(100%, 48rem);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.prose thead th {
+  text-align: left;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.6rem 0.75rem;
+}
+.prose tbody td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+}
+
+/* Figures */
+.prose figure {
+  max-width: min(100%, 48rem);
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose figure img,
+.prose figure video {
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+}
+.prose figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-subtle);
+}
+
+.prose img {
+  height: auto;
+}
+
+/* Footnotes (GFM) */
+.prose .footnotes {
+  margin-top: 3em;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+.prose .footnotes h2 {
+  font-size: 1rem;
+}

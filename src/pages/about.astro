@@ -1,0 +1,171 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import JsonLd from "@/components/seo/JsonLd.astro";
+import ContactBlock from "@/components/site/ContactBlock.astro";
+import portrait from "@/assets/images/jeffrey-portrait.jpg";
+import { education, experience, skills } from "@/data/profile";
+import { graph, personSchema } from "@/lib/schema";
+import { SITE, SOCIALS } from "@/site.config";
+
+const intro = SOCIALS.find((s) => s.label === "YouTube");
+
+const principles = [
+  {
+    title: "Make the system legible",
+    body: "If I can't draw the architecture and explain each arrow, it isn't ready. Clear boundaries make AI systems debuggable.",
+  },
+  {
+    title: "Keep heavy work off the request path",
+    body: "Ingestion, transcription and generation belong in background jobs. Users should never wait on a worker.",
+  },
+  {
+    title: "Ground the model",
+    body: "LLMs are most useful when they reason over the right context and show where an answer came from.",
+  },
+  {
+    title: "Own it end to end",
+    body: "From loosely defined requirements to deployment, iteration and handover to the people who'll run it.",
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Jeffrey Adu is an AI and software engineer in Ottawa and the founder of Learnly AI. Background, experience, education and how he works."
+  type="profile"
+  image={portrait}
+  imageAlt="Portrait of Jeffrey Adu at a desk in warm afternoon light."
+>
+  <JsonLd slot="head" data={graph({ ...personSchema(), mainEntityOfPage: `${SITE.url}/about/` })} />
+
+  <div class="container-site pt-14 md:pt-20">
+    <header class="grid gap-12 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-7">
+        <p class="eyebrow">About</p>
+        <h1 class="mt-4 text-[clamp(2.4rem,1.6rem+3vw,4rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
+          Engineer by training, <span class="font-serif font-normal italic">builder</span> by
+          temperament.
+        </h1>
+        <div class="mt-8 max-w-2xl space-y-5 font-serif text-xl leading-relaxed text-ink">
+          <p>
+            I'm Jeffrey Adu, an AI and software engineer in {SITE.location}, and the founder of
+            Learnly AI, an assessment and learning platform for educators and students.
+          </p>
+          <p>
+            I started out modelling physical systems, earning a first-class degree in Petroleum
+            Engineering at the University of Portsmouth. I taught myself software, then completed
+            Computer Programming at Algonquin College. Today I build intelligent, human-centred
+            systems: retrieval and ingestion pipelines, agentic workflows and realtime media
+            processing.
+          </p>
+          <p class="text-muted">
+            Outside of engineering I read business books and collect motivational quotes. Both keep
+            me thinking about the long game.
+          </p>
+        </div>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={SITE.resume} class="btn btn-primary">
+            Download résumé <span class="text-xs opacity-70">PDF</span>
+          </a>
+          {intro && (
+            <a href={intro.href} class="btn btn-secondary" rel="noopener">
+              Watch my intro video <span class="sr-only">(YouTube)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <figure class="md:col-span-4 md:col-start-9">
+        <Image
+          src={portrait}
+          alt="Jeffrey Adu sitting at a desk with a laptop, in warm afternoon light."
+          widths={[320, 480, 640]}
+          sizes="(min-width: 48rem) 30vw, 100vw"
+          class="aspect-[4/5] w-full rounded-2xl border border-line object-cover"
+          loading="eager"
+        />
+        <figcaption class="mt-3 font-mono text-xs text-subtle">Ottawa · Canada</figcaption>
+      </figure>
+    </header>
+
+    <section aria-labelledby="principles-title" class="mt-28">
+      <h2 id="principles-title" class="eyebrow border-t border-line pt-6">
+        How I work
+      </h2>
+      <ol class="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((p, i) => (
+          <li>
+            <p class="font-mono text-xs text-accent-ink" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <h3 class="mt-2 text-lg font-semibold tracking-tight text-ink">{p.title}</h3>
+            <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="experience-title" class="mt-28 grid gap-8 md:grid-cols-12">
+      <h2 id="experience-title" class="eyebrow border-t border-line pt-6 md:col-span-3">
+        Experience
+      </h2>
+      <ol class="md:col-span-9">
+        {experience.map((r) => (
+          <li class="grid gap-2 border-t border-line py-6 sm:grid-cols-9 sm:gap-8">
+            <p class="font-mono text-xs text-subtle sm:col-span-2 sm:pt-1">{r.period}</p>
+            <div class="sm:col-span-7">
+              <h3 class="text-lg font-semibold tracking-tight text-ink">
+                {r.title} <span class="font-normal text-muted">· {r.org}</span>
+              </h3>
+              <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{r.summary}</p>
+              {r.project && (
+                <a href={`/work/${r.project}/`} class="link mt-2 inline-block text-sm">
+                  Case study<span class="sr-only">: {r.org}</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="education-title" class="mt-20 grid gap-8 md:grid-cols-12">
+      <h2 id="education-title" class="eyebrow border-t border-line pt-6 md:col-span-3">
+        Education
+      </h2>
+      <ul class="md:col-span-9">
+        {education.map((e) => (
+          <li class="grid gap-2 border-t border-line py-6 sm:grid-cols-9 sm:gap-8">
+            <p class="font-mono text-xs text-subtle sm:col-span-2 sm:pt-1">{e.period}</p>
+            <p class="text-lg text-ink sm:col-span-7">
+              <span class="font-semibold tracking-tight">{e.credential}</span>{" "}
+              <span class="text-muted">· {e.school}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills-title" class="mt-20 grid gap-8 md:grid-cols-12">
+      <h2 id="skills-title" class="eyebrow border-t border-line pt-6 md:col-span-3">
+        Toolbox
+      </h2>
+      <dl class="md:col-span-9">
+        {Object.entries(skills).map(([group, items]) => (
+          <div class="grid gap-3 border-t border-line py-5 sm:grid-cols-9 sm:gap-8">
+            <dt class="text-sm font-medium text-ink sm:col-span-2">{group}</dt>
+            <dd class="flex flex-wrap gap-1.5 sm:col-span-7">
+              {items.map((s) => (
+                <span class="token">{s}</span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+
+  <ContactBlock />
+</BaseLayout>

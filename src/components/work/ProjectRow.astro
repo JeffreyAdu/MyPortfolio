@@ -1,0 +1,38 @@
+---
+import { projectHref, projectPeriod, STATUS_LABEL, type Project } from "@/lib/content";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { data } = project;
+const period = projectPeriod(project);
+---
+
+<li class="group relative grid gap-3 border-t border-line py-6 md:grid-cols-12 md:gap-8">
+  <p class="font-mono text-xs text-subtle md:col-span-2 md:pt-1.5">{period}</p>
+  <div class="md:col-span-6">
+    <h3 class="text-xl font-semibold tracking-tight text-ink">
+      <a
+        href={projectHref(project)}
+        class="no-underline after:absolute after:inset-0 group-hover:text-accent-ink"
+      >
+        {data.title}
+      </a>
+    </h3>
+    <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{data.description}</p>
+  </div>
+  <div class="flex flex-wrap content-start gap-1.5 md:col-span-3">
+    {data.technologies.slice(0, 4).map((t) => (
+      <span class="token">{t}</span>
+    ))}
+  </div>
+  <p class="text-sm text-subtle md:col-span-1 md:text-right">
+    {data.status && (
+      <>
+        <span class="sr-only">Status: </span>
+        {STATUS_LABEL[data.status]}
+      </>
+    )}
+  </p>
+</li>

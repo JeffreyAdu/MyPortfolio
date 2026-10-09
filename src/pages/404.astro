@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="container-site flex min-h-[60vh] flex-col justify-center py-24">
+    <p class="font-mono text-sm text-accent-ink">404 · route not found</p>
+    <h1 class="mt-4 text-5xl font-semibold tracking-tight text-ink">
+      This page isn't in the <span class="font-serif font-normal italic">index</span>.
+    </h1>
+    <p class="mt-5 max-w-lg text-lg text-muted">It may have moved during the redesign.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn btn-primary">
+        Home
+      </a>
+      <a href="/work/" class="btn btn-secondary">
+        Work
+      </a>
+      <a href="/writing/" class="btn btn-secondary">
+        Writing
+      </a>
+    </div>
+  </div>
+</BaseLayout>

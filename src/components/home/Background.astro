@@ -1,0 +1,57 @@
+---
+import SectionHeader from "@/components/site/SectionHeader.astro";
+import { education, experience } from "@/data/profile";
+---
+
+<section aria-labelledby="background-title" class="container-site mt-28 md:mt-36">
+  <SectionHeader
+    index="05"
+    label="Background"
+    id="background-title"
+    title="From petroleum engineering to AI systems"
+    link={{ href: "/about/", label: "More about me" }}
+  />
+
+  <div class="grid gap-12 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-3">
+      <p class="text-[0.9375rem] leading-relaxed text-muted">
+        A first-class engineering degree taught me to model complex physical systems. Software let
+        me build them. I now work at the point where AI meets real workflows.
+      </p>
+    </div>
+
+    <ol class="md:col-span-6" aria-label="Experience">
+      {experience.map((r) => (
+        <li class="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-line py-5">
+          <p class="pt-0.5 font-mono text-xs text-subtle">{r.period}</p>
+          <div>
+            <h3 class="font-semibold text-ink">
+              {r.project ? (
+                <a href={`/work/${r.project}/`} class="no-underline hover:text-accent-ink">
+                  {r.title}
+                </a>
+              ) : (
+                r.title
+              )}
+            </h3>
+            <p class="text-sm text-muted">{r.org}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="md:col-span-3">
+      <h3 class="eyebrow">Education</h3>
+      <ul class="mt-3 space-y-4">
+        {education.map((e) => (
+          <li class="text-sm">
+            <p class="text-ink">{e.credential}</p>
+            <p class="text-muted">
+              {e.school} · {e.period}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

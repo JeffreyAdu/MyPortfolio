@@ -1,0 +1,80 @@
+---
+title: "Rebuilding jeffreyadu.com as an engineering notebook"
+description: "Why I replaced a template portfolio with a static-first Astro site built around case studies, long-form writing and, eventually, a voice-first AI version of me."
+pubDate: 2026-10-08
+tags: ["astro", "architecture", "accessibility", "web performance"]
+relatedProjects: ["learnly-ai"]
+# Development-only test article for the content system. Never publish as-is.
+draft: true
+---
+
+import { Callout, Flow, Figure } from "@/components/mdx";
+
+{/* PROVISIONAL: drafted during the redesign to exercise the article system. Rewrite or unpublish before launch. */}
+
+My old portfolio was a template: a hero, a video, five project cards and a mail link. It did the job of _listing_ things. It did nothing to show how I think about building them, and that's the part people who hire engineers actually want to know.
+
+This rebuild treats the site as an engineering notebook. Projects are case studies, not thumbnails. Writing is a first-class section, not an afterthought. The interactive parts, like the upcoming _Ask Jeffrey_ voice experience, are isolated islands, so the rest of the site stays fast and static.
+
+## The constraints
+
+I set a few rules before writing any code:
+
+- **Static-first.** Every page should render to HTML at build time. JavaScript is opt-in per component.
+- **Content is data.** Projects and articles live in typed collections, so a case study can link to an article and the other way round, checked at build time.
+- **Accessible by construction.** Every diagram has a text equivalent, motion respects `prefers-reduced-motion`, and nothing depends on hover, sound or voice.
+- **Original source.** Articles are published here first, with canonical URLs, before being syndicated elsewhere.
+
+> The goal is not a prettier list of projects. It's a place where the engineering behind the projects can be read, inspected and questioned.
+
+## Architecture
+
+The build pipeline is short and boring, which is the point:
+
+<Flow
+  title="Build pipeline"
+  steps={[
+    { label: "MDX content", detail: "projects/ and writing/ collections" },
+    { label: "Schema validation", detail: "Zod schemas + cross-references" },
+    { label: "Astro render", detail: "Pages, layouts, components → HTML" },
+    { label: "Islands", detail: "React only where interaction is needed", active: true },
+    { label: "Static output", detail: "HTML, CSS, sitemap, RSS" },
+  ]}
+  caption="Every stage runs at build time. The only client JavaScript is the theme toggle, small enhancements and explicitly hydrated islands."
+/>
+
+Collections are defined with schemas, so a project that claims a related article must reference one that actually exists:
+
+```ts
+// src/content.config.ts
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      role: z.string(),
+      technologies: z.array(z.string()).default([]),
+      relatedWriting: z.array(reference("writing")).default([]),
+      // …
+    }),
+});
+```
+
+## Decisions and trade-offs
+
+| Decision                | Chosen                     | Why                                                                 |
+| ----------------------- | -------------------------- | ------------------------------------------------------------------- |
+| Framework               | Astro                      | Static HTML by default, islands when needed, first-class MDX        |
+| Styling                 | Tailwind CSS + CSS tokens  | Utilities for layout, tokens for a theme-aware design system        |
+| Interactivity           | React islands only         | The voice experience needs it; the rest of the site doesn't         |
+| Diagrams                | HTML/SVG + CSS             | Accessible, themeable, and cheap to animate                         |
+
+<Callout kind="decision" title="No 3D, no canvas runtime">
+  It's tempting to reach for WebGL to make a portfolio feel "AI". I'd rather the visuals explain
+  real systems: retrieval pipelines, agent traces, architecture. 2D SVG and CSS do that with almost
+  no runtime cost.
+</Callout>
+
+## What's next
+
+The next articles go deep on the systems themselves, starting with how Learnly AI ingests course material and retrieves grounded context for quiz generation. After that comes _Ask Jeffrey_: a voice-first assistant, grounded in this site's content, that cites the projects and articles it draws from.

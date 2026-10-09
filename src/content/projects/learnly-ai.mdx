@@ -1,0 +1,60 @@
+---
+title: "Learnly AI"
+description: "An AI assessment and learning platform that turns course material into quizzes, grading and personalised practice."
+problem: "Educators spend hours turning course material into quizzes, and the quality and personalisation of those quizzes vary widely."
+role: "Founder & Lead Developer"
+organization: "Genertiaa"
+startDate: 2024-07-01
+kind: product
+status: live
+featured: true
+order: 1
+technologies: ["Nuxt", "FastAPI", "OpenAI API", "CrewAI", "Celery", "Redis", "Supabase"]
+video:
+  src: "/media/learnly-demo.mp4"
+  caption: "Learnly AI product demo."
+links:
+  - { label: "getlearnlyai.com", href: "https://getlearnlyai.com/", kind: live }
+outcomes:
+  - { label: "Ingestion moved off the request path, so the API stays responsive while large lecture files are processed" }
+  - { label: "Quiz generation, grading and personalised follow-up questions in one platform" }
+relatedWriting: ["learnly-ingestion-retrieval-pipeline", "rebuilding-jeffreyadu-com"]
+---
+
+import { Callout, Flow } from "@/components/mdx";
+
+{/* TODO(jeffrey): add usage/adoption metrics, institutions, and screenshots. Verify the architecture diagram below. */}
+
+## Context
+
+Learnly AI (formerly QuizMakerAI) serves two audiences. Instructors generate quizzes in seconds, automate grading and review class performance. Students get personalised practice, clear explanations and adaptive study tools.
+
+## Architecture
+
+<Flow
+  title="Request → result"
+  steps={[
+    { label: "Nuxt", detail: "Web front end" },
+    { label: "FastAPI", detail: "Backend API" },
+    { label: "Celery workers", detail: "Background ingestion jobs", active: true },
+    { label: "CrewAI + OpenAI", detail: "Quiz generation" },
+    { label: "Supabase", detail: "Data platform" },
+  ]}
+  caption="Stack overview. Redis is the message broker for Celery."
+/>
+
+## The hard part: ingestion under load
+
+Ingesting large lecture files in real time caused API delays and blocked other requests, so the system stopped responding under concurrent use.
+
+<Callout kind="decision" title="Asynchronous ingestion">
+  Celery runs ingestion as asynchronous background tasks, with Redis as the message broker. Heavy
+  jobs are offloaded from the main API thread, so large documents are processed without slowing down
+  user interactions.
+</Callout>
+
+## Decisions and constraints
+
+{/* TODO(jeffrey): chunking strategy, retrieval approach, model choices, cost controls, evaluation. */}
+
+The full ingestion and retrieval design will be covered in a dedicated article.

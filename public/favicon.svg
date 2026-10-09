@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #17171b; } .mark { fill: #f5f3ee; }
+    @media (prefers-color-scheme: dark) { .tile { fill: #ecebe6; } .mark { fill: #0f1012; } }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <text class="mark" x="32" y="41" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="700" letter-spacing="-1">JA</text>
+  <rect x="14" y="49" width="10" height="3" rx="1.5" fill="#e2481b"/>
+</svg>

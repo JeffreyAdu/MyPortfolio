@@ -1,0 +1,41 @@
+---
+title: "ClauseGuard"
+description: "AI contract review that flags risky clauses, ambiguous language and missing information before you sign."
+problem: "Contracts hide risk in dense clauses. Manual review is slow, error-prone and usually needs legal expertise most people don't have."
+role: "Software Developer"
+startDate: 2025-10-01
+kind: product
+status: live
+featured: true
+order: 3
+technologies: ["FastAPI", "OpenAI API", "Vue 3", "Python"]
+cover: "../../assets/images/clauseguard.png"
+coverAlt: "ClauseGuard landing page with a contract review panel flagging risky clauses."
+links:
+  - { label: "clauseguardai.org", href: "https://clauseguardai.org/", kind: live }
+outcomes:
+  - { label: "Flags risky clauses, missing signatures and renewal deadlines" }
+  - { label: "Asynchronous analysis keeps the interface responsive during long reviews" }
+---
+
+import { Callout } from "@/components/mdx";
+
+## Context
+
+ClauseGuard analyses uploaded legal documents and highlights risky clauses, ambiguous language and missing information, so non-experts can assess a contract with confidence.
+
+## Architecture
+
+The backend is FastAPI, using OpenAI's models for contextual legal analysis. The frontend is Vue 3 and turns the findings into clear, actionable insights.
+
+## Challenges
+
+<Callout kind="tradeoff" title="Accuracy vs. noise">
+  Contract types and legal terminology vary widely. The system has to reduce false positives
+  without missing real risks. Giving the model relevant legal context during evaluation improves
+  accuracy.
+</Callout>
+
+Asynchronous AI processing made the architecture more complex. An asynchronous backend workflow handles document processing so the UI stays responsive.
+
+{/* TODO(jeffrey): evaluation approach, examples of flagged clauses, metrics. */}

@@ -1,0 +1,72 @@
+---
+import SystemCanvas from "@/components/artifacts/SystemCanvas.astro";
+import { SITE } from "@/site.config";
+/**
+ * Copy is provisional. Structure: identity line → positioning (h1) → support → actions → status.
+ * The `visual` slot defaults to the system canvas; the illustrated Jeffrey character
+ * can be slotted in later without the hero depending on it.
+ */
+---
+
+<section aria-labelledby="hero-title" class="relative overflow-hidden">
+  <div
+    class="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-site relative grid items-center gap-12 pt-14 pb-20 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-24 lg:pb-28">
+    <div class="lg:col-span-6">
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <span class="font-semibold text-ink">{SITE.name}</span>
+        <span aria-hidden="true" class="h-px w-6 bg-line-strong"></span>
+        <span class="font-mono text-xs tracking-wide text-muted uppercase">
+          {SITE.roles.join(" · ")}
+        </span>
+      </p>
+
+      <h1
+        id="hero-title"
+        class="mt-7 text-[clamp(2.4rem,1.5rem+3.6vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink"
+      >
+        I build intelligent systems that turn complex information into{" "}
+        <span class="font-serif font-normal italic tracking-[-0.02em] text-accent-ink">
+          usable software.
+        </span>
+      </h1>
+
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-muted">
+        Founder of Learnly AI. I design retrieval, agentic and media-processing systems end to end,
+        and write about the engineering behind them.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#work" class="btn btn-primary">
+          See selected work{" "}
+          <span class="arrow" aria-hidden="true">
+            ↓
+          </span>
+        </a>
+        <a href="/ask/" class="btn btn-secondary">
+          Ask Jeffrey <span class="token !px-1.5 !py-0.5 text-[0.625rem]">preview</span>
+        </a>
+      </div>
+
+      <dl class="mt-12 grid max-w-lg grid-cols-2 gap-6 border-t border-line pt-6 text-sm">
+        <div>
+          <dt class="eyebrow">Currently</dt>
+          <dd class="mt-1.5 text-ink">Building Learnly AI</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Based in</dt>
+          <dd class="mt-1.5 text-ink">{SITE.location}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-6 lg:pl-4">
+      <slot name="visual">
+        <SystemCanvas class="mx-auto max-w-[36rem]" />
+      </slot>
+    </div>
+  </div>
+</section>

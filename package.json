@@ -1,35 +1,44 @@
 {
-  "name": "simplefolio",
-  "version": "1.0.1",
+  "name": "jeffreyadu-com",
+  "type": "module",
+  "version": "2.0.0",
   "private": true,
-  "description": "A clean, beautiful and responsive portfolio template for Developers!",
-  "source": "src/index.html",
-  "scripts": {
-    "start": "parcel serve src/index.html",
-    "build": "parcel build",
-    "gh-pages-build": "parcel build --public-url ."
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cobidev/simplefolio"
-  },
-  "keywords": [],
+  "description": "Source for jeffreyadu.com — Jeffrey Adu's engineering portfolio and writing.",
   "author": "Jeffrey Adu",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/cobidev/simplefolio/issues"
-  },
-  "homepage": "https://github.com/cobidev/simplefolio#readme",
-  "devDependencies": {
-    "@parcel/transformer-sass": "^2.7.0",
-    "parcel": "^2.7.0",
-    "prettier": "^2.7.1"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro",
+    "format": "prettier --write ."
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.6",
-    "bootstrap": "^5.2.2",
-    "jquery": "^3.6.1",
-    "popper.js": "^1.16.1",
-    "vanilla-tilt": "^1.7.3"
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/mdx": "^8.0.3",
+    "@astrojs/react": "^7.0.1",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.7",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6"
+  },
+  "devDependencies": {
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.9.9",
+    "prettier-plugin-astro": "^1.1.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "vite": "^8"
+  },
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

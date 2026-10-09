@@ -1,0 +1,31 @@
+---
+title: "DriveMate network testing"
+description: "Multi-device LTE/5G measurement on Android using Cheetah Networks' proprietary SDK, with no specialised hardware."
+problem: "Reliable indoor and outdoor LTE/5G testing normally needs specialised hardware."
+role: "Software Developer"
+organization: "Algonquin College × Cheetah Networks"
+startDate: 2025-01-01
+endDate: 2025-08-31
+kind: employment
+# TODO(jeffrey): add `status` if there is a public-facing one
+technologies: ["Java", "Android", "MVVM", "OpenStreetMap"]
+outcomes:
+  - { label: "Master–slave coordination across multiple Android devices during live tests" }
+  - { label: "Automatic reconnection and test recovery for continuous runs" }
+---
+
+## Problem
+
+Enhance the DriveMate Android application to use Cheetah Networks' proprietary SDK for LTE/5G measurements, so teams can run reliable outdoor and indoor tests without specialised hardware.
+
+## Implementation
+
+I worked on master–slave device coordination in Java to collect real-time metrics (RSRP, RSRQ, RSSI, SINR, latency) at predefined points of interest. I also added GPS-based outdoor positioning and floor-plan-based indoor testing.
+
+## Challenge
+
+Multiple Android devices had to stay synchronised and accurate during active tests, through role changes, connection handoffs and temporary disconnections.
+
+## Solution
+
+I wrote Java logic that processes SDK callbacks, updates the UI in real time through OpenStreetMap, and manages device state transitions within an MVVM structure. Automated reconnection and test recovery keep tests running through interruptions.

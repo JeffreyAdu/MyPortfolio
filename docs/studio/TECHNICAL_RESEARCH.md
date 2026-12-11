@@ -35,7 +35,7 @@ This document records what was verified, what was only read in documentation, an
 
 - Installed `rive 1.14.1` on Windows 11 with the official PowerShell installer (`https://releases.rive.app/cli/install.ps1`). The script was read before running. It checks the tarball's SHA-256 against a manifest, installs to `%USERPROFILE%\.rive`, and adds `%USERPROFILE%\.rive\bin` to the user `PATH`.
 - `rive doctor` passes. Auth shows "not logged in".
-- The CLI sends usage analytics by default: command names, version, OS, install ID, and the account ID and plan once signed in. It does not send argument values or file contents. Turn it off with `rive analytics off`. **Decision for Jeffrey.**
+- The CLI sends usage analytics by default. **Turned off 2026-12-11** with `rive analytics off`.
 - **Without `rive login`, no `.riv` is written.** `--verify`, `inspect`, `--screenshot` and `--data-dump` all work offline. Building a runtime file printed: *"not signed in, so no .riv file is saved."* Producing any web asset therefore needs a Rive account.
 
 ### 2.2 Plan limits [docs]
@@ -45,7 +45,7 @@ This document records what was verified, what was only read in documentation, an
 | CLI publishes + pushes per month | 50 | 500 | 5,000 per seat |
 | Watermark on `--publish` | yes | no | no |
 
-Exceeding the allowance exits with code 9. Editor exports, `--verify`, `--screenshot`, `rive pull` and `--rev` do not count against it. The watermark rule means a production `.riv` needs Cadet or higher. Jeffrey's current plan is unknown (see the open decisions in IMPLEMENTATION_ROADMAP.md).
+Exceeding the allowance exits with code 9. Editor exports, `--verify`, `--screenshot`, `rive pull` and `--rev` do not count against it. The watermark rule means a production `.riv` needs Cadet or higher. **Verified 2026-12-11:** signed in, workspace "Learnlyai", and `--publish` wrote a `.riv` with no watermark notice. This is consistent with Cadet (ASSET_PIPELINE.md §5).
 
 ### 2.3 What RML is [docs + verified]
 
@@ -176,12 +176,12 @@ API version `2026-08-14`. Auth is `Authorization: Bearer` with a server key, or 
 - Structured outputs go in `output_config.format` with a JSON schema. Forced `tool_choice` is rejected on this model, so the JSON reply uses structured output, not a forced tool.
 - The approved corpus (persona plus case studies) goes in a frozen system prompt marked `cache_control`. A typical turn is then about $0.01. (Estimate: about 15k cached input tokens and about 400 output tokens.)
 - Refusal fallbacks (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`) are enabled by default.
-- **Decision for Jeffrey:** the brief says ChatGPT will *author* the approved content. That is independent of which model *answers* at runtime. This plan assumes Claude at runtime unless told otherwise.
+- **Decided 2026-12-11:** the runtime stays provider-independent. OpenAI and Anthropic models are benchmarked first. See AI_ARCHITECTURE.md §4.
 
 ### 6.2 Where the server runs
 
 - Memory and README say hosting is undecided, and Cloudflare is being evaluated.
-- Recommendation: a separate, small HTTP service in `services/studio-api/`, written against the standard `fetch` handler so it runs on Cloudflare Workers, Deno or Node with a thin adapter.
+- **Decided 2026-12-11: Cloudflare Workers.** The service is a separate, small HTTP service in `services/studio-api/`, written against the standard `fetch` handler so it runs on Cloudflare Workers, Deno or Node with a thin adapter.
 - The Astro site stays static. `/studio/` calls the API by URL.
 
 ---

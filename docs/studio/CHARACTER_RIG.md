@@ -4,7 +4,7 @@ This document defines the runtime contract (§3), which engineering depends on, 
 
 ## 1. Construction
 
-- **The art is drawn and rigged in the Rive Editor** by a human illustrator and rigger. Rive's documentation says the CLI cannot trace, triangulate or auto-weight meshes. Its advice is to take skinned meshes from an Editor `.rev`. The Phase 0 spike confirmed that hand-written rigs work, but they are not production quality.
+- **In-house first (decision 2026-12-11).** Jeffrey and ChatGPT produce separated PNG/SVG parts. Claude assembles the rig in RML, with scripted limb meshes (`scripts/studio/rive_mesh.py`). Jeffrey refines faces, weights and acting in the Rive Editor. [ASSET_PIPELINE.md](ASSET_PIPELINE.md) lists which operations need the Editor, and the quality gate before outside help is considered.
 - Body parts are separate images or vector groups. Parts that deform (torso and hoodie, neck, face, hands, sleeves) get meshes skinned to bones. Rigid parts (shoes, phone, mug) are parented to bones without a mesh.
 - Each mesh vertex can have at most 4 bone influences, with weights summing to 255. Prefer 1–2 influences and parent-first weighting.
 
@@ -139,14 +139,14 @@ Every handoff is a commit. The rule from Rive's own `AGENTS.md` applies: **never
 
 ## 8. Human refinement required
 
-| Task | Who | Why it cannot be automated well |
+| Task | Who (in-house first) | Why it cannot be automated well |
 |---|---|---|
-| Likeness design and turnaround sheet | Illustrator, approved by Jeffrey | Likeness judgement. No auto-trace exists in the CLI. |
-| Layered production art | Illustrator | Craft quality and consistent style |
-| Mesh topology and weights | Rigger (Editor Auto Weights + hand fixes) | Mesh quality decides how parts deform. The CLI has no weighting tools. |
-| Acting passes: idle, listen, think, gestures | Animator | Timing and personality |
-| Viseme mouth shapes for his face | Illustrator and animator | Lip-sync readability is judged by eye |
-| Final lip-sync offset tuning | Animator and engineer, on real devices | Perceptual |
+| Likeness design and turnaround sheet | Jeffrey + ChatGPT concepts, approved by Jeffrey | Likeness judgement. No auto-trace exists in the CLI. |
+| Layered production art | Jeffrey + ChatGPT | Craft quality and consistent style |
+| Mesh topology and weights | Script for limbs; Editor Auto Weights + hand fixes for face, hair and cloth | Mesh quality decides how parts deform. The CLI has no weighting tools. |
+| Acting passes: idle, listen, think, gestures | Claude blocking in RML, Jeffrey polishes in the Editor | Timing and personality |
+| Viseme mouth shapes for his face | Jeffrey + ChatGPT art | Lip-sync readability is judged by eye |
+| Final lip-sync offset tuning | Jeffrey + Claude, on real devices | Perceptual |
 
 Engineering, including AI-assisted work, owns the RML state machines, the data contract, verification, integration and performance.
 

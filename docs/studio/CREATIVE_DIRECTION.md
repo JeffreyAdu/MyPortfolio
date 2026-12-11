@@ -79,7 +79,7 @@ Status: a proposal for art-direction approval. Nothing here is final until style
 
 ## Where human artistic work is essential
 
-See CHARACTER_RIG.md §8 and the roadmap. In short, a human illustrator, rigger and animator own:
+See CHARACTER_RIG.md §8 and ASSET_PIPELINE.md. Production is in-house first (Jeffrey + ChatGPT art). Human judgement, not automation, owns:
 
 - The likeness.
 - Style frames.

@@ -56,9 +56,9 @@ Scope:
   - WASM and `.riv` download sizes.
   - Frame rate on a desktop and 2 phones.
 
-**Gate G1:** latency and lip-sync quality are acceptable on placeholder art, and the art-direction style frames are approved. Style frames are produced in parallel by the illustrator.
+**Gate G1:** latency and lip-sync quality are acceptable on placeholder art, and the art-direction style frames are approved. Style frames are produced in parallel by Jeffrey and ChatGPT.
 
-### M2: Character production (artist-led, 2–4 weeks, in parallel with M1 where possible)
+### M2: Character production (in-house first, 2–4 weeks, in parallel with M1 where possible)
 
 - Likeness design sheet and expression sheet from approved photos. **Jeffrey approves the likeness.**
 - Layered art, then Editor rig (bones, meshes, Auto Weights plus fixes), then acting clips (idle, listen, think, speak, the gestures and the 13 visemes).
@@ -89,16 +89,20 @@ Remaining areas, locomotion between areas, guided tour with pre-generated narrat
 
 Load and cost testing, analytics, accessibility audit, the `/ask/` migration decision, and a homepage teaser.
 
-## Open decisions for Jeffrey (needed at G0)
+## Decisions (G0, 2026-12-11)
 
-1. **Rive plan.** Which plan is the workspace on? Production `.riv` files need Cadet or higher to avoid the watermark. The free plan allows 50 CLI publishes per month. Also: turn CLI analytics off (`rive analytics off`)?
-2. **Hosting for `studio-api`.** Cloudflare Workers (recommended, already being evaluated), or another host? The static site's hosting can be decided separately.
-3. **Runtime LLM.** Claude (`claude-opus-5-5`, recommended in AI_ARCHITECTURE.md), or a different provider? ChatGPT authoring the content is not affected either way.
-4. **Voice.** An Instant Clone of Jeffrey's own voice (10–60 s of clean recording, labelled synthetic), or a stock Cartesia voice?
-5. **Artist.** Who illustrates and rigs Jeffrey? Budget and timeline depend on this, and it is the critical path.
-6. **Reference photos.** Confirm they stay out of the public repo, and where they are stored.
-7. **Transcript retention.** Store none (the default), or opt-in for quality review?
-8. **Test devices.** Which real phones can we measure on? Ideally one mid-range Android and one iPhone.
+| # | Decision |
+|---|---|
+| 1 | Rive: sign-in verified. Workspace "Learnlyai", publish with no watermark notice (consistent with Cadet). CLI analytics **off**. |
+| 2 | Backend: **Cloudflare Workers**. |
+| 3 | LLM: **provider-independent**. Benchmark OpenAI and Anthropic on latency, grounded accuracy, instruction adherence and cost before choosing. |
+| 4 | Voice: a synthetic clone of Jeffrey's voice eventually. A **stock voice during M1**. |
+| 5 | Character art: **in-house first** (Jeffrey + ChatGPT concept art, Claude integration). See ASSET_PIPELINE.md for the gate before considering outside help. |
+| 6 | Reference photos and raw voice recordings stay **outside the repository**. |
+| 7 | Conversation transcripts are **not persisted**. |
+| 8 | Test targets: iPhone, Samsung Android, Windows, macOS. |
+| 9 | **No vector database.** |
+| 10 | Collaboration: ChatGPT contributes content, personality, architecture review and QA directly on GitHub. See COLLABORATION.md. |
 
 ## Risks
 

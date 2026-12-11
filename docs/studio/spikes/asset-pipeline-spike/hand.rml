@@ -1,0 +1,39 @@
+<Rive version="1" kind="fragment">
+    <Artboard x="0" y="500" width="120" height="140" name="Hand" id="0:113">
+        <Node name="hand">
+            <Shape x="61" y="93.1384" name="crease">
+                <PointsPath name="Path">
+                    <CubicDetachedVertex x="-19" y="-1.13843" outRotation="0.432408" outDistance="14.3178"/>
+                    <CubicDetachedVertex x="19" y="-3.13843" inRotation="2.46685" inDistance="12.8062"/>
+                </PointsPath>
+                <Stroke thickness="2" name="Stroke">
+                    <SolidColor colorValue="FF5A3825" name="Color"/>
+                </Stroke>
+            </Shape>
+            <Shape x="21.625" y="84.936" name="thumb">
+                <PointsPath isClosed="true" name="Path">
+                    <CubicDetachedVertex x="8.375" y="-12.936" outRotation="-3.04192" outDistance="20.0998"/>
+                    <CubicDetachedVertex x="-3.625" y="13.064" inRotation="-2.67795" inDistance="13.4164"/>
+                    <StraightVertex x="10.375" y="11.064"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FF7A4E35" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="60" y="85" name="palm">
+                <PointsPath isClosed="true" name="Path">
+                    <CubicDetachedVertex x="-30" y="-25" outRotation="-1.5708" outDistance="20"/>
+                    <CubicDetachedVertex x="30" y="-25" inRotation="-1.5708" inDistance="20"/>
+                    <CubicDetachedVertex x="32" y="25" outRotation="1.5708" outDistance="20"/>
+                    <CubicDetachedVertex x="-32" y="25" inRotation="1.5708" inDistance="20"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <LinearGradient startX="-32" startY="-40" endX="-32" endY="40" name="Gradient">
+                        <GradientStop colorValue="FF8A5A3C" position="0"/>
+                        <GradientStop colorValue="FF6E4630" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+        </Node>
+    </Artboard>
+</Rive>

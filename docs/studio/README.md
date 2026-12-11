@@ -1,0 +1,15 @@
+# Inside Jeffrey's Studio: documentation
+
+| Document | What it covers |
+|---|---|
+| [PRODUCT_VISION](PRODUCT_VISION.md) | Why, for whom, principles, non-goals |
+| [CREATIVE_DIRECTION](CREATIVE_DIRECTION.md) | Look, character, areas, motion |
+| [TECHNICAL_RESEARCH](TECHNICAL_RESEARCH.md) | Verified findings: Rive CLI/RML, runtime, Cartesia, Web Audio, LLM |
+| [CHARACTER_RIG](CHARACTER_RIG.md) | Skeleton, layers, view-model contract, visemes |
+| [ASSET_PIPELINE](ASSET_PIPELINE.md) | Separated SVG/PNG parts to a rig; Editor vs RML operations |
+| [SCENE_ORCHESTRATOR](SCENE_ORCHESTRATOR.md) | Embodied agent: world state, intents, timeline |
+| [AI_ARCHITECTURE](AI_ARCHITECTURE.md) | Turn pipeline, provider independence, grounding, safety |
+| [IMPLEMENTATION_ROADMAP](IMPLEMENTATION_ROADMAP.md) | Structure, milestones, gates, decisions, risks |
+| [ACCEPTANCE_CRITERIA](ACCEPTANCE_CRITERIA.md) | What the vertical slice must prove |
+| [COLLABORATION](COLLABORATION.md) | Who owns which paths; branch and review rules |
+| [spikes/](spikes/) | Reproducible capability spikes |

@@ -4,13 +4,13 @@
   "type": "module",
   "description": "Inside Jeffrey's Studio backend (Cloudflare Worker): /turn, /stt, /health. Isolated from the site's Yarn workspace.",
   "scripts": {
-    "corpus": "node ../../scripts/studio/build-corpus.ts",
+    "corpus": "node scripts/clean-env.mjs node ../../scripts/studio/build-corpus.ts",
     "predev": "npm run corpus",
-    "dev": "wrangler dev --port 8787",
+    "dev": "node scripts/clean-env.mjs wrangler dev --port 8787",
     "typecheck": "tsc --noEmit",
-    "measure": "node scripts/measure-lab.ts",
-    "measure:cartesia": "node scripts/measure-cartesia.ts",
-    "bench": "node ../../evals/studio/bench.ts"
+    "measure": "node scripts/clean-env.mjs node scripts/measure-lab.ts",
+    "measure:cartesia": "node scripts/clean-env.mjs node scripts/measure-cartesia.ts",
+    "bench": "node scripts/clean-env.mjs node ../../evals/studio/bench.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

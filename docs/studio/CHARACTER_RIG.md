@@ -39,30 +39,65 @@ Constraints:
 
 ## 3. Runtime contract (view model `Jeffrey`)
 
-The application talks to the character **only** through this view model. No code touches node names.
+The application talks to the character **only** through this view model. No code touches node, bone or animation names. The contract is code: [`src/studio/render/rig-contract.ts`](../../src/studio/render/rig-contract.ts). `node scripts/studio/check-rig-contract.ts <art project>` checks a rig against it, and fails on any missing or renamed required property or enum value.
 
-| Property | Type | Range / values | Notes |
+The M1 placeholder and the production character must both pass the check. That is what makes the artwork replaceable without code changes ([M1_REPORT.md](M1_REPORT.md) §2).
+
+### 3.1 v1 (required, enforced)
+
+| Property | Type | Values | Notes |
 |---|---|---|---|
-| `behaviour` | enum | `idle`, `listening`, `thinking`, `speaking`, `walking`, `sitting` | Body layer state |
-| `viseme` | number (int) | 0–12, see §5 | Mouth layer. Written only on change. |
-| `mouthOpen` | number | 0–100 | Optional amplitude refinement, blended onto the viseme |
+| `behaviour` | enum | `idle`, `listening`, `thinking`, `speaking` | Body behaviour layer |
+| `attention` | enum | `visitor`, `monitor`, `whiteboard`, `exhibit`, `away` | Moves LookTarget to authored anchors |
 | `expression` | enum | `neutral`, `warm`, `curious`, `focused`, `amused`, `apologetic` | Face layer |
-| `expressionIntensity` | number | 0–100 | Drives a blend |
-| `lookX`, `lookY` | number | −1..1 | Eyes (joystick), with the head following through LookTarget |
-| `attention` | enum | `visitor`, `monitor`, `whiteboard`, `exhibit`, `away` | Moves LookTarget to authored anchors. `lookX`/`lookY` add offsets on top. |
-| `gesture` | trigger set | `wave`, `point`, `openPalms`, `countOnFingers`, `shrug`, `nod`, `headTilt`, `typeOnKeyboard` | One trigger per gesture, played on the upper-body layer |
-| `gestureTarget` | enum | same anchors as `attention` | Where `point` aims (IK target anchor) |
-| `walkSpeed` | number | 0–100 | 1D blend: idle → walk |
-| `walkDirection` | number | −1..1 | Facing (mirrored rig or turn clip) |
-| `seated` | boolean | | Sit or stand transition |
-| `reducedMotion` | boolean | | Disables idle sway and secondary motion, and simplifies the mouth to 3 shapes |
-| `gestureFinished` | trigger (output) | | Fired by the state machine (`StateMachineFireTrigger`). The orchestrator listens for this instead of guessing timings. |
+| `viseme` | number (int) | 0–12, see §5 | Mouth layer. Written only on change. |
+| `lookX`, `lookY` | number | −1..1 | Eye offsets (joystick) on top of `attention` |
+| `reducedMotion` | boolean | | Disables sway and secondary motion; 3-shape mouth |
+| `wave`, `point`, `openPalms`, `nod` | trigger | | Upper-body one-shots |
+| `gestureFinished` | trigger (output) | | Fired by the rig (`StateMachineFireTrigger`, atEnd). The orchestrator waits on it, never on a timer. |
+
+### 3.2 v2 (planned, optional until promoted)
+
+A rig may expose any of these. If it does, the checker validates their types and values. Code must treat each one as absent until the rig provides it.
+
+| Property | Type | Values | Notes |
+|---|---|---|---|
+| `moveSpeed` | number | 0–100 | Fraction of the authored walk speed. The rig blends idle → walk on it. |
+| `facing` | enum | `s`, `sw`, `w`, `nw`, `n`, `ne`, `e`, `se` | The drawn view to present. The artist may draw a subset and mirror; missing views fall back to the nearest. |
+| `posture` | enum | `standing`, `sitting` | The rig owns the transition clips |
+| `postureSettled` | trigger (output) | | Fired when a posture or facing change has settled |
+| `interaction` | enum | `none`, `typeAtKeyboard`, `pickUpNotebook`, `writeOnWhiteboard`, `presentToScreen` | Selects the interaction clip for the current spot |
+| `interact` | trigger | | Plays the selected interaction |
+| `interactionFinished` | trigger (output) | | |
+| `countOnFingers`, `shrug`, `headTilt` | trigger | | Remaining gestures |
+| `expressionIntensity`, `mouthOpen` | number | 0–100 | Refinements |
+| `footstep` | trigger (output) | | Optional, for footstep audio |
+
+### 3.3 Locomotion and environment model (why v2 looks like this)
+
+- **Position is never a rig property, and never the LLM's.**
+  - The LLM asks for `goTo(spot)`.
+  - The orchestrator validates the spot against the world (SCENE_ORCHESTRATOR.md §3).
+  - A deterministic path planner walks an **authored graph** of spots and waypoints per area.
+  - The host moves the character's root along that path.
+- **No foot sliding.** The host moves the root at `moveSpeed/100 × strideSpeed`. `strideSpeed` is a per-rig constant in pixels per second at scale 1, measured from the walk cycle and stored next to the `.riv`. The rig only animates the legs in place.
+- **Turning.**
+  - The host derives `facing` from the path direction, quantised to 8 sectors.
+  - The rig owns the turn transitions and fires `postureSettled` when a turn ends.
+  - The host waits for it before walking off.
+- **Sitting and interactions.**
+  - Seat, keyboard, notebook and whiteboard contact points are authored **in the studio scene** as anchors next to the spot, not passed in as numbers.
+  - The host aligns the root to the spot's anchor. The rig's foot and hand IK targets are keyed relative to the root in its clips.
+- **Depth (2.5D).** The scene supplies scale and draw order from the root's floor position, using an authored depth curve. The rig is drawn once at scale 1.
+- **Layering.**
+  - Locomotion owns hips, legs and root (§4.1).
+  - Gestures and speech own the upper body and face.
+  - So Jeffrey can talk and gesture while walking, and a gesture never fights the walk cycle.
 
 Contract rules:
 
 - Names are camelCase, with no Luau keywords (Rive naming rules).
-- **Renaming a property is a breaking change.**
-- The contract lives in code as a typed TypeScript module (`src/studio/animation/contract.ts`). A CI check compares it against `rive inspect --json` output, so drift fails the build.
+- **Renaming or removing a v1 property is a breaking change.** Promoting a v2 property to required is additive.
 
 ## 4. State machine layers
 

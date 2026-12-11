@@ -6,6 +6,7 @@
  *   CARTESIA_API_KEY=… CARTESIA_VOICE_ID=… node scripts/measure-cartesia.ts [--runs 5]
  * (or put both in .dev.vars; this script reads it)
  */
+import "./assert-tls.ts";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

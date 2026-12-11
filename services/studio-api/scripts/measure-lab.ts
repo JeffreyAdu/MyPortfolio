@@ -6,6 +6,7 @@
  *
  * Needs `astro dev` on :4321 and `wrangler dev` on :8787.
  */
+import "./assert-tls.ts";
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";

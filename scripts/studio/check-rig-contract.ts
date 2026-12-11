@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, mkdtempSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { homedir, tmpdir } from "node:os";
-import { RIG_CONTRACT } from "../../src/studio/render/rig-contract.ts";
+import { RIG_CONTRACT, RIG_CONTRACT_PLANNED, RIG_CONTRACT_VERSION } from "../../src/studio/render/rig-contract.ts";
 
 const project = resolve(process.argv[2] ?? "art/studio/placeholder");
 const rive = process.env.RIVE_BIN ?? join(homedir(), ".rive", "bin", process.platform === "win32" ? "rive.exe" : "rive");
@@ -36,10 +36,23 @@ for (const [name, spec] of Object.entries(RIG_CONTRACT.properties)) {
     expect(!missing.length, `${name} lacks enum values ${missing.join(", ")}`);
   }
 }
-const extra = [...props.keys()].filter((k) => !(k in RIG_CONTRACT.properties));
+// v2 (planned) properties are optional, but if present they must have the right type and values.
+const planned: string[] = [];
+for (const [name, spec] of Object.entries(RIG_CONTRACT_PLANNED)) {
+  const p = props.get(name);
+  if (!p) continue;
+  planned.push(name);
+  expect(p.type === spec.type, `planned ${name} is ${p.type}, want ${spec.type}`);
+  if ("values" in spec) {
+    const missing = spec.values.filter((v) => !p.values?.includes(v));
+    expect(!missing.length, `planned ${name} lacks enum values ${missing.join(", ")}`);
+  }
+}
+console.log(`v2 planned properties present: ${planned.length ? planned.join(", ") : "none"} (of ${Object.keys(RIG_CONTRACT_PLANNED).length})`);
+const extra = [...props.keys()].filter((k) => !(k in RIG_CONTRACT.properties) && !(k in RIG_CONTRACT_PLANNED));
 if (extra.length) console.log(`note: extra properties (allowed, unused by code): ${extra.join(", ")}`);
 if (errors.length) {
   console.error(`rig contract FAILED for ${project}:\n  ${errors.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`rig contract OK: ${project} (${Object.keys(RIG_CONTRACT.properties).length} properties)`);
+console.log(`rig contract v${RIG_CONTRACT_VERSION} OK: ${project} (${Object.keys(RIG_CONTRACT.properties).length} required properties)`);

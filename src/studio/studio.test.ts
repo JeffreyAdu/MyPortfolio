@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { replyJsonSchema, validateSegment, type Segment } from "./ai/protocol.ts";
 import { SegmentStream } from "./ai/segment-stream.ts";
 import { CueTrack, phonemesToCues, phonemeToVisemes, V, VISEMES, DEFAULT_CUE_OPTIONS } from "./animation/visemes.ts";
-import { Timeline } from "./orchestrator/timeline.ts";
+import { Timeline, GESTURE_LEAD, estimateWordStart } from "./orchestrator/timeline.ts";
 import { initialState, reduce, type Event, type State } from "./orchestrator/reducer.ts";
 
 const reply = {
@@ -118,6 +118,39 @@ describe("Timeline", () => {
     expect(tl.due(10.25)).toEqual([{ kind: "expression", name: "focused" }, { kind: "look", anchor: "monitor" }]);
     expect(tl.due(10.36)).toEqual([{ kind: "gesture", name: "point", target: "monitor" }]);
     expect(tl.pending).toBe(0); // overlapping nod was skipped
+  });
+
+  const late: Segment = { speech: "and here is the dashboard I built", citations: [], expression: null, gesture: { name: "point", target: "workstation.monitorLeft", onWord: 4 }, look: null };
+
+  it("places a word-tied gesture at a text estimate when timings have not arrived", () => {
+    const tl = new Timeline();
+    tl.planSegment(0, late, 10, []);
+    const est = 10 + estimateWordStart(late.speech, 4) - GESTURE_LEAD; // "dashboard" at 16 chars / 15 cps
+    expect(tl.due(est - 0.01).map((a) => a.kind)).toEqual(["look"]);
+    expect(tl.due(est)).toEqual([{ kind: "gesture", name: "point", target: "monitor" }]);
+  });
+
+  it("moves the gesture to the real word when timings arrive after the first audio", () => {
+    const tl = new Timeline();
+    tl.planSegment(0, late, 10, []);
+    tl.due(10.1);
+    expect(tl.refineWords(0, [0, 0.2, 0.35, 0.5, 1.6])).toBe("refined");
+    expect(tl.due(11.3)).toEqual([]); // neither the estimate (~10.92) nor its look (~10.80) fire
+    expect(tl.due(11.4).map((a) => a.kind)).toEqual(["look"]); // eyes lead the moved gesture by 0.12 s
+    expect(tl.due(11.45).map((a) => a.kind)).toEqual(["gesture"]); // 10 + 1.6 - 0.15
+  });
+
+  it("drops a refined gesture whose real moment is already well past, and never repeats a fired one", () => {
+    const a = new Timeline();
+    a.planSegment(0, late, 10, []);
+    a.due(10.5); // estimate (~10.92) still pending
+    expect(a.refineWords(0, [0, 0.01, 0.02, 0.03, 0.04])).toBe("dropped"); // real moment 10.0 is > 0.25 s past
+    expect(a.due(12)).toEqual([]); // neither the gesture nor its look fire late
+    const b = new Timeline();
+    b.planSegment(0, late, 10, []);
+    expect(b.due(11).map((x) => x.kind)).toEqual(["look", "gesture"]);
+    expect(b.refineWords(0, [0, 0.2, 0.35, 0.5, 1.6])).toBe("none");
+    expect(b.due(12)).toEqual([]);
   });
 });
 

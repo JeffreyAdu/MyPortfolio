@@ -10,6 +10,7 @@
  * evals/studio/cases/*.json (ChatGPT-owned). Automatic checks only; grounded accuracy
  * needs the human/LLM-judge pass described in the plan.
  */
+import "../../services/studio-api/scripts/assert-tls.ts";
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

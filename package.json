@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "studio:corpus": "node scripts/studio/build-corpus.ts",
     "studio:test": "vitest run src/studio",
-    "studio:rig": "node scripts/studio/check-rig-contract.ts"
+    "studio:rig": "node services/studio-api/scripts/clean-env.mjs node scripts/studio/check-rig-contract.ts",
+    "studio:sync": "node services/studio-api/scripts/clean-env.mjs node scripts/studio/rive-sync.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

@@ -110,11 +110,14 @@ The Cartesia request and event shapes are coded from the docs and have not been 
 ## 5. Limitations and known issues
 
 - **Throwaway mock content.** The mock LLM answers from real corpus text with a fixed template. It fails 3 of the 6 seed eval cases on purpose: it cannot identify as an AI on request or classify scope. Those checks are there for real models.
-- **Gesture placement on early audio.** Gestures are placed when a segment's first audio chunk arrives, using whatever word timings exist at that moment. If timings arrive later (as in the mock), `onWord` falls back to 0.2 s after the segment start.
+- ~~Gesture placement on early audio~~ **Resolved after review:** a word-tied gesture is placed at a text-based estimate (15 chars/s) and moved to the real word by `Timeline.refineWords` when timings arrive. A correction more than 0.25 s in the past drops the gesture rather than firing it late. One that arrives after the gesture fired changes nothing. Covered by 3 new unit tests.
 - **Rate limit is per isolate only.** Production needs a Durable Object or Rate Limiting binding, a daily spend ceiling and Turnstile (planned, M2+).
 - **STT is a mock.** The Cartesia STT path is untested, and `MediaRecorder` mime types on iOS Safari still need checking.
 - **No shared-content sanitisation step.** Project MDX is converted to prose with regexes. This is fine for the current seven entries; revisit if the content gets complex.
-- **Insecure TLS setting in this environment.** `NODE_TLS_REJECT_UNAUTHORIZED=0` is set, so npm and Node skip certificate checks. This should be removed from the machine's environment. It does not affect the Worker in production.
+- ~~Insecure TLS setting~~ **Resolved after review.** Root cause: the Anima VS Code extension (`animaapp.vscode-anima` 1.3.12) runs `process.env.NODE_TLS_REJECT_UNAUTHORIZED="0"` and `NODE_ENV="production"` unconditionally on activation. VS Code's extension host is shared, so every terminal and agent launched from VS Code inherits both values. Neither is set in the Windows user or machine environment.
+  - Mitigation in the repo, which breaks nothing else: `services/studio-api/scripts/clean-env.mjs` strips both values for every studio npm script, and `assert-tls.ts` makes credential-using scripts refuse to run if verification is off. Verified: `expired.badssl.com` is rejected (`CERT_HAS_EXPIRED`) and valid hosts work.
+  - Supply chain: the Worker dependencies were reinstalled with verification on, and all 149 lockfile integrity hashes matched. `yarn install --check-cache` re-fetched every Yarn package securely with no checksum mismatch.
+  - Remaining choice for Jeffrey: disable Anima for this workspace, or entirely if it's unused. That removes the problem for every other project too.
 
 ## 6. Reproduce
 

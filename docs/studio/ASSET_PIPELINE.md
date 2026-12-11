@@ -67,19 +67,27 @@ Everything else can be scripted or written in RML.
 
 ## 4. Round-trip protocol (one writer at a time)
 
+The link between the editor and Git is the CLI's own cloud sync (`rive push` / `rive pull`, linked through `push:` in `rive.yaml`). `scripts/studio/rive-sync.ts` (`yarn studio:sync`) wraps it, because `rive pull` overwrites local files and `rive push` replaces the remote file, both without checks.
+
 ```
-art parts (PNG/SVG) ─▶ RML project in art/studio/character/rive/ (Claude: placement, bones, script meshes, state machines)
-                       │  rive . --rev=build/jeffrey.rev   (Editor file; not counted against the allowance)
-                       ▼
-                  Rive Editor (Jeffrey: weights, face, acting)  ─▶ export .rev
-                       │  rive create tmp --from-rev=jeffrey.rev → copy .rml over the project (keep rive.yaml, assets)
-                       ▼
-                  commit "art: editor pass N"  ─▶ RML edits resume
+RML project in Git ──yarn studio:sync push──▶ Rive file in the "Jeffrey Studio" project
+     ▲                                                │  visual work in the web/desktop editor
+     │                                                ▼
+     └── commit ◀── review git diff ◀── yarn studio:sync pull
 ```
 
-- Each handoff is its own commit, so the diff shows exactly what the Editor changed.
+| Guard | What it prevents |
+|---|---|
+| Git must be clean in the project folder before a pull or push | Losing uncommitted RML. Every editor change lands as a reviewable, revertible `git diff`. |
+| Remote drift check: `.rive-sync.json` stores a hash of the remote file (in pulled form) after every sync. `push` pulls the remote into a temp folder first and refuses if it changed. | Overwriting editor work nobody has pulled yet |
+| Scope: `art/studio/rive-sync.config.json` lists `allowedProjects` (only the dedicated studio project) and `protectedFiles` (the Learnly scenes, the earlier "Jeffrey Character" and "Design Work with Claude" files, untitled files) | Touching existing artwork. The CLI cannot create Rive projects, so the studio project is created once in the editor and its id is added to the allow-list. |
+
+Rules:
+
+- One writer at a time. Before editing in the editor, sync. After editing, `pull` and commit before any RML work resumes.
 - **Never** re-run a generator over the whole RML. `rive_mesh.py` patches only the `<Mesh id=…>` it is given, and refuses if that element is missing.
-- `ForcedEdge` survives in `.rev` (Editor data) but is not shipped in `.riv`. After an Editor re-triangulation, re-check the forced edges.
+- `ForcedEdge` survives in `.rev` (editor data) but is not shipped in `.riv`. After an editor re-triangulation, re-check the forced edges.
+- The `--rev` / `create --from-rev` route still works offline, but it skips the drift guard. Use it only for spikes.
 
 ## 5. Rive account (verified 2026-12-11)
 

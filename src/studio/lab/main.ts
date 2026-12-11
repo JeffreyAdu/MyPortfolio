@@ -28,6 +28,8 @@ interface TurnMetrics {
   /** Write lag: heard time when a viseme was written minus its cue time (ms). */
   visemeLagMs: number[];
   gestureLagMs: number[];
+  /** Word timings that arrived after planning: moved the gesture, or dropped it as too late. */
+  gestureRefinements: ("refined" | "dropped")[];
   fps: number[];
   underruns: number;
   interSegmentGapsMs: number[];
@@ -100,7 +102,7 @@ function perform(fx: Effect) {
       player.newTurn();
       const m: TurnMetrics = {
         turnId: null, provider: llmSel.value, tts: ttsSel.value, submitAt: performance.now(), firstAudibleMs: null, server: {},
-        visemeLagMs: [], gestureLagMs: [], fps: [], underruns: 0, interSegmentGapsMs: [], stopLatencyMs: null, interruptedAt: null,
+        visemeLagMs: [], gestureLagMs: [], gestureRefinements: [], fps: [], underruns: 0, interSegmentGapsMs: [], stopLatencyMs: null, interruptedAt: null,
         eventsAfterInterrupt: 0, usage: null, segments: 0, rejected: 0, dropped: [],
       };
       cur = m;
@@ -182,6 +184,10 @@ function onServer(ev: ServerEvent, m: TurnMetrics) {
       if (ev.words) for (const k of ["words", "start", "end"] as const) (sp.words[k] as unknown[]).push(...(ev.words[k] as unknown[]));
       const opts = { ...DEFAULT_CUE_OPTIONS, reducedMotion: state.scene.reducedMotion };
       sp.track = new CueTrack(sp.phon.phonemes.length ? phonemesToCues(sp.phon, opts) : wordsToCues(sp.words));
+      if (ev.words && sp.planned) {
+        const r = timeline.refineWords(ev.index, sp.words.start);
+        if (r !== "none" && cur) cur.gestureRefinements.push(r);
+      }
       break;
     }
     case "segment_end":
@@ -338,6 +344,7 @@ function render() {
       ["stop latency", f(m.stopLatencyMs)],
       ["segments / rejected", `${m.segments} / ${m.rejected}`],
       ["dropped intents", m.dropped.join(", ") || "–"],
+      ["gesture refinements", m.gestureRefinements.join(", ") || "–"],
     ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
   }
   $("session").innerHTML = [

@@ -1,0 +1,68 @@
+---
+/**
+ * /studio-lab — dev-only measurement page for the M1 talking placeholder.
+ * Injected by the studioLab integration in astro.config.mjs only for `astro dev`;
+ * it does not exist in production builds. Not part of the site's design system.
+ */
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Studio lab (dev)</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { color-scheme: dark; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; background: #111316; color: #e7e5e0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; }
+      main { display: grid; grid-template-rows: 1fr auto auto; padding: 16px; gap: 12px; min-width: 0; }
+      #stage { position: relative; min-height: 360px; border: 1px solid #2a2d33; border-radius: 8px; overflow: hidden; background: #1b1d21; }
+      canvas { width: 100%; height: 100%; display: block; }
+      #monitor { position: absolute; left: 12px; top: 12px; max-width: 42%; padding: 10px 12px; border-radius: 6px; background: #0b0c0e; border: 1px solid #3a3e46; font-size: 12px; display: none; }
+      #captions { min-height: 2.6em; font-size: 18px; }
+      #captions .heard { color: #fff; }
+      #captions .ahead { color: #5c6069; }
+      form { display: flex; gap: 8px; flex-wrap: wrap; }
+      input[type="text"] { flex: 1 1 260px; padding: 8px 10px; background: #1b1d21; color: inherit; border: 1px solid #3a3e46; border-radius: 6px; }
+      button, select { padding: 8px 12px; background: #24272d; color: inherit; border: 1px solid #3a3e46; border-radius: 6px; cursor: pointer; }
+      button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+      aside { border-left: 1px solid #2a2d33; padding: 16px; overflow: auto; font: 12px/1.5 ui-monospace, monospace; }
+      aside h2 { font: 600 12px ui-sans-serif, system-ui; text-transform: uppercase; letter-spacing: .06em; color: #9aa0aa; margin: 14px 0 6px; }
+      table { border-collapse: collapse; width: 100%; }
+      td { padding: 1px 0; vertical-align: top; } td:last-child { text-align: right; }
+      #log { white-space: pre-wrap; color: #9aa0aa; max-height: 40vh; overflow: auto; }
+      .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #3a2d12; color: #ffd27a; font: 600 11px ui-sans-serif; }
+      @media (max-width: 900px) { body { grid-template-columns: 1fr; } aside { border-left: 0; border-top: 1px solid #2a2d33; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="stage">
+        <canvas id="rive" aria-label="Animated placeholder of Jeffrey AI" role="img"></canvas>
+        <div id="monitor" aria-live="polite"></div>
+      </div>
+      <div id="captions" aria-live="off"></div>
+      <form id="ask">
+        <input id="q" type="text" maxlength="500" autocomplete="off" placeholder="Ask about a project… (Esc stops)" aria-label="Question" />
+        <button type="submit">Ask</button>
+        <button type="button" id="mic" aria-pressed="false">Hold to talk</button>
+        <button type="button" id="stop">Stop</button>
+        <select id="llm" aria-label="LLM provider"><option>mock</option><option>anthropic</option><option>openai</option></select>
+        <select id="tts" aria-label="TTS provider"><option>mock</option><option>cartesia</option></select>
+      </form>
+      <p><span class="badge">AI</span> Jeffrey AI is an AI representation of Jeffrey, answering only from approved portfolio material. Placeholder art. Dev lab.</p>
+      <div id="sr" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+    </main>
+    <aside>
+      <h2>State</h2><div id="state"></div>
+      <h2>Last turn</h2><table id="turn"></table>
+      <h2>Session</h2><table id="session"></table>
+      <h2>Log</h2><div id="log"></div>
+    </aside>
+    <script>
+      import "./main.ts";
+    </script>
+  </body>
+</html>

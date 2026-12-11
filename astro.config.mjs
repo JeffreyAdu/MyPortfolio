@@ -5,6 +5,20 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
+/**
+ * Inside Jeffrey's Studio dev lab. The route exists only under `astro dev`:
+ * production builds never see it (docs/studio/IMPLEMENTATION_ROADMAP.md, M1).
+ * @type {import("astro").AstroIntegration}
+ */
+const studioLab = {
+  name: "studio-lab",
+  hooks: {
+    "astro:config:setup": ({ command, injectRoute }) => {
+      if (command === "dev") injectRoute({ pattern: "/studio-lab", entrypoint: "./src/studio/lab/StudioLab.astro" });
+    },
+  },
+};
+
 export default defineConfig({
   site: "https://jeffreyadu.com",
   trailingSlash: "always",
@@ -17,6 +31,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes("/404"),
     }),
+    studioLab,
   ],
 
   markdown: {

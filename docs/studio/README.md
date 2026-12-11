@@ -12,4 +12,5 @@
 | [IMPLEMENTATION_ROADMAP](IMPLEMENTATION_ROADMAP.md) | Structure, milestones, gates, decisions, risks |
 | [ACCEPTANCE_CRITERIA](ACCEPTANCE_CRITERIA.md) | What the vertical slice must prove |
 | [COLLABORATION](COLLABORATION.md) | Who owns which paths; branch and review rules |
+| [M1_REPORT](M1_REPORT.md) | M1 talking-placeholder slice: measurements, rig contract, limitations |
 | [spikes/](spikes/) | Reproducible capability spikes |

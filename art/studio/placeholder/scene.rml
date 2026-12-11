@@ -1,0 +1,444 @@
+<Rive version="1" kind="fragment">
+    <!-- M1 talking placeholder. THROWAWAY ART: the shapes exist only to make the
+         contract visible for measurement. The view model, layers and transitions
+         are the part that carries forward (docs/studio/CHARACTER_RIG.md §3–4). -->
+
+    <DataEnumCustom name="Behaviour" id="0:70">
+        <DataEnumValue key="idle" value="Idle" id="0:71"/>
+        <DataEnumValue key="listening" value="Listening" id="0:72"/>
+        <DataEnumValue key="thinking" value="Thinking" id="0:73"/>
+        <DataEnumValue key="speaking" value="Speaking" id="0:74"/>
+    </DataEnumCustom>
+    <DataEnumCustom name="Attention" id="0:75">
+        <DataEnumValue key="visitor" value="Visitor" id="0:76"/>
+        <DataEnumValue key="monitor" value="Monitor" id="0:77"/>
+        <DataEnumValue key="whiteboard" value="Whiteboard" id="0:78"/>
+        <DataEnumValue key="exhibit" value="Exhibit" id="0:79"/>
+        <DataEnumValue key="away" value="Away" id="0:80"/>
+    </DataEnumCustom>
+    <DataEnumCustom name="Expression" id="0:81">
+        <DataEnumValue key="neutral" value="Neutral" id="0:82"/>
+        <DataEnumValue key="warm" value="Warm" id="0:83"/>
+        <DataEnumValue key="curious" value="Curious" id="0:84"/>
+        <DataEnumValue key="focused" value="Focused" id="0:85"/>
+        <DataEnumValue key="amused" value="Amused" id="0:86"/>
+        <DataEnumValue key="apologetic" value="Apologetic" id="0:87"/>
+    </DataEnumCustom>
+
+    <ViewModel defaultInstanceId="0:41" name="Jeffrey" id="0:40">
+        <ViewModelPropertyEnumCustom enumId="0:70" name="behaviour" id="0:42"/>
+        <ViewModelPropertyNumber name="viseme" id="0:43"/>
+        <ViewModelPropertyEnumCustom enumId="0:75" name="attention" id="0:44"/>
+        <ViewModelPropertyEnumCustom enumId="0:81" name="expression" id="0:45"/>
+        <ViewModelPropertyNumber name="lookX" id="0:46"/>
+        <ViewModelPropertyNumber name="lookY" id="0:47"/>
+        <ViewModelPropertyTrigger name="wave" id="0:48"/>
+        <ViewModelPropertyTrigger name="point" id="0:49"/>
+        <ViewModelPropertyTrigger name="openPalms" id="0:50"/>
+        <ViewModelPropertyTrigger name="nod" id="0:51"/>
+        <ViewModelPropertyBoolean name="reducedMotion" id="0:52"/>
+        <ViewModelPropertyTrigger name="gestureFinished" id="0:53"/>
+        <ViewModelInstance exports="true" name="Default" id="0:41">
+            <ViewModelInstanceEnum propertyValue="0:71" viewModelPropertyId="0:42"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
+            <ViewModelInstanceEnum propertyValue="0:76" viewModelPropertyId="0:44"/>
+            <ViewModelInstanceEnum propertyValue="0:82" viewModelPropertyId="0:45"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:46"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:47"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:48"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:49"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:50"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:51"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:52"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:53"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <Artboard viewModelId="0:40" viewModelInstanceId="0:41" defaultStateMachineId="0:7" styleId="0:5" width="500" height="600" name="Jeffrey" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background"><SolidColor colorValue="FF1B1D21" name="Color"/></Fill>
+
+        <Node x="250" y="80" name="LookTarget" id="0:120"/>
+        <Node x="330" y="530" name="HandTarget" id="0:121"/>
+
+        <RootBone x="250" y="560" length="200" rotation="-1.5707964" name="Torso" id="0:100">
+            <Bone length="22" name="Neck" id="0:101">
+                <Bone length="90" name="Head" id="0:102">
+                    <IKConstraint targetId="0:120" parentBoneCount="0" strength="0.35" name="HeadAim"/>
+                    <!-- head-bone space: +x is up the screen; the Face node turns it upright -->
+                    <Node x="45" rotation="1.5707964" name="Face" id="0:104">
+                        <Node y="-14" name="Brows" id="0:160">
+                            <Shape x="-18" name="BrowL" id="0:161">
+                                <Rectangle width="18" height="3.5" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF1A1410" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="18" name="BrowR" id="0:162">
+                                <Rectangle width="18" height="3.5" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF1A1410" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                        <Node name="Eyes" id="0:150">
+                            <Shape x="-17" name="EyeL">
+                                <Ellipse width="8" height="10" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF141414" name="C"/></Fill>
+                            </Shape>
+                            <Shape x="17" name="EyeR">
+                                <Ellipse width="8" height="10" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF141414" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                        <Node y="24" name="Mouth" id="0:139">
+                            <Shape name="LipLine" id="0:142">
+                                <Rectangle width="24" height="2.2" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF4A2018" name="C"/></Fill>
+                            </Shape>
+                            <Shape y="-3" name="Teeth" id="0:141">
+                                <Rectangle width="18" height="4" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FFF1ECE4" name="C"/></Fill>
+                            </Shape>
+                            <Shape name="MouthOpening" id="0:140">
+                                <Ellipse width="24" height="12" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF4A1F18" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                    </Node>
+                    <Shape x="45" name="HeadShape">
+                        <Ellipse width="96" height="80" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF8C5A3C" name="C"/></Fill>
+                    </Shape>
+                    <Shape x="38" name="Hood">
+                        <Ellipse width="120" height="112" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF24272D" name="C"/></Fill>
+                    </Shape>
+                </Bone>
+            </Bone>
+            <!-- right arm (viewer's right), nested so it rides the torso; IK to HandTarget -->
+            <RootBone x="175" y="72" length="88" rotation="3.1415927" name="UpperArmR" id="0:110">
+                <Bone length="88" name="ForearmR" id="0:111">
+                    <IKConstraint targetId="0:121" parentBoneCount="1" name="ArmIK"/>
+                    <Shape name="ForearmRShape">
+                        <Rectangle width="88" height="30" originX="0" originY="0.5" cornerRadiusTL="12" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF2C3038" name="C"/></Fill>
+                    </Shape>
+                </Bone>
+                <Shape name="UpperArmRShape">
+                    <Rectangle width="92" height="34" originX="0" originY="0.5" cornerRadiusTL="14" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF2C3038" name="C"/></Fill>
+                </Shape>
+            </RootBone>
+            <RootBone x="175" y="-72" length="88" rotation="3.1415927" name="UpperArmL" id="0:112">
+                <Bone length="88" rotation="-0.1" name="ForearmL" id="0:113">
+                    <Shape name="ForearmLShape">
+                        <Rectangle width="88" height="30" originX="0" originY="0.5" cornerRadiusTL="12" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF2C3038" name="C"/></Fill>
+                    </Shape>
+                </Bone>
+                <Shape name="UpperArmLShape">
+                    <Rectangle width="92" height="34" originX="0" originY="0.5" cornerRadiusTL="14" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF2C3038" name="C"/></Fill>
+                </Shape>
+            </RootBone>
+            <Shape x="95" name="TorsoShape">
+                <Rectangle width="200" height="150" cornerRadiusTL="36" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF24272D" name="C"/></Fill>
+            </Shape>
+        </RootBone>
+
+        <Joystick posX="250" posY="300" width="100" height="100" xId="0:130" yId="0:131" name="Look" id="0:26">
+            <DataBindContext sourcePathIds="0:40-0:46" propertyKey="299"/>
+            <DataBindContext sourcePathIds="0:40-0:47" propertyKey="300"/>
+        </Joystick>
+
+        <StateMachine name="Jeffrey" id="0:7">
+            <!-- 1. Breath (off under reduced motion) -->
+            <StateMachineLayer name="Breath" id="0:300">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:301"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:200" id="0:301">
+                    <StateTransition stateToId="0:302" duration="300">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:52" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="200" y="150" animationId="0:202" id="0:302">
+                    <StateTransition stateToId="0:301" duration="300">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:52" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- 2. Behaviour: idle / listening / thinking / speaking -->
+            <StateMachineLayer name="Behaviour" id="0:310">
+                <AnyState x="0" y="-150">
+                    <StateTransition stateToId="0:311" duration="250" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:71"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:312" duration="250" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:72"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:313" duration="300" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:73"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:314" duration="200" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:42" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:74"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="-200" y="0"><StateTransition stateToId="0:311"/></EntryState>
+                <AnimationState x="0" y="0" animationId="0:230" id="0:311"/>
+                <AnimationState x="200" y="0" animationId="0:231" id="0:312"/>
+                <AnimationState x="400" y="0" animationId="0:232" id="0:313"/>
+                <AnimationState x="600" y="0" animationId="0:233" id="0:314"/>
+            </StateMachineLayer>
+
+            <!-- 3. Attention: moves LookTarget to an authored anchor -->
+            <StateMachineLayer name="Attention" id="0:320">
+                <AnyState x="0" y="-150">
+                    <StateTransition stateToId="0:321" duration="350" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:44" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:76"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:322" duration="350" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:44" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:77"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:323" duration="350" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:44" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:78"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:324" duration="350" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:44" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:79"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:325" duration="350" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:44" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:80"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="-200" y="0"><StateTransition stateToId="0:321"/></EntryState>
+                <AnimationState x="0" y="0" animationId="0:240" id="0:321"/>
+                <AnimationState x="200" y="0" animationId="0:241" id="0:322"/>
+                <AnimationState x="400" y="0" animationId="0:242" id="0:323"/>
+                <AnimationState x="600" y="0" animationId="0:243" id="0:324"/>
+                <AnimationState x="800" y="0" animationId="0:244" id="0:325"/>
+            </StateMachineLayer>
+
+            <!-- 4. Expression: brows -->
+            <StateMachineLayer name="Expression" id="0:330">
+                <AnyState x="0" y="-150">
+                    <StateTransition stateToId="0:331" duration="220" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:45" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:82"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:332" duration="220" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:45" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:83"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:333" duration="220" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:45" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:84"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:334" duration="220" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:45" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:85"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:335" duration="220" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:45" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:86"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:336" duration="220" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyEnum><DataBindContext sourcePathIds="0:40-0:45" propertyKey="637"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="0:87"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="-200" y="0"><StateTransition stateToId="0:331"/></EntryState>
+                <AnimationState x="0" y="0" animationId="0:260" id="0:331"/>
+                <AnimationState x="200" y="0" animationId="0:261" id="0:332"/>
+                <AnimationState x="400" y="0" animationId="0:262" id="0:333"/>
+                <AnimationState x="600" y="0" animationId="0:263" id="0:334"/>
+                <AnimationState x="800" y="0" animationId="0:264" id="0:335"/>
+                <AnimationState x="1000" y="0" animationId="0:265" id="0:336"/>
+            </StateMachineLayer>
+
+            <!-- 5. Blink -->
+            <StateMachineLayer name="Blink" id="0:340">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:341"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:201" id="0:341"/>
+            </StateMachineLayer>
+
+            <!-- 6. Gestures: triggers → one-shot → rest; fires gestureFinished on the way out -->
+            <StateMachineLayer name="Gesture" id="0:350">
+                <AnyState x="0" y="-200">
+                    <StateTransition stateToId="0:352" duration="150"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:48" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:353" duration="150"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:49" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:354" duration="150"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:50" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:355" duration="120"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:51" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="-200" y="0"><StateTransition stateToId="0:351"/></EntryState>
+                <AnimationState x="0" y="0" animationId="0:254" id="0:351"/>
+                <AnimationState x="200" y="0" animationId="0:250" reset="true" id="0:352">
+                    <StateMachineFireTrigger viewModelPathIds="0:40-0:53" occursValue="atEnd"/>
+                    <StateTransition stateToId="0:351" duration="250" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="200" y="100" animationId="0:251" reset="true" id="0:353">
+                    <StateMachineFireTrigger viewModelPathIds="0:40-0:53" occursValue="atEnd"/>
+                    <StateTransition stateToId="0:351" duration="300" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="200" y="200" animationId="0:252" reset="true" id="0:354">
+                    <StateMachineFireTrigger viewModelPathIds="0:40-0:53" occursValue="atEnd"/>
+                    <StateTransition stateToId="0:351" duration="300" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="200" y="300" animationId="0:253" reset="true" id="0:355">
+                    <StateMachineFireTrigger viewModelPathIds="0:40-0:53" occursValue="atEnd"/>
+                    <StateTransition stateToId="0:351" duration="150" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- 7. Mouth: 13 visemes from the `viseme` number (CHARACTER_RIG.md §5) -->
+            <StateMachineLayer name="Mouth" id="0:360">
+                <AnyState x="0" y="-200">
+                    <StateTransition stateToId="0:400" duration="60" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:401" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:402" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="2"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:403" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="3"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:404" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="4"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:405" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="5"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:406" duration="25" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="6"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:407" duration="35" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="7"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:408" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="8"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:409" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="9"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:410" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="10"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:411" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="11"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:412" duration="40" enableEarlyExit="true"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:43" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="12"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="-200" y="0"><StateTransition stateToId="0:400"/></EntryState>
+                <AnimationState x="0" y="0" animationId="0:210" id="0:400"/>
+                <AnimationState x="150" y="0" animationId="0:211" id="0:401"/>
+                <AnimationState x="300" y="0" animationId="0:212" id="0:402"/>
+                <AnimationState x="450" y="0" animationId="0:213" id="0:403"/>
+                <AnimationState x="600" y="0" animationId="0:214" id="0:404"/>
+                <AnimationState x="750" y="0" animationId="0:215" id="0:405"/>
+                <AnimationState x="900" y="0" animationId="0:216" id="0:406"/>
+                <AnimationState x="0" y="150" animationId="0:217" id="0:407"/>
+                <AnimationState x="150" y="150" animationId="0:218" id="0:408"/>
+                <AnimationState x="300" y="150" animationId="0:219" id="0:409"/>
+                <AnimationState x="450" y="150" animationId="0:220" id="0:410"/>
+                <AnimationState x="600" y="150" animationId="0:221" id="0:411"/>
+                <AnimationState x="750" y="150" animationId="0:222" id="0:412"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- Breath and blink -->
+        <LinearAnimation loopValue="loop" duration="300" name="Breathe" id="0:200">
+            <KeyedObject objectId="0:100">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-1.5707964" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.552" interpolationType="cubic" frame="150"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.5707964" interpolationType="linear" frame="300"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.012" interpolationType="cubic" frame="150"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="300"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Still" id="0:202">
+            <KeyedObject objectId="0:100">
+                <KeyedProperty property="rotation"><KeyFrameDouble value="-1.5707964" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="250" name="Blink" id="0:201">
+            <KeyedObject objectId="0:150">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="hold" frame="0"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="236"/>
+                    <KeyFrameDouble value="0.1" interpolationType="linear" frame="240"/>
+                    <KeyFrameDouble value="1" interpolationType="hold" frame="246"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Visemes: every pose keys the same four properties -->
+        <LinearAnimation duration="1" name="V00_rest" id="0:210"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.9" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.12" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V01_AA" id="0:211"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="1.45" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0.6" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V02_EH" id="0:212"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="1.1" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.9" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0.8" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V03_IY" id="0:213"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="1.25" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.55" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V04_OW" id="0:214"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.7" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="1.15" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V05_UW" id="0:215"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.5" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.7" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V06_MBP" id="0:216"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.95" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.04" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V07_FV" id="0:217"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.35" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V08_TH" id="0:218"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.95" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.5" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0.8" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V09_L" id="0:219"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.9" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.8" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0.6" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V10_CDGK" id="0:220"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.95" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.6" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0.7" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V11_SZ" id="0:221"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="1.1" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.35" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="V12_CHJ" id="0:222"><KeyedObject objectId="0:140"><KeyedProperty property="scaleX"><KeyFrameDouble value="0.75" interpolationType="hold"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble value="0.75" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:141"><KeyedProperty property="opacity"><KeyFrameDouble value="0.5" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:142"><KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+
+        <!-- Behaviour poses (head bone) -->
+        <LinearAnimation duration="1" name="B_idle" id="0:230"><KeyedObject objectId="0:102"><KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="B_listening" id="0:231"><KeyedObject objectId="0:102"><KeyedProperty property="rotation"><KeyFrameDouble value="-0.07" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="B_thinking" id="0:232"><KeyedObject objectId="0:102"><KeyedProperty property="rotation"><KeyFrameDouble value="0.13" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="96" name="B_speaking" id="0:233">
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.035" interpolationType="cubic" frame="48"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="96"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Attention anchors: where LookTarget sits -->
+        <LinearAnimation duration="1" name="A_visitor" id="0:240"><KeyedObject objectId="0:120"><KeyedProperty property="x"><KeyFrameDouble value="250" interpolationType="hold"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="80" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="A_monitor" id="0:241"><KeyedObject objectId="0:120"><KeyedProperty property="x"><KeyFrameDouble value="40" interpolationType="hold"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="230" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="A_whiteboard" id="0:242"><KeyedObject objectId="0:120"><KeyedProperty property="x"><KeyFrameDouble value="80" interpolationType="hold"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="40" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="A_exhibit" id="0:243"><KeyedObject objectId="0:120"><KeyedProperty property="x"><KeyFrameDouble value="470" interpolationType="hold"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="230" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="A_away" id="0:244"><KeyedObject objectId="0:120"><KeyedProperty property="x"><KeyFrameDouble value="420" interpolationType="hold"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="30" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+
+        <!-- Gestures: move the IK hand target; nod keys the neck -->
+        <LinearAnimation duration="84" name="G_wave" id="0:250">
+            <KeyedObject objectId="0:121">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="330" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="395" interpolationType="cubic" frame="18"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="420" interpolationType="cubic" frame="32"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="390" interpolationType="cubic" frame="46"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="420" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="330" interpolationType="linear" frame="84"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="530" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="250" interpolationType="cubic" frame="18"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="230" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="530" interpolationType="linear" frame="84"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="72" name="G_point" id="0:251">
+            <KeyedObject objectId="0:121">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="330" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.2" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="150" interpolationType="hold" frame="16"/>
+                    <KeyFrameDouble value="150" interpolationType="cubic" frame="56"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="330" interpolationType="linear" frame="72"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="530" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.2" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="370" interpolationType="hold" frame="16"/>
+                    <KeyFrameDouble value="370" interpolationType="cubic" frame="56"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="530" interpolationType="linear" frame="72"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="66" name="G_openPalms" id="0:252">
+            <KeyedObject objectId="0:121">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="330" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="380" interpolationType="cubic" frame="18"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="370" interpolationType="cubic" frame="44"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="330" interpolationType="linear" frame="66"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="530" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="420" interpolationType="cubic" frame="18"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="430" interpolationType="cubic" frame="44"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="530" interpolationType="linear" frame="66"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="40" name="G_nod" id="0:253">
+            <KeyedObject objectId="0:101">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.12" interpolationType="cubic" frame="12"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.02" interpolationType="cubic" frame="26"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="40"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="G_rest" id="0:254">
+            <KeyedObject objectId="0:121">
+                <KeyedProperty property="x"><KeyFrameDouble value="330" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="530" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:101">
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Expressions (brows) -->
+        <LinearAnimation duration="1" name="E_neutral" id="0:260"><KeyedObject objectId="0:160"><KeyedProperty property="y"><KeyFrameDouble value="-14" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:161"><KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:162"><KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="E_warm" id="0:261"><KeyedObject objectId="0:160"><KeyedProperty property="y"><KeyFrameDouble value="-16" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:161"><KeyedProperty property="rotation"><KeyFrameDouble value="0.12" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:162"><KeyedProperty property="rotation"><KeyFrameDouble value="-0.12" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="E_curious" id="0:262"><KeyedObject objectId="0:160"><KeyedProperty property="y"><KeyFrameDouble value="-17" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:161"><KeyedProperty property="rotation"><KeyFrameDouble value="-0.2" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:162"><KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="E_focused" id="0:263"><KeyedObject objectId="0:160"><KeyedProperty property="y"><KeyFrameDouble value="-12" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:161"><KeyedProperty property="rotation"><KeyFrameDouble value="0.15" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:162"><KeyedProperty property="rotation"><KeyFrameDouble value="-0.15" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="E_amused" id="0:264"><KeyedObject objectId="0:160"><KeyedProperty property="y"><KeyFrameDouble value="-17" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:161"><KeyedProperty property="rotation"><KeyFrameDouble value="0.05" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:162"><KeyedProperty property="rotation"><KeyFrameDouble value="-0.05" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="E_apologetic" id="0:265"><KeyedObject objectId="0:160"><KeyedProperty property="y"><KeyFrameDouble value="-15" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:161"><KeyedProperty property="rotation"><KeyFrameDouble value="-0.25" interpolationType="hold"/></KeyedProperty></KeyedObject><KeyedObject objectId="0:162"><KeyedProperty property="rotation"><KeyFrameDouble value="0.25" interpolationType="hold"/></KeyedProperty></KeyedObject></LinearAnimation>
+
+        <!-- Eye-look joystick ranges: frame 0 = -1, last = +1 -->
+        <LinearAnimation duration="60" name="LookX" id="0:130"><KeyedObject objectId="0:150"><KeyedProperty property="x"><KeyFrameDouble value="-5" interpolationType="linear" frame="0"/><KeyFrameDouble value="5" interpolationType="linear" frame="60"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="60" name="LookY" id="0:131"><KeyedObject objectId="0:150"><KeyedProperty property="y"><KeyFrameDouble value="-4" interpolationType="linear" frame="0"/><KeyFrameDouble value="4" interpolationType="linear" frame="60"/></KeyedProperty></KeyedObject></LinearAnimation>
+    </Artboard>
+</Rive>

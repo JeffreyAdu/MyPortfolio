@@ -1,0 +1,157 @@
+# Character rig: Jeffrey
+
+This document defines the runtime contract (§3), which engineering depends on, and the rig design (§1–2, §4–6), which the rigger owns. The contract has to stay stable. The rig behind it can change.
+
+## 1. Construction
+
+- **The art is drawn and rigged in the Rive Editor** by a human illustrator and rigger. Rive's documentation says the CLI cannot trace, triangulate or auto-weight meshes. Its advice is to take skinned meshes from an Editor `.rev`. The Phase 0 spike confirmed that hand-written rigs work, but they are not production quality.
+- Body parts are separate images or vector groups. Parts that deform (torso and hoodie, neck, face, hands, sleeves) get meshes skinned to bones. Rigid parts (shoes, phone, mug) are parented to bones without a mesh.
+- Each mesh vertex can have at most 4 bone influences, with weights summing to 255. Prefer 1–2 influences and parent-first weighting.
+
+## 2. Skeleton (front three-quarter view)
+
+```
+Root (ground contact, x/y locomotion)
+└─ Hips
+   ├─ Spine1 ─ Spine2 ─ Chest
+   │  ├─ Neck ─ Head
+   │  │   ├─ FaceTurn (sideways slide bone for ±20° turn)
+   │  │   ├─ Jaw
+   │  │   ├─ Brow_L, Brow_R
+   │  │   └─ Hood (secondary)
+   │  ├─ Clavicle_L ─ UpperArm_L ─ Forearm_L ─ Hand_L ─ (Fingers as 2–3 pose groups)
+   │  └─ Clavicle_R ─ UpperArm_R ─ Forearm_R ─ Hand_R ─ …
+   │  └─ Drawstring_L, Drawstring_R (secondary; Rotation/Distance constraints with lag)
+   ├─ Thigh_L ─ Shin_L ─ Foot_L ─ Toe_L
+   └─ Thigh_R ─ Shin_R ─ Foot_R ─ Toe_R
+Targets: HandTarget_L/R, FootTarget_L/R, LookTarget, HipTarget (seat)
+```
+
+Constraints:
+
+| Constraint | Setting |
+|---|---|
+| Arm IK | 2-bone (`parentBoneCount=1`) to `HandTarget_*`. Lets gestures point at world positions, such as a monitor or the whiteboard. |
+| Leg IK | 2-bone to `FootTarget_*`, so feet stay planted during weight shifts and sitting. |
+| Head aim | 1-bone look-at IK (`parentBoneCount=0`) on `Head` toward `LookTarget`, at strength around 0.4. Neck and chest take smaller shares through Rotation constraints. |
+| Eyes | Driven by a Joystick bound to `lookX`/`lookY` (spike-verified). Eye whites are clipped to the eye shape. |
+| Secondary motion | Drawstrings and hood use Rotation/Distance constraints with partial strength, giving cheap follow-through. |
+
+## 3. Runtime contract (view model `Jeffrey`)
+
+The application talks to the character **only** through this view model. No code touches node names.
+
+| Property | Type | Range / values | Notes |
+|---|---|---|---|
+| `behaviour` | enum | `idle`, `listening`, `thinking`, `speaking`, `walking`, `sitting` | Body layer state |
+| `viseme` | number (int) | 0–12, see §5 | Mouth layer. Written only on change. |
+| `mouthOpen` | number | 0–100 | Optional amplitude refinement, blended onto the viseme |
+| `expression` | enum | `neutral`, `warm`, `curious`, `focused`, `amused`, `apologetic` | Face layer |
+| `expressionIntensity` | number | 0–100 | Drives a blend |
+| `lookX`, `lookY` | number | −1..1 | Eyes (joystick), with the head following through LookTarget |
+| `attention` | enum | `visitor`, `monitor`, `whiteboard`, `exhibit`, `away` | Moves LookTarget to authored anchors. `lookX`/`lookY` add offsets on top. |
+| `gesture` | trigger set | `wave`, `point`, `openPalms`, `countOnFingers`, `shrug`, `nod`, `headTilt`, `typeOnKeyboard` | One trigger per gesture, played on the upper-body layer |
+| `gestureTarget` | enum | same anchors as `attention` | Where `point` aims (IK target anchor) |
+| `walkSpeed` | number | 0–100 | 1D blend: idle → walk |
+| `walkDirection` | number | −1..1 | Facing (mirrored rig or turn clip) |
+| `seated` | boolean | | Sit or stand transition |
+| `reducedMotion` | boolean | | Disables idle sway and secondary motion, and simplifies the mouth to 3 shapes |
+| `gestureFinished` | trigger (output) | | Fired by the state machine (`StateMachineFireTrigger`). The orchestrator listens for this instead of guessing timings. |
+
+Contract rules:
+
+- Names are camelCase, with no Luau keywords (Rive naming rules).
+- **Renaming a property is a breaking change.**
+- The contract lives in code as a typed TypeScript module (`src/studio/animation/contract.ts`). A CI check compares it against `rive inspect --json` output, so drift fails the build.
+
+## 4. State machine layers
+
+Each layer is independent. When two layers key the same property, the later layer wins, so layers are ordered from body to face.
+
+1. **Locomotion:** idle ↔ walk (1D blend on `walkSpeed`), sit ↔ stand. Owns hips, legs and root.
+2. **Body behaviour:** idle, listening (lean in, stillness), thinking (weight back, hand to chin), speaking (small rhythmic torso motion). Owns spine and chest.
+3. **Upper-body gestures:** additive one-shots fired by triggers. They return to the behaviour pose on exit time and fire `gestureFinished`. Own arms, using IK targets.
+4. **Breath:** always-on loop. Reduced-motion variant.
+5. **Head and look:** the `attention` anchors feed LookTarget, plus a joystick for the eyes.
+6. **Blink:** an irregular loop (three blink animations of different spacing, chosen at random).
+7. **Expression:** brows, eyelids and cheeks, through a blend on `expressionIntensity`, per `expression` state.
+8. **Mouth (visemes):** `AnyState` → viseme states, with transitions of 30–60 ms (spike-verified pattern). Owns the jaw and mouth art only.
+
+## 5. Viseme set and IPA mapping
+
+Cartesia phoneme timestamps use IPA ([TECHNICAL_RESEARCH](TECHNICAL_RESEARCH.md) §4). The set has 13 mouth shapes, a standard size for stylised characters:
+
+| # | Viseme | IPA phonemes (General American) |
+|---|---|---|
+| 0 | `rest` | silence, pauses |
+| 1 | `AA` (open) | ɑ, a, æ, ʌ, aɪ*, aʊ* |
+| 2 | `EH` (mid spread) | ɛ, e, eɪ*, ə, ɚ, ɝ |
+| 3 | `IY` (wide) | i, ɪ, j |
+| 4 | `OW` (round) | o, oʊ*, ɔ, ɔɪ* |
+| 5 | `UW` (tight round) | u, ʊ, w |
+| 6 | `MBP` (closed) | m, b, p |
+| 7 | `FV` (lip to teeth) | f, v |
+| 8 | `TH` (tongue) | θ, ð |
+| 9 | `L` (tongue up) | l |
+| 10 | `CDGK` (generic consonant) | t, d, n, k, ɡ, ŋ, h, ʔ, ɾ |
+| 11 | `SZ` (teeth together) | s, z |
+| 12 | `CHJ` (pursed) | ʃ, ʒ, tʃ, dʒ, ɹ |
+
+`*` Diphthongs split at their midpoint into their two component shapes. Stress marks (ˈ ˌ) and length marks are ignored.
+
+**The map is data** (`src/studio/animation/visemes.ts`), not hard-coded in the rig. It is unit-tested against the phoneme inventory documented by Cartesia.
+
+### Lip-sync scheduling rules
+
+These are tuned by eye during the vertical slice.
+
+- **Anticipation.** Switch to each viseme about 40 ms before the phoneme's start. Bilabials (`MBP`) switch about 60 ms early, because closed lips must be visible before the plosive.
+- **Merge short sounds.** Phonemes shorter than about 45 ms merge into a neighbour (preferring the more visible shape), which avoids chatter.
+- **Bilabial closure must be held for at least 1 frame** (about 16 ms), even when merged, so "b/m/p" always reads.
+- Return to `rest` for pauses longer than about 150 ms. Shorter gaps hold the previous shape.
+- **Reduced motion:** collapse to 3 shapes (`rest`, `open` = 1/2/4, `closed` = 6/7). Or turn lip sync off if the visitor prefers.
+- **Clock:** cues are evaluated against the audio clock only (AI_ARCHITECTURE.md §5).
+
+## 6. Expressions and gestures from semantics
+
+The LLM never names bones or animations. It emits intents (`expression: "curious"`, `gesture: "point", target: "whiteboard"`). The orchestrator maps intents to triggers and decides timing: it aligns a gesture to a stressed word using word timestamps, and skips it if another gesture is still running or if reduced motion is on.
+
+## 7. Source control
+
+```
+art/studio/character/
+  jeffrey.rev                 Editor source of truth for art, mesh and weights (binary, Git LFS)
+  rive/                       `rive create --from-rev` decompile: rive.yaml, *.rml, assets/
+                              (diffable; state machine and view model edits happen here)
+  REFERENCES.md               which approved photos were used (no photos in repo)
+  CHANGELOG.md                contract changes and art revisions
+public/studio/riv/jeffrey.riv signed runtime export (built output, committed or produced in CI)
+```
+
+**Ownership protocol.** There is no merge between Editor and RML, and `rive pull` overwrites the local files. Only one side may be "checked out" at a time:
+
+1. The artist works in the Editor and exports a `.rev`.
+2. Engineering runs `rive create --from-rev` (or `rive pull`) and commits.
+3. Engineering edits state machines and the view model in RML, then verifies with screenshots and `--data-dump`.
+4. Engineering runs `rive push`. The artist reviews in the Editor.
+
+Every handoff is a commit. The rule from Rive's own `AGENTS.md` applies: **never generate RML with a script.**
+
+## 8. Human refinement required
+
+| Task | Who | Why it cannot be automated well |
+|---|---|---|
+| Likeness design and turnaround sheet | Illustrator, approved by Jeffrey | Likeness judgement. No auto-trace exists in the CLI. |
+| Layered production art | Illustrator | Craft quality and consistent style |
+| Mesh topology and weights | Rigger (Editor Auto Weights + hand fixes) | Mesh quality decides how parts deform. The CLI has no weighting tools. |
+| Acting passes: idle, listen, think, gestures | Animator | Timing and personality |
+| Viseme mouth shapes for his face | Illustrator and animator | Lip-sync readability is judged by eye |
+| Final lip-sync offset tuning | Animator and engineer, on real devices | Perceptual |
+
+Engineering, including AI-assisted work, owns the RML state machines, the data contract, verification, integration and performance.
+
+## 9. Open questions for the rigger
+
+- Do we need one drawn view or two (three-quarter left and right, or a mirror)? Mirroring a likeness can look wrong, because hair parting and facial asymmetry flip with it.
+- Seated pose: the same rig with leg IK, or a separate seated artboard swapped as a nested artboard?
+- Should hand shapes be swapped images (simpler, crisper) or meshed fingers?

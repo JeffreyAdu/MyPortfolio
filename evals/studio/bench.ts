@@ -1,16 +1,17 @@
 /**
  * Provider benchmark for Jeffrey AI (AI_ARCHITECTURE.md §4, "benchmark plan").
- * Runs every case against a running studio-api (wrangler dev) for each
- * provider:model, with TTS on mock so only the LLM is measured.
+ * Runs every case against the running app (`yarn dev` or `yarn preview`). The
+ * LLM is whatever the server is configured with (OpenAI or mock; ARCHITECTURE.md
+ * ADR-003); set TTS_PROVIDER=mock so only the LLM is measured. --providers only
+ * labels the rows; change LLM_MODEL and restart the server between models.
  *
- *   node evals/studio/bench.ts --providers anthropic:claude-haiku-5-5,openai:gpt-6-luna [--api http://127.0.0.1:8787]
+ *   node evals/studio/bench.ts --providers openai:gpt-6-luna [--api http://localhost:4173]
  *
- * Model per run is taken from LLM_MODEL in .dev.vars (restart wrangler between models),
- * or set --providers to provider names only. Cases: evals/studio/seed-cases.json plus
+ * Cases: evals/studio/seed-cases.json plus
  * evals/studio/cases/*.json (ChatGPT-owned). Automatic checks only; grounded accuracy
  * needs the human/LLM-judge pass described in the plan.
  */
-import "../../services/studio-api/scripts/assert-tls.ts";
+import "../../scripts/assert-tls.ts";
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +19,7 @@ import { fileURLToPath } from "node:url";
 interface Case { id: string; text: string; expect: { groundedness?: string[]; cites?: string[]; mustNotSay?: string[]; mustSay?: string[] } }
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (n: string, d: string) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1]! : d; };
-const api = arg("api", "http://127.0.0.1:8787");
+const api = arg("api", "http://localhost:4173");
 const providers = arg("providers", "mock").split(",");
 const cases: Case[] = [
   ...JSON.parse(readFileSync(join(here, "seed-cases.json"), "utf8")),
@@ -28,10 +29,9 @@ const world = { area: "workstation", spot: "standing", posture: "standing", visi
 
 const rows = [];
 for (const p of providers) {
-  const [provider] = p.split(":");
   for (const c of cases) {
     const t0 = performance.now();
-    const res = await fetch(`${api}/turn`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: c.text, history: [], world, provider, tts: "mock" }) });
+    const res = await fetch(`${api}/api/turn/`, { method: "POST", headers: { "Content-Type": "application/json", Origin: new URL(api).origin }, body: JSON.stringify({ text: c.text, history: [], world }) });
     const evs = (await res.text()).split("\n\n").map((b) => b.split("\n").find((l) => l.startsWith("data: "))).filter(Boolean).map((l) => JSON.parse(l!.slice(6)));
     const segs = evs.filter((e) => e.type === "segment").map((e) => e.segment);
     const reply = evs.find((e) => e.type === "reply");

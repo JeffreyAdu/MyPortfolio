@@ -29,3 +29,25 @@ Thumbs.db
 # hosting
 .netlify
 .vercel
+
+# Vinext / Cloudflare
+.vinext/
+.cloudflare/
+.next/
+next-env.d.ts
+.dev.vars*
+!.dev.vars.example
+*.tsbuildinfo
+
+# generated at build (scripts/studio/build-corpus.ts, scripts/build-brand-assets.mjs)
+src/server/knowledge/corpus.json
+public/og/
+public/favicon-32.png
+public/apple-touch-icon.png
+public/icon-512.png
+
+# Internal inspection screenshots from the measurement harness (never published)
+docs/studio/measurements/shots/
+
+# Raw per-run measurement dumps (summaries in latest-*.json are kept)
+docs/studio/measurements/raw/

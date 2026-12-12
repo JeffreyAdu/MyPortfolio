@@ -1,6 +1,0 @@
-# Copy to .dev.vars (gitignored). Leave a key empty to keep that provider on mock.
-ANTHROPIC_API_KEY=
-OPENAI_API_KEY=
-CARTESIA_API_KEY=
-# Stock voice for the spike (any Cartesia voice id). Jeffrey's clone replaces it later.
-CARTESIA_VOICE_ID=

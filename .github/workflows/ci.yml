@@ -1,10 +1,13 @@
 name: CI
 
-# Type-checks and builds the site. Deploys nothing.
+# Builds, type-checks and tests the Vinext app. Deploys nothing.
 on:
   push:
-    branches: [main, astro-redesign]
+    branches: [main, studio-dev, app/vinext-migration]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -16,4 +19,8 @@ jobs:
           node-version: 22
       - run: corepack enable
       - run: yarn install --immutable
+      # Build first: it generates the studio corpus, brand assets and Worker types that check reads.
       - run: yarn build
+      - run: yarn check
+      - run: yarn test
+      # Local gates (need the Rive CLI or a browser): yarn studio:rig, yarn test:runtime, yarn test:negative.

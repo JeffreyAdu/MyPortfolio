@@ -1,0 +1,37 @@
+/* Ported from the scoped <style> of src/components/site/Header.astro.
+   Selectors are prefixed with .site-header so they stay local without Astro's scoping. */
+.site-header {
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+}
+.site-header:has(.mobile-nav[open]) {
+  background: var(--bg);
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-rule linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+  @keyframes header-rule {
+    to {
+      border-bottom-color: var(--line);
+    }
+  }
+}
+.site-header .nav-link[aria-current="page"] {
+  background: var(--bg-sunken);
+}
+.site-header .mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+.site-header .mobile-nav .icon-close {
+  display: none;
+}
+.site-header .mobile-nav[open] .icon-open {
+  display: none;
+}
+.site-header .mobile-nav[open] .icon-close {
+  display: block;
+}

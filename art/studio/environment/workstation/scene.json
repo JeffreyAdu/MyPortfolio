@@ -1168,6 +1168,10 @@
         303,
         257
       ],
+      "deliverSize": [
+        1920,
+        1080
+      ],
       "format": "png-or-webp",
       "transparent": false,
       "kind": "content",
@@ -1203,6 +1207,10 @@
         366,
         221
       ],
+      "deliverSize": [
+        1920,
+        1080
+      ],
       "format": "png-or-webp",
       "transparent": false,
       "kind": "content",
@@ -1237,6 +1245,10 @@
         760,
         340,
         195
+      ],
+      "deliverSize": [
+        1920,
+        1080
       ],
       "format": "png-or-webp",
       "transparent": false,

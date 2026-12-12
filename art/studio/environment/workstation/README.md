@@ -32,6 +32,34 @@
 
 The reference is 1672×941. The master canvas is 2.3× larger, so produce assets at full detail rather than by enlarging the crops.
 
+## Intake
+
+Each delivered file is checked and integrated on its own; assembly does not wait for the full set.
+
+```
+python scripts/studio/asset_intake.py art/studio/environment/workstation <delivered-file>...
+```
+
+- **Checks:**
+  - the name maps to an asset and state in `scene.json`;
+  - PNG or WebP, 8-bit, sRGB (other profiles are converted);
+  - transparency as specified;
+  - exact size.
+- **Alignment:** the asset is compared with its reference crop, and the best-fit offset and scale are reported. This measures placement, not artistic quality: assets that are partly hidden in the reference score lower by nature.
+- **Near-misses are conformed with a warning:**
+  - An opaque asset of the wrong size is scaled to cover its box and cropped where it best matches the reference.
+  - A transparent asset is resized only if its aspect ratio matches.
+
+  Re-exporting at the exact size is still the fix.
+- **Output:**
+  - `assets/<name>.png`;
+  - `intake/<name>.json`: the checks, measurements, transform and hashes;
+  - `intake/<name>.jpg`: reference crop, asset and a 50% overlay, for human review;
+  - `reference/assembly.jpg`: every accepted asset in band order over the greyed reference.
+- **Rive:** add each accepted asset to its band in `rive/scene.rml`, at x, y = box / 2 and scale 0.5. The tool lists any accepted asset that is still missing there.
+
+Monitor content (`content_monitor_*`) is delivered flat at `deliverSize` (1920×1080), so it gets no alignment check.
+
 ## Provisional
 
 These values are starting points and will be tuned on the first real assets:

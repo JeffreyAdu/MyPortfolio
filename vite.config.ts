@@ -9,11 +9,15 @@ import remarkGfm from "remark-gfm";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import type { Plugin } from "vite";
 
-/** @mdx-js/rollup drops the query before matching, so it would also compile `?raw` imports. */
+/**
+ * @mdx-js/rollup drops the query before matching, so it would also compile `?raw` imports.
+ * `enforce: "pre"` compiles MDX before other plugins parse it as JavaScript (needed in dev).
+ */
 function mdxExceptRaw(plugin: Plugin): Plugin {
   const transform = plugin.transform as (this: unknown, code: string, id: string) => unknown;
   return {
     ...plugin,
+    enforce: "pre",
     transform(code, id) {
       if (/[?&]raw(&|$)/.test(id)) return null;
       return transform.call(this, code, id) as ReturnType<Extract<Plugin["transform"], Function>>;

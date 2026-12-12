@@ -1,5 +1,7 @@
 # Inside Jeffrey's Studio: documentation
 
+**Current architecture (approved 2026-12-12): [ARCHITECTURE.md](ARCHITECTURE.md).** Studio-first, Vinext/React on Cloudflare Workers, one application, OpenAI + Cartesia. This supersedes conflicting framework, routing, provider and repository-layout decisions in older documents; historical M1 evidence remains unchanged.
+
 | Document | What it covers |
 |---|---|
 | [PRODUCT_VISION](PRODUCT_VISION.md) | Why, for whom, principles, non-goals |

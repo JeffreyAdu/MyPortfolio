@@ -43,10 +43,12 @@
       1.1,
       1.35
     ],
+    "characterHeightM": 1.73,
+    "characterHeight": "Jeffrey (1.73 m) standing with feet at floor y has a height of characterHeightM / cameraHeightM x (y - horizonY) = 1.4417 x (y - horizonY) master px (provisional: about +/-12% from the camera-height range).",
+    "scaleCheck": "Checked against furniture drawn in the reference at the same floor depth, using 1.73 m: office chair overall ~1.1 m (typical 1.05-1.25), guitar on its stand ~1.2 m (instrument ~1.0 m plus stand), desk top ~0.67 m (typical 0.72-0.76, so the painted desk reads slightly low). All within the stated tolerance; final scale is confirmed against the character art.",
     "method": "Least-squares fit of edge lines detected in the reference: whiteboard, shelf boards, rug, floor boards and coffee-table long edges (left family); window transom, desk edges, wall base and coffee-table short edges (right family). Typical deviation of a single edge from the fitted guides is 1-2 degrees; the reference is a painting, so follow these guides for new assets rather than measuring individual reference edges.",
     "leftFamily": "Back wall (whiteboard, shelves), rug and coffee table long sides, floorboards: lines run to vanishingLeft.",
-    "rightFamily": "Window wall, desk long edges, wall base, coffee table short sides: lines run to vanishingRight.",
-    "characterHeight": "Jeffrey (1.80 m) standing with feet at floor y has a height of 1.5 x (y - horizonY) master px (provisional: +/-12% from the camera-height estimate)."
+    "rightFamily": "Window wall, desk long edges, wall base, coffee table short sides: lines run to vanishingRight."
   },
   "lighting": {
     "key": "Natural light from the window, upper left of frame (warm sunset in 'evening', neutral daylight in 'day').",
@@ -127,7 +129,7 @@
         1.77,
         -10.91
       ],
-      "characterHeightPx": 331,
+      "characterHeightPx": 317,
       "description": "Entrance from the far office, behind the shelving unit."
     },
     {
@@ -140,7 +142,7 @@
         5.18,
         2.82
       ],
-      "characterHeightPx": 882,
+      "characterHeightPx": 848,
       "description": "In front of the bookshelf."
     },
     {
@@ -153,7 +155,7 @@
         5.27,
         4.45
       ],
-      "characterHeightPx": 1064,
+      "characterHeightPx": 1022,
       "description": "Main talking position at the back edge of the rug, between whiteboard and shelf."
     },
     {
@@ -166,7 +168,7 @@
         3.83,
         3.37
       ],
-      "characterHeightPx": 834,
+      "characterHeightPx": 800,
       "description": "Standing right of the whiteboard, turned three-quarters to the camera."
     },
     {
@@ -179,7 +181,7 @@
         3.58,
         4.74
       ],
-      "characterHeightPx": 937,
+      "characterHeightPx": 900,
       "description": "Standing beside the desk, right of the chair."
     },
     {
@@ -192,7 +194,7 @@
         3.18,
         5.47
       ],
-      "characterHeightPx": 978,
+      "characterHeightPx": 940,
       "description": "Seated in the chair (state 'turned_out'), facing the camera."
     }
   ],

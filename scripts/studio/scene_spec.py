@@ -59,6 +59,12 @@ def validate(scene: dict) -> list[str]:
             errors.append(f"{i}: files do not match states")
         if "states" not in a and "file" not in a:
             errors.append(f"{i}: no file")
+    per = scene["perspective"]
+    k = per["characterHeightM"] / per["cameraHeightM"]
+    for s in scene["spots"]:
+        want = round(k * (s["floor"][1] - per["horizonY"]))
+        if abs(s["characterHeightPx"] - want) > 2:
+            errors.append(f"spot {s['id']}: characterHeightPx {s['characterHeightPx']}, perspective gives {want}")
     spots = {s["id"] for s in scene["spots"]}
     for p in scene["paths"]:
         for end in (p["from"], p["to"]):
@@ -124,7 +130,7 @@ def render(dirpath: Path, scene: dict) -> None:
         x0, y0, *_ = B(hs["box"])
         d.text((x0 + 4, y0 + 4), f"hotspot:{hs['id']}", fill=(0, 255, 255, 255), font=f_small, stroke_width=2,
                stroke_fill=(0, 0, 0, 255))
-    d.text((8, im.height - 24), "white boxes: Jeffrey's height (1.80 m) at each spot.  green: walk paths.  yellow: anchors.",
+    d.text((8, im.height - 24), f"white boxes: Jeffrey's height ({per['characterHeightM']:.2f} m) at each spot.  green: walk paths.  yellow: anchors.",
            fill=(255, 255, 255, 255), font=f_med, stroke_width=2, stroke_fill=(0, 0, 0, 255))
     im.save(outdir / "guides.jpg", quality=88)
 

@@ -12,6 +12,7 @@
 | [SCENE_ORCHESTRATOR](SCENE_ORCHESTRATOR.md) | Embodied agent: world state, intents, timeline |
 | [AI_ARCHITECTURE](AI_ARCHITECTURE.md) | Turn pipeline, OpenAI structured output, grounding, safety |
 | [ENVIRONMENT_RENDERING](ENVIRONMENT_RENDERING.md) | Rive-only 2.5D environment strategy: camera, depth, navigation, lighting, assets |
+| [ENVIRONMENT_ART_PRODUCTION](ENVIRONMENT_ART_PRODUCTION.md) | Approved artwork to interactive Rive assets: modular PNG/WebP/SVG, placement manifest, regression tests |
 | [RIVE_MCP_CAPABILITIES](RIVE_MCP_CAPABILITIES.md) | What the Rive Desktop MCP can and cannot do; experiments; asset workflow |
 | [IMPLEMENTATION_ROADMAP](IMPLEMENTATION_ROADMAP.md) | Structure, milestones, gates, decisions, risks |
 | [ACCEPTANCE_CRITERIA](ACCEPTANCE_CRITERIA.md) | What the vertical slice must prove |

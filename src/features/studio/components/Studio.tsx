@@ -8,10 +8,13 @@
  * Until approved character art exists (./rig.ts), the studio shows a quiet
  * development state instead of a stand-in character.
  */
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import wasmUrl from "@rive-app/webgl2/rive.wasm?url";
 import { APPROVED_RIG_URL } from "../rig.ts";
 import "./studio.css";
+
+/** Development only: the approved scene concept as a full-viewport reference. Dead code in production builds. */
+const SceneReference = import.meta.env.DEV ? lazy(() => import("./SceneReference.tsx")) : null;
 
 declare global {
   interface Window {
@@ -23,8 +26,10 @@ declare global {
 export function Studio() {
   // Server and first client render agree (development state); the rig is resolved after hydration.
   const [rig, setRig] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setRig(APPROVED_RIG_URL ?? window.__studioTestRig ?? null);
     if (!APPROVED_RIG_URL && !window.__studioTestRig) document.documentElement.dataset.studio = "development";
   }, []);
@@ -44,6 +49,13 @@ export function Studio() {
     };
   }, [rig]);
 
+  const reference =
+    SceneReference && mounted ? (
+      <Suspense fallback={null}>
+        <SceneReference />
+      </Suspense>
+    ) : null;
+
   if (!rig) {
     return (
       <section className="studio" aria-labelledby="studio-title">
@@ -58,6 +70,7 @@ export function Studio() {
             </p>
           </div>
         </div>
+        {reference}
       </section>
     );
   }
@@ -86,6 +99,7 @@ export function Studio() {
           Stop
         </button>
       </form>
+      {reference}
       {import.meta.env.DEV && (
         <details className="studio-diag">
           <summary>Diagnostics (dev only)</summary>

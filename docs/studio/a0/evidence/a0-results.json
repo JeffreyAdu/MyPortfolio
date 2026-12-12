@@ -1,0 +1,291 @@
+{
+ "base": "http://localhost:4173",
+ "at": "2026-12-12T09:00:57.756Z",
+ "results": [
+  {
+   "name": "root renders studio-first server HTML",
+   "pass": true,
+   "detail": "status 200"
+  },
+  {
+   "name": "root links to every project deep link",
+   "pass": true,
+   "detail": [
+    "/work/clauseguard/",
+    "/work/drivemate/",
+    "/work/jarvis/",
+    "/work/learnly-ai/",
+    "/work/magnet-logger/",
+    "/work/maze-solver/",
+    "/work/podcast-flow/"
+   ]
+  },
+  {
+   "name": "missing trailing slash → 308 to canonical",
+   "pass": true,
+   "detail": "308 /work/learnly-ai/"
+  },
+  {
+   "name": "deep link renders with metadata",
+   "pass": true,
+   "detail": "<title>Learnly AI · Jeffrey Adu</title>"
+  },
+  {
+   "name": "unknown slug → 404",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "name": "server reads secret binding (presence only)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "llm": "mock",
+    "tts": "mock",
+    "bindings": {
+     "STUDIO_CANARY_SECRET": true
+    }
+   }
+  },
+  {
+   "name": "no debug/lab route at /debug/turns",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "name": "no debug/lab route at /api/debug/turns/",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "name": "no debug/lab route at /studio-lab/",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "name": "no debug/lab route at /.vite/manifest.json",
+   "pass": true,
+   "detail": "404"
+  },
+  {
+   "name": "cross-origin turn → 403",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "name": "oversized body → 413",
+   "pass": true,
+   "detail": "413"
+  },
+  {
+   "name": "invalid JSON → 400",
+   "pass": true,
+   "detail": "400"
+  },
+  {
+   "name": "GET /api/turn/ not allowed",
+   "pass": true,
+   "detail": "405"
+  },
+  {
+   "name": "turn returns text/event-stream, no-store",
+   "pass": true,
+   "detail": "200 text/event-stream"
+  },
+  {
+   "name": "SSE event order (turn → segments → per-index audio → reply → done)",
+   "pass": true,
+   "detail": "turn metric metric segment metric metric audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing timing segment audio audio timing timing audio timing audio timing timing audio timing audio timing timing audio segment audio timing audio timing timing audio metric reply audio timing audio audio audio timing timing audio timing audio timing timing audio audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio audio timing timing audio timing audio audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio audio timing timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio audio timing audio audio timing timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio audio audio audio segment_end metric audio timing timing audio timing audio timing audio timing audio timing audio timing audio audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio audio timing timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio audio timing timing audio timing audio timing audio audio timing timing audio timing audio audio timing audio timing audio timing audio audio timing timing audio audio timing audio timing timing audio timing audio audio timing timing audio audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing audio timing audio timing timing audio audio timing audio timing audio timing audio audio audio audio segment_end metric audio timing timing audio timing audio timing timing audio timing audio timing audio timing timing audio timing audio audio timing timing audio timing audio timing timing audio timing audio timing timing audio timing audio audio timing timing audio timing audio timing audio timing audio timing audio timing audio timing timing audio timing audio timing timing audio timing audio timing audio audio timing timing audio audio timing audio timing timing audio audio timing timing audio timing audio audio timing audio timing audio audio timing timing audio timing audio audio audio audio segment_end usage metric done"
+  },
+  {
+   "name": "SSE flushes incrementally (many chunks; first audio well before done)",
+   "pass": true,
+   "detail": {
+    "chunks": 471,
+    "firstAudioMs": 936,
+    "doneMs": 9389
+   }
+  },
+  {
+   "name": "single turn id across events",
+   "pass": true,
+   "detail": [
+    "68e165fa-766c-49e0-bf71-2d9fecdcd931"
+   ]
+  },
+  {
+   "name": "client disconnect aborts the server turn",
+   "pass": true,
+   "detail": {
+    "evt": "turn_end",
+    "turnId": "c02f5820-f061-4924-924d-87c6e741da93",
+    "aborted": true,
+    "ms": 970,
+    "afterAbortMs": 1,
+    "segments": 1,
+    "rejected": 0,
+    "ttsChars": 132
+   }
+  },
+  {
+   "name": "server stops within 250 ms of abort",
+   "pass": true,
+   "detail": "1 ms"
+  },
+  {
+   "name": "server log is content-free",
+   "pass": true,
+   "detail": {
+    "evt": "turn_end",
+    "turnId": "c02f5820-f061-4924-924d-87c6e741da93",
+    "aborted": true,
+    "ms": 970,
+    "afterAbortMs": 1,
+    "segments": 1,
+    "rejected": 0,
+    "ttsChars": 132
+   }
+  },
+  {
+   "name": "fetch AbortController propagates to the server turn",
+   "pass": true,
+   "detail": {
+    "evt": "turn_end",
+    "turnId": "ba28006b-e4fb-46cf-92d7-a90dadec05d3",
+    "aborted": true,
+    "ms": 818,
+    "afterAbortMs": 1,
+    "segments": 1,
+    "rejected": 0,
+    "ttsChars": 155
+   }
+  },
+  {
+   "name": "hydrates and loads Rive in the browser only",
+   "pass": true,
+   "detail": {
+    "hydrated": "1",
+    "ready": true
+   }
+  },
+  {
+   "name": "no hydration or console errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "rive.wasm served as application/wasm, immutable cache",
+   "pass": true,
+   "detail": {
+    "url": "/_next/static/media/rive.DHAgflij.wasm",
+    "status": 200,
+    "type": "application/wasm",
+    "cache": "public, max-age=31536000, immutable"
+   }
+  },
+  {
+   "name": ".riv served 200 from hashed URL, binary MIME, immutable cache",
+   "pass": true,
+   "detail": {
+    "url": "/_next/static/media/jeffrey-placeholder.DJlTWRl-.riv",
+    "status": 200,
+    "type": "application/octet-stream",
+    "cache": "public, max-age=31536000, immutable"
+   }
+  },
+  {
+   "name": "client JS chunks immutable-cached",
+   "pass": true,
+   "detail": "9 chunks"
+  },
+  {
+   "name": "rig A runtime bindings satisfy contract v1",
+   "pass": true,
+   "detail": {
+    "missing": [],
+    "enumMismatch": [],
+    "planned": []
+   }
+  },
+  {
+   "name": "all 13 visemes written through the rig contract",
+   "pass": true,
+   "detail": "13 writes"
+  },
+  {
+   "name": "visemes render distinct mouth shapes",
+   "pass": true,
+   "detail": "13/13 distinct frames"
+  },
+  {
+   "name": "mock turn plays end-to-end on the audio clock",
+   "pass": true,
+   "detail": {
+    "segments": 3,
+    "rejected": 0,
+    "firstAudibleMs": 1984,
+    "visemeLagP95": 95.7,
+    "underruns": 0,
+    "phase": "idle"
+   }
+  },
+  {
+   "name": "interrupt stops audio and ignores late events",
+   "pass": true,
+   "detail": {
+    "stopLatencyMs": 80.09999990463257,
+    "eventsAfterInterrupt": 0,
+    "phase": "interrupted"
+   }
+  },
+  {
+   "name": "rig swap: rig B loads with the same contract and renders differently",
+   "pass": true,
+   "detail": {
+    "missing": [],
+    "enumMismatch": [],
+    "planned": []
+   }
+  },
+  {
+   "name": "client-side navigation to deep link",
+   "pass": true,
+   "detail": "Learnly AI"
+  },
+  {
+   "name": "RSC payloads captured and free of the canary",
+   "pass": true,
+   "detail": "21 payloads"
+  },
+  {
+   "name": "reduced-motion preference reaches the scene",
+   "pass": true,
+   "detail": "true"
+  },
+  {
+   "name": "canary absent from every built file",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no .dev.vars copy in the public assets directory",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no source maps shipped to the public assets",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "canary absent from served HTML (incl. inline RSC)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "server modules absent from client assets",
+   "pass": true,
+   "detail": "23 public files"
+  }
+ ]
+}

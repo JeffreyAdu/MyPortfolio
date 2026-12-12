@@ -1,0 +1,85 @@
+{
+ "chunks": 471,
+ "firstChunkMs": 0,
+ "events": 541,
+ "timeline": [
+  {
+   "at": 0,
+   "type": "turn"
+  },
+  {
+   "at": 364,
+   "type": "metric"
+  },
+  {
+   "at": 813,
+   "type": "metric"
+  },
+  {
+   "at": 814,
+   "type": "segment",
+   "index": 0
+  },
+  {
+   "at": 936,
+   "type": "metric"
+  },
+  {
+   "at": 936,
+   "type": "metric"
+  },
+  {
+   "at": 1122,
+   "type": "segment",
+   "index": 1
+  },
+  {
+   "at": 1339,
+   "type": "segment",
+   "index": 2
+  },
+  {
+   "at": 1434,
+   "type": "metric"
+  },
+  {
+   "at": 1434,
+   "type": "reply"
+  },
+  {
+   "at": 4474,
+   "type": "segment_end",
+   "index": 0
+  },
+  {
+   "at": 4604,
+   "type": "metric"
+  },
+  {
+   "at": 7848,
+   "type": "segment_end",
+   "index": 1
+  },
+  {
+   "at": 7985,
+   "type": "metric"
+  },
+  {
+   "at": 9381,
+   "type": "segment_end",
+   "index": 2
+  },
+  {
+   "at": 9381,
+   "type": "usage"
+  },
+  {
+   "at": 9381,
+   "type": "metric"
+  },
+  {
+   "at": 9389,
+   "type": "done"
+  }
+ ]
+}

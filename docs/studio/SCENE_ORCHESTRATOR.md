@@ -42,7 +42,7 @@ interface Target { id: TargetId; area: AreaId; kind: "monitor" | "whiteboard" | 
                    shows?: KnowledgeId[] } // which content can appear on it
 ```
 
-- **Authored data** lives in `src/studio/world/areas.ts`: areas, spots, targets, neighbours and anchors. Positions are anchor names that the Rive file resolves. Code never invents coordinates.
+- **Authored data** lives in `src/features/studio/engine/areas.ts`: areas, spots, targets, neighbours and anchors. Positions are anchor names that the Rive file resolves. Code never invents coordinates.
 - **Runtime data** (positions, attention, focus, progress) changes only through the reducer. The reducer is a pure function `(state, event) → { state, effects }`, so it can be unit-tested without a browser.
 
 ## 2. What the LLM sees
@@ -108,15 +108,19 @@ A walk in progress finishes its current step and stops at the nearest spot, so J
 
 ## 7. Module layout
 
+*(Updated 2026-12-12 for the Vinext layout in [ARCHITECTURE.md](ARCHITECTURE.md) §3.)*
+
 ```
-src/studio/
-  world/        areas.ts (authored), types.ts
-  orchestrator/ reducer.ts (pure), planner.ts, timeline.ts, validate.ts
-  ai/           protocol.ts (shared with server), segment-stream.ts, session.ts
-  audio/        player.ts (clock owner), recorder.ts
-  animation/    visemes.ts, lipsync.ts, contract.ts
-  render/       rive-adapter.ts (only module importing @rive-app/*)
-  ui/           DOM overlay: captions, transcript, controls, hotspots
+src/features/studio/
+  engine/        areas.ts (authored), reducer.ts (pure), timeline.ts
+  conversation/  client.ts (SSE turn client)
+  audio/         player.ts (clock owner)
+  animation/     visemes.ts, rig-contract.ts, rive-adapter.ts (only module importing @rive-app/*)
+  components/    Studio.tsx (React shell, development state, DOM overlay)
+  studio-host.ts wires engine, audio, Rive and DOM for one mounted studio
+  rig.ts         APPROVED_RIG_URL: null until approved artwork exists
+src/shared/contracts/protocol.ts   wire protocol, shared with the server
+src/server/conversation/           segment-stream.ts, prompt.ts, stream-turn.ts
 ```
 
 M1 implements: `world` (one area), `reducer` (conversation and interruption paths), `timeline` for speech, gestures and look, `lipsync`, and the adapter. Locomotion and the tour are M4.

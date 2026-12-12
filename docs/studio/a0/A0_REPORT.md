@@ -4,6 +4,8 @@
 
 **Not yet checked.** The isolated preview Worker on Cloudflare. ARCHITECTURE.md requires it only "if access is available", and this machine has no Cloudflare credentials. Nothing has been deployed, and this report claims no deployment.
 
+> **Note, 2026-12-12 (after this report).** At Jeffrey's request the geometric placeholder character was withdrawn from every visible surface, and the screenshots that showed it (`evidence/*.png`) were removed from the working tree. They remain in git history at commit `ddfbb9b` (`git show ddfbb9b:docs/studio/a0/evidence/viseme-00.png`). The text logs and JSON results below are unchanged. Paths to `services/studio-api/scripts/clean-env.mjs` are now `scripts/clean-env.mjs`.
+
 **Scope.** ARCHITECTURE.md §6, A0. Mock providers only. No credential calls. No production, domain or deployment changes.
 
 ## 1. What was built

@@ -24,7 +24,7 @@ It is also a working case study. A realtime, multimodal, grounded AI system is t
 
 ## Principles
 
-1. **The conventional portfolio stays primary.** The studio is an optional layer at `/studio/`. Every fact in it links back to an indexable page. Nothing important is available only inside the canvas.
+1. **Studio-first, never studio-only.** *(Revised 2026-12-12 by [ARCHITECTURE.md](ARCHITECTURE.md): previously "the conventional portfolio stays primary" with the studio at `/studio/`.)* The root opens the studio. Every fact in it links back to an indexable page, and projects, writing, résumé and contact are one click away without the tour or the AI. Nothing important is available only inside the canvas.
 2. **Honest by construction.**
    - Jeffrey AI says it is an AI representation in its first line and in persistent UI.
    - It answers personal and professional questions only from approved content and cites that content.
@@ -60,8 +60,8 @@ It is also a working case study. A realtime, multimodal, grounded AI system is t
 
 The numbers come from ACCEPTANCE_CRITERIA.md and real-device testing:
 
-- Share of `/studio/` visitors who reach a canonical case-study page.
+- Share of studio visitors who reach a canonical case-study page.
 - Median session length. Questions asked per session.
 - Groundedness: 0 unsupported factual claims in the evaluation set. Every factual answer cites a source.
 - Abandonment during "thinking" (a proxy for latency).
-- No regressions on existing pages: Lighthouse scores, and bundle size of non-studio routes unchanged.
+- No regressions on content pages: Lighthouse scores, and no studio code in their bundles.

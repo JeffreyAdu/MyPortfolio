@@ -135,3 +135,8 @@ Work on app/vinext-migration off latest studio-dev, not main or astro-redesign. 
 ## 7. Review and ownership
 
 Jeffrey approves product and personal claims. ChatGPT authors architecture, narrative, persona and evals; reviews code and quality. Claude implements, tests and updates displaced docs. Keep content IDs stable; separate code and content commits. Reconcile README, PRODUCT_VISION, AI_ARCHITECTURE, IMPLEMENTATION_ROADMAP, COLLABORATION, ACCEPTANCE_CRITERIA and tracker against this record (preserve dated M1 evidence). Document any new decision or deviation before implementation. Prefer common, simple solutions done exceptionally well.
+
+## 8. Decisions recorded after approval
+
+- **2026-12-12, Jeffrey: no placeholder character anywhere visible.** This amends §6 A1 ("even if only lab-quality mock scene exists"). The geometric M1 placeholder is removed from every user-facing route and development preview. Until professional artwork is approved, the root shows a clean typographic development state and loads no Rive runtime; nothing procedurally drawn replaces it. The placeholder survives only as an isolated engine test fixture (`tests/fixtures/rive/`), injected by the runtime suite and excluded from the build. Rig contract, audio sync, engine and their tests are unchanged.
+- **2026-12-12, Jeffrey: visual quality is a first-class acceptance criterion.** It is reviewed on every visible change and at every milestone, not at the end of development. See ACCEPTANCE_CRITERIA.md, "Visual quality is a first-class criterion".

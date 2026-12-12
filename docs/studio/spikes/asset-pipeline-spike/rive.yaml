@@ -1,0 +1,5 @@
+name: asset-pipeline-spike
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+main: Meshed

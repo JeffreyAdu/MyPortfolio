@@ -1,0 +1,89 @@
+<Rive version="1" kind="fragment">
+    <ImageAsset file="sleeve.png" name="sleeve" id="0:60"/>
+
+    <!-- Skinned raster part. The Mesh body is computed by scripts/studio/rive_mesh.py,
+         which patches only this one element. -->
+    <Artboard defaultStateMachineId="0:7" styleId="0:5" width="600" height="400" name="Meshed" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background"><SolidColor colorValue="FFE9E6E1" name="Color"/></Fill>
+
+        <RootBone x="120" y="200" length="200" name="UpperArm" id="0:40">
+            <Bone length="180" name="Forearm" id="0:41"/>
+        </RootBone>
+
+        <Image x="300" y="200" assetId="0:60" name="Sleeve" id="0:20">
+            <Mesh triangleIndexBytes="AAEUAQIUABQTExQSAgMVAhUUEhQVEhURAwQVBBYVERUQFRYQBAUXBBcWEBYXEBcPBQYXBhgXDxcOFxgOBgcZBhkYDhgZDhkNBwgZCBoZDRkMGRoMCAkaCQoaCgsaCwwa" name="Mesh" id="0:21">
+                <ContourMeshVertex x="-214.00" y="0.00" u="0.01364" v="0.50000" name="V0"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-202.24" y="-33.00" u="0.04036" v="0.22500" name="V1"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-179.70" y="-48.00" u="0.09159" v="0.10000" name="V2"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-97.00" y="-49.00" u="0.27955" v="0.09167" name="V3"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-9.40" y="-49.00" u="0.47864" v="0.09167" name="V4"><Weight values="3060" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="20.00" y="-49.00" u="0.54545" v="0.09167" name="V5"><Weight values="32640" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="49.40" y="-47.00" u="0.61227" v="0.10833" name="V6"><Weight values="62475" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="117.00" y="-43.00" u="0.76591" v="0.14167" name="V7"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="186.00" y="-39.00" u="0.92273" v="0.17500" name="V8"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="202.24" y="-33.00" u="0.95964" v="0.22500" name="V9"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="214.00" y="0.00" u="0.98636" v="0.50000" name="V10"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="202.24" y="33.00" u="0.95964" v="0.77500" name="V11"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="186.00" y="39.00" u="0.92273" v="0.82500" name="V12"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="117.00" y="43.00" u="0.76591" v="0.85833" name="V13"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="49.40" y="47.00" u="0.61227" v="0.89167" name="V14"><Weight values="62475" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="20.00" y="49.00" u="0.54545" v="0.90833" name="V15"><Weight values="32640" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="-9.40" y="49.00" u="0.47864" v="0.90833" name="V16"><Weight values="3060" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="-97.00" y="49.00" u="0.27955" v="0.90833" name="V17"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-179.70" y="48.00" u="0.09159" v="0.90000" name="V18"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-202.24" y="33.00" u="0.04036" v="0.77500" name="V19"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <MeshVertex x="-179.70" y="0.00" u="0.09159" v="0.50000" name="V20"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="-97.00" y="0.00" u="0.27955" v="0.50000" name="V21"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="-9.40" y="0.00" u="0.47864" v="0.50000" name="V22"><Weight values="3060" indices="513"/></MeshVertex>
+                <MeshVertex x="20.00" y="0.00" u="0.54545" v="0.50000" name="V23"><Weight values="32640" indices="513"/></MeshVertex>
+                <MeshVertex x="49.40" y="0.00" u="0.61227" v="0.50000" name="V24"><Weight values="62475" indices="513"/></MeshVertex>
+                <MeshVertex x="117.00" y="0.00" u="0.76591" v="0.50000" name="V25"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="186.00" y="0.00" u="0.92273" v="0.50000" name="V26"><Weight values="255" indices="2"/></MeshVertex>
+                <Skin tx="300.0" ty="200.0" name="Skin">
+                    <Tendon boneId="0:40" tx="120.00" ty="200.00" name="T0"/>
+                    <Tendon boneId="0:41" tx="320.00" ty="200.00" name="T1"/>
+                </Skin>
+            </Mesh>
+        </Image>
+
+        <StateMachine name="Bend" id="0:7">
+            <StateMachineLayer name="Layer" id="0:8">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:12"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- 0 s rest, 1 s full bend (about 70 degrees), 2 s rest -->
+        <LinearAnimation loopValue="loop" duration="120" name="Bend" id="0:6">
+            <KeyedObject objectId="0:41">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="-1.22" interpolationType="linear" frame="60"/>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:40">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="0.12" interpolationType="linear" frame="60"/>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- The same image with no mesh, for the rest-pose comparison -->
+    <Artboard x="700" y="0" defaultStateMachineId="0:107" styleId="0:105" width="600" height="400" name="Unmeshed" id="0:102">
+        <LayoutComponentStyle name="Artboard Style" id="0:105"/>
+        <Fill name="Background"><SolidColor colorValue="FFE9E6E1" name="Color"/></Fill>
+        <Image x="300" y="200" assetId="0:60" name="Sleeve"/>
+        <StateMachine name="Still" id="0:107">
+            <StateMachineLayer name="Layer" id="0:108">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:112"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:106" id="0:112"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1" name="Still" id="0:106"/>
+    </Artboard>
+</Rive>

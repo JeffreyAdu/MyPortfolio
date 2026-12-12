@@ -100,4 +100,20 @@ const writing = defineCollection({
       }),
 });
 
-export const collections = { projects, writing };
+/**
+ * Knowledge for Jeffrey AI (Inside Jeffrey's Studio). Never rendered as pages;
+ * compiled into the studio Worker's prompt by scripts/studio/build-corpus.ts.
+ * Entries without approvedBy are drafts and are ignored by the corpus builder.
+ */
+const studio = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/studio" }),
+  schema: z.object({
+    title: z.string(),
+    kind: z.enum(["fact", "faq", "persona", "boundary"]),
+    approvedBy: z.string().optional(),
+    approvedOn: z.coerce.date().optional(),
+    related: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { projects, writing, studio };

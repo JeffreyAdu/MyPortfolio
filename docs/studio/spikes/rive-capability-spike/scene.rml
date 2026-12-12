@@ -1,0 +1,282 @@
+<Rive version="1" kind="fragment">
+    <!-- Capability spike: bones, IK (two-bone + look-at), joystick eye look,
+         1D blend bound to a view model, viseme layer driven by a number,
+         trigger-driven gesture, independent state machine layers. -->
+
+    <DataEnumCustom name="Mood" id="0:70">
+        <DataEnumValue key="neutral" value="Neutral" id="0:71"/>
+        <DataEnumValue key="happy" value="Happy" id="0:72"/>
+        <DataEnumValue key="thinking" value="Thinking" id="0:73"/>
+    </DataEnumCustom>
+
+    <ViewModel defaultInstanceId="0:41" name="Character" id="0:40">
+        <ViewModelPropertyNumber name="viseme" id="0:45"/>
+        <ViewModelPropertyNumber name="lookX" id="0:46"/>
+        <ViewModelPropertyNumber name="lookY" id="0:47"/>
+        <ViewModelPropertyBoolean name="isSpeaking" id="0:48"/>
+        <ViewModelPropertyTrigger name="wave" id="0:49"/>
+        <ViewModelPropertyNumber name="energy" id="0:50"/>
+        <ViewModelPropertyEnumCustom enumId="0:70" name="mood" id="0:51"/>
+        <ViewModelInstance exports="true" name="Default" id="0:41">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:45"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:46"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:47"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:48"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:49"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:50"/>
+            <ViewModelInstanceEnum propertyValue="0:71" viewModelPropertyId="0:51"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <Artboard viewModelId="0:40" viewModelInstanceId="0:41" defaultStateMachineId="0:7" styleId="0:5" width="500" height="500" name="Character" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background"><SolidColor colorValue="FF16181C" name="Color"/></Fill>
+
+        <!-- Arm: two-bone IK reaching for HandTarget -->
+        <RootBone x="300" y="250" length="70" rotation="1.5707964" name="UpperArm" id="0:110">
+            <Bone length="70" name="Forearm" id="0:111">
+                <IKConstraint targetId="0:120" parentBoneCount="1" invertDirection="true" name="ArmIK"/>
+                <Shape name="ForearmShape">
+                    <Rectangle width="70" height="18" originX="0" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF2B2F36" name="C"/></Fill>
+                </Shape>
+            </Bone>
+            <Shape name="UpperArmShape">
+                <Rectangle width="70" height="20" originX="0" originY="0.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2B2F36" name="C"/></Fill>
+            </Shape>
+        </RootBone>
+        <Node x="320" y="380" name="HandTarget" id="0:120"/>
+
+        <!-- Spine: torso, neck, head -->
+        <RootBone x="250" y="420" length="160" rotation="-1.5707964" name="Torso" id="0:100">
+            <Bone length="20" name="Neck" id="0:101">
+                <Bone length="70" name="Head" id="0:102">
+                    <!-- In head-bone space +x points up the screen, so rotate the face back upright -->
+                        <Node x="-10" rotation="1.5707964" name="Face" id="0:104">
+                            <Node name="Eyes" id="0:150">
+                                <Shape x="-16" y="-8" name="EyeL">
+                                    <Ellipse width="8" height="10" name="Path"/>
+                                    <Fill name="Fill"><SolidColor colorValue="FF111111" name="C"/></Fill>
+                                </Shape>
+                                <Shape x="16" y="-8" name="EyeR">
+                                    <Ellipse width="8" height="10" name="Path"/>
+                                    <Fill name="Fill"><SolidColor colorValue="FF111111" name="C"/></Fill>
+                                </Shape>
+                            </Node>
+                            <Shape y="18" name="Mouth" id="0:140">
+                                <Ellipse width="20" height="4" name="Path"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF5A2A22" name="C"/></Fill>
+                            </Shape>
+                        </Node>
+                    <Shape x="-10" name="HeadShape" id="0:103">
+                        <Ellipse width="90" height="80" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFC68B62" name="C"/></Fill>
+                        
+                    </Shape>
+                </Bone>
+            </Bone>
+            <Shape x="80" name="TorsoShape">
+                <Rectangle width="170" height="110" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF22252B" name="C"/></Fill>
+            </Shape>
+        </RootBone>
+
+        <!-- Eye look: one 2-D control scrubbing two range timelines, bound to lookX/lookY -->
+        <Joystick posX="250" posY="250" width="100" height="100" xId="0:130" yId="0:131" name="Look" id="0:26">
+            <DataBindContext sourcePathIds="0:40-0:46" propertyKey="299"/>
+            <DataBindContext sourcePathIds="0:40-0:47" propertyKey="300"/>
+        </Joystick>
+
+        <StateMachine name="Character" id="0:7">
+            <StateMachineLayer name="Breath" id="0:300">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:302"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:200" id="0:302"/>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Energy" id="0:305">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:306"/></EntryState>
+                <BlendState1DViewModel x="200" y="0" id="0:306">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:50" propertyKey="636"/>
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D animationId="0:230" value="0"/>
+                    <BlendAnimation1D animationId="0:231" value="100"/>
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Blink" id="0:310">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:311"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:201" id="0:311"/>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Mouth" id="0:320">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:321"/></EntryState>
+                <AnimationState x="200" y="-150" animationId="0:210" id="0:321">
+                    <StateTransition stateToId="0:322" duration="50" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:45" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:323" duration="50" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:45" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:324" duration="30" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:45" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-250" animationId="0:211" id="0:322">
+                    <StateTransition stateToId="0:321" duration="60" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:45" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-150" animationId="0:212" id="0:323">
+                    <StateTransition stateToId="0:321" duration="60" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:45" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-50" animationId="0:213" id="0:324">
+                    <StateTransition stateToId="0:321" duration="40" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:45" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Gesture" id="0:330">
+                <AnyState x="200" y="-150">
+                    <StateTransition stateToId="0:332" duration="120">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:40-0:49" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:331"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:221" id="0:331"/>
+                <AnimationState x="400" y="0" animationId="0:220" reset="true" id="0:332">
+                    <StateTransition stateToId="0:331" duration="200" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- Idle breathing (torso sway) -->
+        <LinearAnimation loopValue="loop" duration="240" name="Breathe" id="0:200">
+            <KeyedObject objectId="0:100">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-1.5707964" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.55" interpolationType="cubic" frame="120"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.5707964" interpolationType="cubic" frame="240"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="loop" duration="240" name="Blink" id="0:201">
+            <KeyedObject objectId="0:150">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" interpolationType="hold" frame="0"/>
+                    <KeyFrameDouble value="1" interpolationType="linear" frame="226"/>
+                    <KeyFrameDouble value="0.1" interpolationType="linear" frame="230"/>
+                    <KeyFrameDouble value="1" interpolationType="hold" frame="236"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Viseme poses: every pose keys the same two properties -->
+        <LinearAnimation duration="1" name="VisRest" id="0:210">
+            <KeyedObject objectId="0:140">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="VisOpen" id="0:211">
+            <KeyedObject objectId="0:140">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1.1" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="4" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="VisRound" id="0:212">
+            <KeyedObject objectId="0:140">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.55" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="3" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="VisClosed" id="0:213">
+            <KeyedObject objectId="0:140">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.9" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.4" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Gesture: move the IK target -->
+        <LinearAnimation duration="90" name="Wave" id="0:220">
+            <KeyedObject objectId="0:120">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="320" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="380" interpolationType="cubic" frame="20"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="400" interpolationType="cubic" frame="45"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="380" interpolationType="cubic" frame="70"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="320" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="380" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="190" interpolationType="cubic" frame="20"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="170" interpolationType="cubic" frame="45"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="190" interpolationType="cubic" frame="70"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="380" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="HandRest" id="0:221">
+            <KeyedObject objectId="0:120">
+                <KeyedProperty property="x"><KeyFrameDouble value="320" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="380" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Joystick range timelines: frame 0 = -1, last = +1 -->
+        <LinearAnimation duration="60" name="LookX" id="0:130">
+            <KeyedObject objectId="0:150">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="-6" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="6" interpolationType="linear" frame="60"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="LookY" id="0:131">
+            <KeyedObject objectId="0:150">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="-5" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="5" interpolationType="linear" frame="60"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Energy blend poses (head tilt) -->
+        <LinearAnimation duration="1" name="Calm" id="0:230">
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Animated" id="0:231">
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0.18" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

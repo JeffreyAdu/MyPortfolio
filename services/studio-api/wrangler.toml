@@ -1,0 +1,19 @@
+name = "studio-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Comma-separated origins allowed to call the API.
+ALLOWED_ORIGINS = "http://localhost:4321,http://127.0.0.1:4321"
+# mock | anthropic | openai   (mock until keys exist)
+LLM_PROVIDER = "mock"
+LLM_MODEL = ""
+LLM_EFFORT = "low"
+# mock | cartesia
+TTS_PROVIDER = "mock"
+STT_PROVIDER = "mock"
+# "1" lets the lab choose providers per request and exposes /debug/turns. Never set in production.
+LAB_MODE = "1"
+MOCK_LLM_TTFT_MS = "350"
+MOCK_TTS_TTFB_MS = "180"

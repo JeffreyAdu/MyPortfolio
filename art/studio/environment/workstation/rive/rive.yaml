@@ -1,0 +1,5 @@
+name: workstation-environment
+main: Env
+logs:
+  file: build/rive.log
+  problems: build/problems.log

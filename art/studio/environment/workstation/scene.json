@@ -1,0 +1,1467 @@
+{
+  "scene": "workstation",
+  "version": 1,
+  "status": "Specification for asset production. Values derived from the approved reference on 2026-12-12; resolution, density and memory targets are provisional until real assets are measured.",
+  "reference": {
+    "file": "reference/workstation-concept.png",
+    "size": [
+      1672,
+      941
+    ],
+    "approved": "2026-12-12, Jeffrey and ChatGPT",
+    "toMaster": 2.296651,
+    "note": "All coordinates in this file are master-canvas pixels. reference px x toMaster = master px."
+  },
+  "canvas": {
+    "width": 3840,
+    "height": 2160,
+    "origin": "top-left, y down",
+    "colour": "sRGB, 8-bit",
+    "riveArtboard": {
+      "name": "Env",
+      "width": 1920,
+      "height": 1080,
+      "unitsPerMasterPx": 0.5
+    },
+    "density": "provisional: master = 2x the 1920x1080 artboard"
+  },
+  "perspective": {
+    "type": "two-point, verticals vertical (no camera tilt)",
+    "horizonY": 818,
+    "vanishingLeft": [
+      -2565,
+      818
+    ],
+    "vanishingRight": [
+      5041,
+      818
+    ],
+    "focalLengthPx": 3742,
+    "horizontalFovDeg": 54.3,
+    "cameraHeightM": 1.2,
+    "cameraHeightRangeM": [
+      1.1,
+      1.35
+    ],
+    "method": "Least-squares fit of edge lines detected in the reference: whiteboard, shelf boards, rug, floor boards and coffee-table long edges (left family); window transom, desk edges, wall base and coffee-table short edges (right family). Typical deviation of a single edge from the fitted guides is 1-2 degrees; the reference is a painting, so follow these guides for new assets rather than measuring individual reference edges.",
+    "leftFamily": "Back wall (whiteboard, shelves), rug and coffee table long sides, floorboards: lines run to vanishingLeft.",
+    "rightFamily": "Window wall, desk long edges, wall base, coffee table short sides: lines run to vanishingRight.",
+    "characterHeight": "Jeffrey (1.80 m) standing with feet at floor y has a height of 1.5 x (y - horizonY) master px (provisional: +/-12% from the camera-height estimate)."
+  },
+  "lighting": {
+    "key": "Natural light from the window, upper left of frame (warm sunset in 'evening', neutral daylight in 'day').",
+    "secondary": "Warm practicals: desk lamp, shelf LED strips, cube lamp, whiteboard light, ceiling strips.",
+    "accents": "Cool monitor glow and violet PC fans.",
+    "states": {
+      "evening": "the approved reference",
+      "day": "to be painted: daylight sky, cooler interior, practicals off or subdued"
+    },
+    "rule": "Props are painted once under the reference (evening) lighting. Day/evening differences live in back_room_shell, ext_city_view, far_office, fx_window_light and fx_grade. Add a day variant of a prop only if review shows it is needed."
+  },
+  "bands": [
+    {
+      "id": "exterior",
+      "order": 0,
+      "description": "Seen through glass. Parallax: farthest."
+    },
+    {
+      "id": "far",
+      "order": 1,
+      "description": "Far office beyond the shelving unit."
+    },
+    {
+      "id": "back",
+      "order": 2,
+      "description": "Room shell: walls, ceiling, floor."
+    },
+    {
+      "id": "floor",
+      "order": 3,
+      "description": "Flat on the floor; never covers the character."
+    },
+    {
+      "id": "mid",
+      "order": 4,
+      "description": "Furniture and wall objects behind the walk area."
+    },
+    {
+      "id": "character",
+      "order": 5,
+      "description": "Jeffrey."
+    },
+    {
+      "id": "fg",
+      "order": 6,
+      "description": "In front of the walk area."
+    },
+    {
+      "id": "content",
+      "order": 4.5,
+      "description": "Screen and whiteboard content, drawn on its host object."
+    },
+    {
+      "id": "fx",
+      "order": 7,
+      "description": "Additive light and grade overlays."
+    }
+  ],
+  "parallax": {
+    "note": "Provisional factors for camera pans (1 = moves with the camera's focus plane). Tuned on the first assembled build.",
+    "exterior": 0.85,
+    "far": 0.92,
+    "back": 1.0,
+    "floor": 1.0,
+    "mid": 1.0,
+    "character": 1.0,
+    "fg": 1.06,
+    "fx": 1.0
+  },
+  "spots": [
+    {
+      "id": "corridor_entry",
+      "floor": [
+        3445,
+        1038
+      ],
+      "roomM": [
+        1.77,
+        -10.91
+      ],
+      "characterHeightPx": 331,
+      "description": "Entrance from the far office, behind the shelving unit."
+    },
+    {
+      "id": "shelf",
+      "floor": [
+        2963,
+        1406
+      ],
+      "roomM": [
+        5.18,
+        2.82
+      ],
+      "characterHeightPx": 882,
+      "description": "In front of the bookshelf."
+    },
+    {
+      "id": "center",
+      "floor": [
+        2595,
+        1527
+      ],
+      "roomM": [
+        5.27,
+        4.45
+      ],
+      "characterHeightPx": 1064,
+      "description": "Main talking position at the back edge of the rug, between whiteboard and shelf."
+    },
+    {
+      "id": "whiteboard",
+      "floor": [
+        2262,
+        1373
+      ],
+      "roomM": [
+        3.83,
+        3.37
+      ],
+      "characterHeightPx": 834,
+      "description": "Standing right of the whiteboard, turned three-quarters to the camera."
+    },
+    {
+      "id": "desk_stand",
+      "floor": [
+        1745,
+        1442
+      ],
+      "roomM": [
+        3.58,
+        4.74
+      ],
+      "characterHeightPx": 937,
+      "description": "Standing beside the desk, right of the chair."
+    },
+    {
+      "id": "desk_seat",
+      "floor": [
+        1314,
+        1470
+      ],
+      "roomM": [
+        3.18,
+        5.47
+      ],
+      "characterHeightPx": 978,
+      "description": "Seated in the chair (state 'turned_out'), facing the camera."
+    }
+  ],
+  "paths": [
+    {
+      "from": "corridor_entry",
+      "to": "shelf",
+      "points": [
+        [
+          3445,
+          1038
+        ],
+        [
+          3307,
+          1217
+        ],
+        [
+          3078,
+          1355
+        ],
+        [
+          2963,
+          1406
+        ]
+      ]
+    },
+    {
+      "from": "shelf",
+      "to": "center",
+      "points": [
+        [
+          2963,
+          1406
+        ],
+        [
+          2779,
+          1470
+        ],
+        [
+          2595,
+          1527
+        ]
+      ]
+    },
+    {
+      "from": "center",
+      "to": "whiteboard",
+      "points": [
+        [
+          2595,
+          1527
+        ],
+        [
+          2434,
+          1447
+        ],
+        [
+          2262,
+          1373
+        ]
+      ]
+    },
+    {
+      "from": "whiteboard",
+      "to": "desk_stand",
+      "points": [
+        [
+          2262,
+          1373
+        ],
+        [
+          2021,
+          1406
+        ],
+        [
+          1745,
+          1442
+        ]
+      ]
+    },
+    {
+      "from": "desk_stand",
+      "to": "desk_seat",
+      "points": [
+        [
+          1745,
+          1442
+        ],
+        [
+          1562,
+          1470
+        ],
+        [
+          1314,
+          1470
+        ]
+      ]
+    },
+    {
+      "from": "center",
+      "to": "desk_stand",
+      "points": [
+        [
+          2595,
+          1527
+        ],
+        [
+          2182,
+          1504
+        ],
+        [
+          1745,
+          1442
+        ]
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "chair_seat",
+      "point": [
+        1286,
+        1259
+      ],
+      "description": "Seat centre; hips of the seated pose."
+    },
+    {
+      "id": "keyboard_hands",
+      "point": [
+        1107,
+        1052
+      ],
+      "description": "Both hands when typing."
+    },
+    {
+      "id": "monitor_center_look",
+      "point": [
+        1052,
+        861
+      ],
+      "description": "Look-at target for the centre screen."
+    },
+    {
+      "id": "whiteboard_point",
+      "point": [
+        2239,
+        666
+      ],
+      "description": "Hand target when pointing at the diagram."
+    },
+    {
+      "id": "shelf_globe",
+      "point": [
+        2986,
+        689
+      ],
+      "description": "Look or point target on the shelf."
+    },
+    {
+      "id": "guitar",
+      "point": [
+        2561,
+        1079
+      ],
+      "description": "Look or point target."
+    },
+    {
+      "id": "coffee_mug",
+      "point": [
+        1865,
+        1688
+      ],
+      "description": "Look target (lounge talk)."
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "whiteboard",
+      "box": [
+        1897,
+        374,
+        753,
+        591
+      ],
+      "label": "Architecture walkthrough"
+    },
+    {
+      "id": "monitors",
+      "box": [
+        535,
+        719,
+        1068,
+        314
+      ],
+      "label": "Current project"
+    },
+    {
+      "id": "bookshelf",
+      "box": [
+        2646,
+        41,
+        666,
+        1296
+      ],
+      "label": "Reading, research and background"
+    },
+    {
+      "id": "desk_lamp",
+      "box": [
+        257,
+        597,
+        381,
+        505
+      ],
+      "label": "Light toggle"
+    },
+    {
+      "id": "far_office",
+      "box": [
+        3353,
+        528,
+        487,
+        505
+      ],
+      "label": "More work"
+    }
+  ],
+  "camera": {
+    "model": "The engine fits a shot's rectangle into the visible area of the Env artboard: landscape rectangle when the viewport is wider than 4:3, portrait rectangle otherwise. Rive receives worldX, worldY and zoom.",
+    "transition": {
+      "durationMs": 750,
+      "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "reducedMotion": "cross-fade 250 ms, no pan or parallax"
+    },
+    "maxZoom": 1.6,
+    "shots": [
+      {
+        "id": "establishing",
+        "description": "The full approved composition.",
+        "zoom": 1.0,
+        "landscape": [
+          0,
+          0,
+          3840,
+          2160
+        ],
+        "portrait": [
+          1689,
+          0,
+          1215,
+          2160
+        ]
+      },
+      {
+        "id": "desk",
+        "description": "Workstation: monitors, lamp, chair; Jeffrey seated or beside the desk.",
+        "zoom": 1.6,
+        "landscape": [
+          0,
+          404,
+          2400,
+          1350
+        ],
+        "portrait": [
+          827,
+          344,
+          827,
+          1470
+        ]
+      },
+      {
+        "id": "whiteboard",
+        "description": "Whiteboard walkthrough; Jeffrey at the 'whiteboard' spot.",
+        "zoom": 1.6,
+        "landscape": [
+          1120,
+          290,
+          2400,
+          1350
+        ],
+        "portrait": [
+          1883,
+          230,
+          827,
+          1470
+        ]
+      },
+      {
+        "id": "shelf",
+        "description": "Bookshelf and the corridor entrance.",
+        "zoom": 1.5,
+        "landscape": [
+          1280,
+          199,
+          2560,
+          1440
+        ],
+        "portrait": [
+          2549,
+          184,
+          827,
+          1470
+        ]
+      },
+      {
+        "id": "talk",
+        "description": "Main conversation framing on the 'center' spot.",
+        "zoom": 1.3,
+        "landscape": [
+          886,
+          249,
+          2954,
+          1662
+        ],
+        "portrait": [
+          2104,
+          207,
+          982,
+          1745
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "rule": "Each asset is a separate image exactly box[2] x box[3] master px, transparent outside the object unless transparent=false. Placed at box[0], box[1] it must line up with the reference.",
+    "formats": "PNG (preferred for delivery) or WebP; SVG only where format is 'svg'. sRGB, 8-bit, straight alpha.",
+    "naming": "<id>.png, or <id>__<state>.png for assets with states. Lowercase ASCII.",
+    "complete": "Paint every asset complete: surfaces normally hidden by other assets are painted too, with a few px of overlap where assets meet.",
+    "consistency": "Same horizon, vanishing points and light direction as the guides; same palette and rendering style as the reference.",
+    "contactShadows": "Paint each object's own soft contact shadow inside its asset when the object never moves; objects that move or change state get no baked floor shadow."
+  },
+  "assets": [
+    {
+      "id": "ext_city_view",
+      "band": "exterior",
+      "box": [
+        0,
+        0,
+        1745,
+        1061
+      ],
+      "format": "png-or-webp",
+      "transparent": false,
+      "kind": "backdrop",
+      "description": "Everything seen through the left window wall: sky, clouds, Ottawa skyline with the Peace Tower and Parliament, trees and river. Opaque rectangle; the window frames are NOT part of it.",
+      "states": [
+        "evening",
+        "day"
+      ],
+      "files": {
+        "evening": "ext_city_view__evening.png",
+        "day": "ext_city_view__day.png"
+      },
+      "paintComplete": "Paint the full rectangle, including the parts hidden behind mullions, the vine and the desk lamp."
+    },
+    {
+      "id": "far_office",
+      "band": "far",
+      "box": [
+        3158,
+        92,
+        682,
+        1229
+      ],
+      "format": "png-or-webp",
+      "transparent": false,
+      "kind": "backdrop",
+      "description": "Second work area at the back right: its window, ceiling and lights, desks, chair, monitors, plants, the wall with the '</>' sign (sign glow is fx_neon_code). Seen past the shelving unit.",
+      "states": [
+        "evening",
+        "day"
+      ],
+      "files": {
+        "evening": "far_office__evening.png",
+        "day": "far_office__day.png"
+      },
+      "paintComplete": "Paint the area hidden by the shelving unit's side and the right-edge plant."
+    },
+    {
+      "id": "back_room_shell",
+      "band": "back",
+      "box": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "backdrop",
+      "description": "Room architecture only: ceiling, beams, ducts and ceiling lights; window wall frames and mullions; brick column; the charcoal back wall behind the whiteboard and shelves; wall sconce; baseboards; wooden floor (empty). Window glass and the opening to the far office are TRANSPARENT.",
+      "states": [
+        "evening",
+        "day"
+      ],
+      "files": {
+        "evening": "back_room_shell__evening.png",
+        "day": "back_room_shell__day.png"
+      },
+      "paintComplete": "Empty room: floor, walls and wall base painted where furniture, rug, sofa and plants stand."
+    },
+    {
+      "id": "floor_rug",
+      "band": "floor",
+      "box": [
+        740,
+        1442,
+        2930,
+        718
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Grey-violet patterned area rug lying flat on the floor.",
+      "file": "floor_rug.png",
+      "paintComplete": "Full rug, including under the coffee table, sofa and table plant."
+    },
+    {
+      "id": "mid_whiteboard",
+      "band": "mid",
+      "box": [
+        1892,
+        367,
+        763,
+        602
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Whiteboard: frame, white surface and marker tray with markers. Surface BLANK (diagram is content_whiteboard).",
+      "file": "mid_whiteboard.png",
+      "interactive": "Hotspot: architecture walkthrough. Content bound per case study."
+    },
+    {
+      "id": "mid_whiteboard_light",
+      "band": "mid",
+      "box": [
+        2051,
+        324,
+        365,
+        76
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Linear wall light above the whiteboard (fixture only; its light is fx_whiteboard_wash).",
+      "file": "mid_whiteboard_light.png"
+    },
+    {
+      "id": "mid_bookshelf",
+      "band": "mid",
+      "box": [
+        2646,
+        41,
+        666,
+        1296
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Dark wood and black-steel shelving unit (front and receding side) with books, cameras, globe and objects. Excludes the table lamp and the hanging plant (separate assets).",
+      "file": "mid_bookshelf.png",
+      "paintComplete": "Paint the shelf behind the lamp and the hanging plant.",
+      "occludesCharacter": "dynamic: in front of the character on the corridor-to-shelf path"
+    },
+    {
+      "id": "mid_shelf_lamp",
+      "band": "mid",
+      "box": [
+        2921,
+        988,
+        111,
+        124
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Small glowing cube lamp on the lower shelf.",
+      "states": [
+        "on",
+        "off"
+      ],
+      "files": {
+        "on": "mid_shelf_lamp__on.png",
+        "off": "mid_shelf_lamp__off.png"
+      },
+      "interactive": "Light state follows scene lighting."
+    },
+    {
+      "id": "mid_hanging_plant_shelf",
+      "band": "mid",
+      "box": [
+        2825,
+        87,
+        257,
+        506
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Trailing pothos hanging in front of the shelving unit.",
+      "file": "mid_hanging_plant_shelf.png",
+      "animation": "slow sway (mesh)"
+    },
+    {
+      "id": "mid_guitar",
+      "band": "mid",
+      "box": [
+        2457,
+        850,
+        207,
+        468
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Sunburst acoustic guitar on a floor stand.",
+      "file": "mid_guitar.png",
+      "interactive": "Optional hotspot (personal story)."
+    },
+    {
+      "id": "mid_desk",
+      "band": "mid",
+      "box": [
+        225,
+        960,
+        1631,
+        579
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Long wooden desk with black steel frame and legs, cable tray.",
+      "file": "mid_desk.png",
+      "paintComplete": "Full desk top and frame, including under monitors, props and behind the chair."
+    },
+    {
+      "id": "mid_monitor_left",
+      "band": "mid",
+      "box": [
+        535,
+        719,
+        342,
+        296
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Left monitor: bezel and stand; screen area dark (content is content_monitor_left).",
+      "states": [
+        "off",
+        "on"
+      ],
+      "files": {
+        "off": "mid_monitor_left__off.png",
+        "on": "mid_monitor_left__on.png"
+      },
+      "interactive": "Shows project material.",
+      "screenQuad": [
+        [
+          558,
+          740
+        ],
+        [
+          861,
+          746
+        ],
+        [
+          859,
+          985
+        ],
+        [
+          558,
+          997
+        ]
+      ]
+    },
+    {
+      "id": "mid_monitor_center",
+      "band": "mid",
+      "box": [
+        850,
+        730,
+        404,
+        303
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Centre monitor: bezel and stand; screen area dark (content is content_monitor_center).",
+      "states": [
+        "off",
+        "on"
+      ],
+      "files": {
+        "off": "mid_monitor_center__off.png",
+        "on": "mid_monitor_center__on.png"
+      },
+      "interactive": "Primary project screen.",
+      "screenQuad": [
+        [
+          870,
+          746
+        ],
+        [
+          1236,
+          751
+        ],
+        [
+          1233,
+          962
+        ],
+        [
+          870,
+          967
+        ]
+      ]
+    },
+    {
+      "id": "mid_monitor_right",
+      "band": "mid",
+      "box": [
+        1224,
+        735,
+        379,
+        257
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Right monitor: bezel and stand; screen area dark (content is content_monitor_right).",
+      "states": [
+        "off",
+        "on"
+      ],
+      "files": {
+        "off": "mid_monitor_right__off.png",
+        "on": "mid_monitor_right__on.png"
+      },
+      "interactive": "Shows metrics and diagrams.",
+      "screenQuad": [
+        [
+          1245,
+          760
+        ],
+        [
+          1585,
+          760
+        ],
+        [
+          1582,
+          951
+        ],
+        [
+          1245,
+          955
+        ]
+      ]
+    },
+    {
+      "id": "mid_speaker_left",
+      "band": "mid",
+      "box": [
+        349,
+        868,
+        188,
+        221
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Left studio monitor speaker.",
+      "file": "mid_speaker_left.png"
+    },
+    {
+      "id": "mid_speaker_right",
+      "band": "mid",
+      "box": [
+        1566,
+        850,
+        134,
+        170
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Right studio monitor speaker.",
+      "file": "mid_speaker_right.png"
+    },
+    {
+      "id": "mid_desk_lamp",
+      "band": "mid",
+      "box": [
+        257,
+        597,
+        381,
+        505
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Black architect desk lamp, head lit (warm). Its light pool is fx_desk_lamp_pool.",
+      "states": [
+        "on",
+        "off"
+      ],
+      "files": {
+        "on": "mid_desk_lamp__on.png",
+        "off": "mid_desk_lamp__off.png"
+      },
+      "interactive": "Lamp state."
+    },
+    {
+      "id": "mid_keyboard",
+      "band": "mid",
+      "box": [
+        960,
+        1017,
+        299,
+        72
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Keyboard (and mouse pad edge).",
+      "file": "mid_keyboard.png",
+      "notes": "Character hand anchor sits on it."
+    },
+    {
+      "id": "mid_desk_props",
+      "band": "mid",
+      "box": [
+        558,
+        930,
+        1238,
+        200
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Desk clutter: headphones on stand, mug, macro pad, mouse, small plant, stacked books.",
+      "file": "mid_desk_props.png",
+      "paintComplete": "Each object complete; transparent between objects."
+    },
+    {
+      "id": "mid_pc_tower",
+      "band": "mid",
+      "box": [
+        1392,
+        1102,
+        330,
+        269
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "PC tower with glass side and two ring fans (fan glow is fx_pc_rgb).",
+      "file": "mid_pc_tower.png"
+    },
+    {
+      "id": "mid_chair",
+      "band": "mid",
+      "box": [
+        1047,
+        854,
+        473,
+        680
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "interactive",
+      "description": "Black mesh ergonomic chair with headrest and five-star base.",
+      "states": [
+        "facing_desk",
+        "turned_out"
+      ],
+      "files": {
+        "facing_desk": "mid_chair__facing_desk.png",
+        "turned_out": "mid_chair__turned_out.png"
+      },
+      "interactive": "'turned_out' (to be drawn): chair swivelled about 140 degrees to face the camera, so Jeffrey can sit and talk to the visitor.",
+      "occludesCharacter": "dynamic: in front of the character when he stands behind it"
+    },
+    {
+      "id": "mid_plant_window",
+      "band": "mid",
+      "box": [
+        0,
+        896,
+        390,
+        578
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Large leafy plant in a white pot by the window, left of the desk.",
+      "file": "mid_plant_window.png",
+      "animation": "gentle sway (mesh)"
+    },
+    {
+      "id": "mid_plant_tall",
+      "band": "mid",
+      "box": [
+        1530,
+        519,
+        422,
+        519
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Tall broad-leaf plant behind the right end of the desk.",
+      "file": "mid_plant_tall.png",
+      "animation": "gentle sway (mesh)"
+    },
+    {
+      "id": "mid_plant_floor",
+      "band": "mid",
+      "box": [
+        1814,
+        994,
+        230,
+        285
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Small plant in a white pot on the floor by the wall.",
+      "file": "mid_plant_floor.png"
+    },
+    {
+      "id": "mid_plant_right",
+      "band": "mid",
+      "box": [
+        3698,
+        501,
+        142,
+        941
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Tall plant in a white pot cut by the right frame edge.",
+      "file": "mid_plant_right.png",
+      "paintComplete": "Extend past the right edge by about 40 reference px for camera pans.",
+      "animation": "gentle sway (mesh)"
+    },
+    {
+      "id": "fg_coffee_table",
+      "band": "fg",
+      "box": [
+        1263,
+        1585,
+        1539,
+        575
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Walnut coffee table with black steel frame.",
+      "file": "fg_coffee_table.png",
+      "paintComplete": "Full top, including under the props and plant.",
+      "occludesCharacter": "always (when the character stands behind it)"
+    },
+    {
+      "id": "fg_table_props",
+      "band": "fg",
+      "box": [
+        1700,
+        1603,
+        422,
+        248
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Hardback book, mug and small notebook on the table.",
+      "file": "fg_table_props.png"
+    },
+    {
+      "id": "fg_table_plant",
+      "band": "fg",
+      "box": [
+        2046,
+        1424,
+        411,
+        377
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Leafy plant in a white ceramic pot on the table.",
+      "file": "fg_table_plant.png",
+      "animation": "slight sway",
+      "occludesCharacter": "always"
+    },
+    {
+      "id": "fg_sofa",
+      "band": "fg",
+      "box": [
+        0,
+        1373,
+        1883,
+        787
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Brown leather sofa with cushions and knitted throw (back toward camera, foreground).",
+      "file": "fg_sofa.png",
+      "paintComplete": "Extend past the left and bottom edges by about 40 reference px.",
+      "occludesCharacter": "always"
+    },
+    {
+      "id": "fg_hanging_vine",
+      "band": "fg",
+      "box": [
+        0,
+        0,
+        547,
+        762
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Hanging pothos vine at the top-left, nearest the camera.",
+      "file": "fg_hanging_vine.png",
+      "paintComplete": "Extend past the top and left edges by about 40 reference px.",
+      "animation": "slow sway (mesh)"
+    },
+    {
+      "id": "fg_plant_bottom_left",
+      "band": "fg",
+      "box": [
+        0,
+        1566,
+        363,
+        594
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "prop",
+      "description": "Large foreground leaves, bottom-left corner.",
+      "file": "fg_plant_bottom_left.png",
+      "paintComplete": "Extend past the edges by about 40 reference px.",
+      "occludesCharacter": "always"
+    },
+    {
+      "id": "content_whiteboard",
+      "band": "content",
+      "box": [
+        1957,
+        441,
+        634,
+        450
+      ],
+      "format": "svg",
+      "transparent": true,
+      "kind": "content",
+      "description": "Hand-drawn system diagram on the whiteboard: 'System Architecture', Client -> API -> AI Services, Data, checklist. Bound per case study; this asset is the default.",
+      "file": "content_whiteboard.png",
+      "interactive": "Bound to case-study data.",
+      "notes": "SVG with inline fills and outlined text (RIVE_MCP_CAPABILITIES.md E2). A hand-drawn marker look."
+    },
+    {
+      "id": "content_monitor_left",
+      "band": "content",
+      "box": [
+        558,
+        740,
+        303,
+        257
+      ],
+      "format": "png-or-webp",
+      "transparent": false,
+      "kind": "content",
+      "description": "Default screen image for the left monitor (code editor / gradient wallpaper / dashboard as in the reference). Delivered flat (front-on, 16:9); the build warps it into the screen quad.",
+      "file": "content_monitor_left.png",
+      "boundTo": "screen image per project",
+      "screenQuad": [
+        [
+          558,
+          740
+        ],
+        [
+          861,
+          746
+        ],
+        [
+          859,
+          985
+        ],
+        [
+          558,
+          997
+        ]
+      ],
+      "notes": "Deliver at 1920x1080 flat; box shows on-screen placement only."
+    },
+    {
+      "id": "content_monitor_center",
+      "band": "content",
+      "box": [
+        870,
+        746,
+        366,
+        221
+      ],
+      "format": "png-or-webp",
+      "transparent": false,
+      "kind": "content",
+      "description": "Default screen image for the center monitor (code editor / gradient wallpaper / dashboard as in the reference). Delivered flat (front-on, 16:9); the build warps it into the screen quad.",
+      "file": "content_monitor_center.png",
+      "boundTo": "screen image per project",
+      "screenQuad": [
+        [
+          870,
+          746
+        ],
+        [
+          1236,
+          751
+        ],
+        [
+          1233,
+          962
+        ],
+        [
+          870,
+          967
+        ]
+      ],
+      "notes": "Deliver at 1920x1080 flat; box shows on-screen placement only."
+    },
+    {
+      "id": "content_monitor_right",
+      "band": "content",
+      "box": [
+        1245,
+        760,
+        340,
+        195
+      ],
+      "format": "png-or-webp",
+      "transparent": false,
+      "kind": "content",
+      "description": "Default screen image for the right monitor (code editor / gradient wallpaper / dashboard as in the reference). Delivered flat (front-on, 16:9); the build warps it into the screen quad.",
+      "file": "content_monitor_right.png",
+      "boundTo": "screen image per project",
+      "screenQuad": [
+        [
+          1245,
+          760
+        ],
+        [
+          1585,
+          760
+        ],
+        [
+          1582,
+          951
+        ],
+        [
+          1245,
+          955
+        ]
+      ],
+      "notes": "Deliver at 1920x1080 flat; box shows on-screen placement only."
+    },
+    {
+      "id": "fx_window_light",
+      "band": "fx",
+      "box": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Window light: floor light streaks, window-edge bloom and warm wash on surfaces facing the window.",
+      "states": [
+        "evening",
+        "day"
+      ],
+      "files": {
+        "evening": "fx_window_light__evening.png",
+        "day": "fx_window_light__day.png"
+      },
+      "blend": "add",
+      "boundTo": "timeOfDay"
+    },
+    {
+      "id": "fx_desk_lamp_pool",
+      "band": "fx",
+      "box": [
+        218,
+        861,
+        758,
+        345
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Warm light pool from the desk lamp on desk and wall.",
+      "file": "fx_desk_lamp_pool.png",
+      "blend": "add",
+      "boundTo": "deskLamp"
+    },
+    {
+      "id": "fx_monitor_glow",
+      "band": "fx",
+      "box": [
+        494,
+        661,
+        1171,
+        499
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Cool screen glow on desk surface and nearby objects.",
+      "file": "fx_monitor_glow.png",
+      "blend": "add",
+      "boundTo": "monitorsOn"
+    },
+    {
+      "id": "fx_pc_rgb",
+      "band": "fx",
+      "box": [
+        1373,
+        1075,
+        377,
+        331
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Violet ring-fan glow and floor reflection.",
+      "file": "fx_pc_rgb.png",
+      "animation": "slow pulse",
+      "blend": "add"
+    },
+    {
+      "id": "fx_shelf_led",
+      "band": "fx",
+      "box": [
+        2637,
+        37,
+        679,
+        1304
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Warm LED strip glow under each shelf.",
+      "file": "fx_shelf_led.png",
+      "blend": "add",
+      "boundTo": "shelfLights"
+    },
+    {
+      "id": "fx_shelf_lamp_glow",
+      "band": "fx",
+      "box": [
+        2839,
+        914,
+        284,
+        285
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Glow around the cube lamp.",
+      "file": "fx_shelf_lamp_glow.png",
+      "blend": "add",
+      "boundTo": "shelfLamp"
+    },
+    {
+      "id": "fx_whiteboard_wash",
+      "band": "fx",
+      "box": [
+        1879,
+        317,
+        790,
+        675
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Warm wash from the whiteboard light.",
+      "file": "fx_whiteboard_wash.png",
+      "blend": "add",
+      "boundTo": "whiteboardLight"
+    },
+    {
+      "id": "fx_neon_code",
+      "band": "fx",
+      "box": [
+        3537,
+        556,
+        241,
+        151
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "'</>' neon sign glow in the far office.",
+      "file": "fx_neon_code.png",
+      "animation": "subtle flicker",
+      "blend": "add"
+    },
+    {
+      "id": "fx_ceiling_lights",
+      "band": "fx",
+      "box": [
+        1562,
+        0,
+        2278,
+        551
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Glow of the ceiling light strips.",
+      "file": "fx_ceiling_lights.png",
+      "blend": "add",
+      "boundTo": "ceilingLights"
+    },
+    {
+      "id": "fx_steam",
+      "band": "fx",
+      "box": [
+        1810,
+        1412,
+        147,
+        283
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "light",
+      "description": "Steam rising from the coffee mug.",
+      "file": "fx_steam.png",
+      "animation": "looping rise",
+      "blend": "screen"
+    },
+    {
+      "id": "fx_grade",
+      "band": "fx",
+      "box": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "format": "png-or-webp",
+      "transparent": true,
+      "kind": "grade",
+      "description": "Full-frame colour grade for the lighting state (vignette and warmth for evening; neutral daylight for day).",
+      "states": [
+        "evening",
+        "day"
+      ],
+      "files": {
+        "evening": "fx_grade__evening.png",
+        "day": "fx_grade__day.png"
+      },
+      "blend": "multiply-or-soft-light",
+      "boundTo": "timeOfDay"
+    }
+  ]
+}

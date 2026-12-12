@@ -1,0 +1,93 @@
+<Rive version="1" kind="fragment">
+    <!--
+      Workstation environment: production file (structure only).
+      Units: artboard units = master-canvas px / 2 (scene.json canvas.riveArtboard).
+      Draw order: first sibling is drawn on top.
+      Camera: the engine writes worldX/worldY (minus the shot centre, in artboard units) and zoom (1 = establishing);
+      Camera sits at the artboard centre, so World's (-worldX, -worldY) point lands in the middle of the frame.
+      The Reference layer is the approved concept, for alignment only. It is removed before any public build.
+    -->
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:300" styleId="0:5" clip="true" width="1920" height="1080" name="Env" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background">
+            <SolidColor colorValue="FF101014" name="Color"/>
+        </Fill>
+
+        <Node x="960" y="540" name="Camera" id="0:20">
+            <DataBindContext sourcePathIds="0:300-0:303" propertyKey="16"/>
+            <DataBindContext sourcePathIds="0:300-0:303" propertyKey="17"/>
+            <Node x="-960" y="-540" name="World" id="0:21">
+                <DataBindContext sourcePathIds="0:300-0:301" propertyKey="13"/>
+                <DataBindContext sourcePathIds="0:300-0:302" propertyKey="14"/>
+
+                <Image originX="0" originY="0" scaleX="1.1483254" scaleY="1.1483254" assetId="0:60" name="Reference" id="0:30">
+                    <DataBindContext sourcePathIds="0:300-0:304" propertyKey="18"/>
+                </Image>
+
+                <Node name="band_fx" id="0:40"/>
+                <Node name="band_fg" id="0:41"/>
+                <Node name="band_character" id="0:42"/>
+                <Node name="band_content" id="0:43"/>
+                <Node name="band_mid" id="0:44"/>
+                <Node name="band_floor" id="0:45"/>
+                <Node name="band_back" id="0:46"/>
+                <Node name="band_far" id="0:47"/>
+                <Node name="band_exterior" id="0:48"/>
+
+                <Node name="anchors" id="0:50">
+                    <Node x="643" y="629.5" name="anchor_chair_seat"/>
+                    <Node x="553.5" y="526" name="anchor_keyboard_hands"/>
+                    <Node x="526" y="430.5" name="anchor_monitor_center_look"/>
+                    <Node x="1119.5" y="333" name="anchor_whiteboard_point"/>
+                    <Node x="1493" y="344.5" name="anchor_shelf_globe"/>
+                    <Node x="1280.5" y="539.5" name="anchor_guitar"/>
+                    <Node x="932.5" y="844" name="anchor_coffee_mug"/>
+                </Node>
+                <Node name="spots" id="0:51">
+                    <Node x="1722.5" y="519" name="spot_corridor_entry"/>
+                    <Node x="1481.5" y="703" name="spot_shelf"/>
+                    <Node x="1297.5" y="763.5" name="spot_center"/>
+                    <Node x="1131" y="686.5" name="spot_whiteboard"/>
+                    <Node x="872.5" y="721" name="spot_desk_stand"/>
+                    <Node x="657" y="735" name="spot_desk_seat"/>
+                </Node>
+            </Node>
+        </Node>
+
+        <StateMachine name="Scene" id="0:7">
+            <StateMachineLayer name="Base" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="60" loopValue="loop" name="Idle" id="0:6"/>
+    </Artboard>
+
+    <ImageAsset file="../reference/workstation-concept.png" name="workstation_concept_reference" id="0:60"/>
+
+    <DataEnumCustom name="TimeOfDay" id="0:310">
+        <DataEnumValue key="evening" value="Evening" id="0:311"/>
+        <DataEnumValue key="day" value="Day" id="0:312"/>
+    </DataEnumCustom>
+
+    <ViewModel defaultInstanceId="0:320" name="Scene" id="0:300">
+        <ViewModelPropertyNumber name="worldX" id="0:301"/>
+        <ViewModelPropertyNumber name="worldY" id="0:302"/>
+        <ViewModelPropertyNumber name="zoom" id="0:303"/>
+        <ViewModelPropertyNumber name="referenceOpacity" id="0:304"/>
+        <ViewModelPropertyEnumCustom enumId="0:310" name="timeOfDay" id="0:305"/>
+
+        <ViewModelInstance exports="true" name="Default" id="0:320">
+            <ViewModelInstanceNumber propertyValue="-960" viewModelPropertyId="0:301"/>
+            <ViewModelInstanceNumber propertyValue="-540" viewModelPropertyId="0:302"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:303"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:304"/>
+            <ViewModelInstanceEnum propertyValue="0:311" viewModelPropertyId="0:305"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

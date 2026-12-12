@@ -2,36 +2,11 @@
 
 Rule: **nothing beyond the vertical slice is built until the slice passes gate G3.**
 
-## Proposed project structure
+## Project structure
 
-The structure adds to the repo. It rewrites nothing.
+> **Superseded 2026-12-12.** The original plan added an Astro route (`/studio/`) and a separate `services/studio-api` Worker beside the existing site. [ARCHITECTURE.md](ARCHITECTURE.md) replaces that with one Vinext application whose root is the studio, and A1 migrated the code into its layout (`src/features/studio/`, `src/server/`, `src/shared/contracts/`). The current tree and the disposition of every old file are in [a1/INVENTORY.md](a1/INVENTORY.md).
 
-```
-src/
-  pages/studio/index.astro            New route. The existing pages are untouched.
-  content/studio/                     Approved persona, FAQ and tour narration (new collection)
-  studio/                             All studio client code, lazy-loaded on /studio/ only
-    orchestrator/                     Event-driven scene state machine (pure, unit-tested)
-    render/                           RiveAdapter: the only module importing @rive-app/*
-    animation/                        contract.ts (view model typing), visemes.ts, lipsync.ts, directives.ts
-    audio/                            AudioPlayer (clock), Recorder (push-to-talk), level meter
-    ai/                               StudioSession (implements extended AskJeffreySession), SSE client, schema
-    ui/                               DOM overlay: hotspots, captions, transcript, controls (accessible)
-  components/ask-jeffrey/             Unchanged. Shared types are extended, not forked.
-services/studio-api/                  Server: /turn, /stt, /session. Standard fetch handler plus a host adapter.
-  src/{turn,stt,limits,schema,prompt}.ts
-scripts/studio/
-  generate-narration.ts               Offline TTS for tour lines (content-hashed)
-  check-rive-contract.ts              Compares `rive inspect --json` with contract.ts
-art/studio/
-  character/  environment/            Editor .rev (Git LFS) + decompiled RML projects + REFERENCES.md
-public/studio/
-  riv/  narration/  posters/          Runtime exports and static fallbacks
-evals/studio/                         Grounding and safety eval set and runner
-docs/studio/                          These documents and spikes
-```
-
-Separation of concerns: content, AI, orchestration, animation, audio and rendering each sit in their own folder. The only cross-module dependency is a set of typed events. The orchestrator never imports Rive. The renderer never imports the AI code.
+Separation of concerns still holds: content, AI, scene engine, animation, audio and rendering each sit in their own folder, joined only by typed events. The engine never imports Rive. The renderer never imports the AI code. `scripts/check-boundaries.mjs` enforces the import rules.
 
 ## Milestones and gates
 
@@ -48,7 +23,7 @@ The goal is to prove the riskiest integration with throwaway art. It runs on a d
 Scope:
 
 - Publish the spike rig to `.riv` (needs a Rive login). Load it with `@rive-app/react-webgl2`, with lazy WASM loading. Confirm on the web runtime that each construct from TECHNICAL_RESEARCH.md §2.4 works: view model binding, the joystick, the 1D blend and trigger transitions.
-- `studio-api` running locally: `/turn` with Claude structured output, then Cartesia SSE TTS with word and phoneme timestamps, sent over SSE to the browser.
+- `studio-api` running locally: `/turn` with LLM structured output (historical: M1 benchmarked Anthropic and OpenAI; ARCHITECTURE.md now uses OpenAI only), then Cartesia SSE TTS with word and phoneme timestamps, sent over SSE to the browser.
 - `AudioPlayer`, `LipSync` and captions driven by the audio clock. Interruption.
 - Measurements, logged to a report in this folder:
   - The Cartesia timestamp zero point and arrival order.
@@ -95,7 +70,7 @@ Load and cost testing, analytics, accessibility audit, the `/ask/` migration dec
 |---|---|
 | 1 | Rive: sign-in verified. Workspace "Learnlyai", publish with no watermark notice (consistent with Cadet). CLI analytics **off**. |
 | 2 | Backend: **Cloudflare Workers**. |
-| 3 | LLM: **provider-independent**. Benchmark OpenAI and Anthropic on latency, grounded accuracy, instruction adherence and cost before choosing. |
+| 3 | LLM: ~~provider-independent, benchmark OpenAI and Anthropic~~. **Superseded 2026-12-12:** OpenAI only for live reasoning; benchmark available OpenAI models in A2 (ARCHITECTURE.md §4). |
 | 4 | Voice: a synthetic clone of Jeffrey's voice eventually. A **stock voice during M1**. |
 | 5 | Character art: **in-house first** (Jeffrey + ChatGPT concept art, Claude integration). See ASSET_PIPELINE.md for the gate before considering outside help. |
 | 6 | Reference photos and raw voice recordings stay **outside the repository**. |

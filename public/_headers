@@ -1,0 +1,12 @@
+# Content-hashed build assets (same rule vinext generates when this file is absent).
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# Rive files have no registered MIME type; serve as opaque binary.
+/_next/static/media/*.riv
+  Content-Type: application/octet-stream
+
+# Self-hosted fonts and generated brand images: stable names, long-lived.
+/fonts/*
+  Cache-Control: public, max-age=31536000

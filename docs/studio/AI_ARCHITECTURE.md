@@ -1,17 +1,19 @@
 # AI architecture: Jeffrey AI
 
+> **Reconciled 2026-12-12 with [ARCHITECTURE.md](ARCHITECTURE.md).** The pipeline, grounding, audio clock and safety design below stand. Changed: the server is the app's own route handlers (`src/app/api/turn/`, `src/app/api/transcribe/`, backed by `src/server/`), not a separate `studio-api` service; live reasoning uses **OpenAI only** (Anthropic was removed); the studio is the root, not `/studio/`. The provider comparison in §4 is kept as the record of why the schema looks the way it does.
+
 The design is turn-based: visitor turn, then Jeffrey's turn. It is not full duplex. Interruption is supported (barge-in by click or keypress, or by starting a new question).
 
 ## 1. Pipeline
 
 ```
- Browser (/studio/)                                        studio-api (server)
+ Browser (/)                                               Worker route handlers
  ───────────────────────────────────────────────           ─────────────────────────────────────
  [Text input] ─────────────────────────┐
- [Push-to-talk mic → MediaRecorder] ── POST /stt ───────▶  Cartesia STT (ink-whisper, batch)
+ [Push-to-talk mic → MediaRecorder] ── POST /api/transcribe/ ▶  Cartesia STT (ink-whisper, batch)
                                         │                    ◀─ text
                                         ▼
-                              POST /turn (SSE) ──────────▶  1. Rate-limit and validate
+                              POST /api/turn/ (SSE) ─────▶  1. Rate-limit and validate
                                                             2. LLM provider (cached approved corpus, structured JSON)
                                                             3. Validate each segment (schema + allow-lists)
                                                             4. For each speech segment: Cartesia TTS SSE
@@ -82,7 +84,7 @@ Validation happens twice: on the server before TTS, and again on the client befo
   - Rules.
   - The full corpus, with ids.
 
-  It is marked `cache_control`. Per-visitor data never enters the cached prefix.
+  It is the stable prefix that OpenAI's prompt caching reuses. Per-visitor data never enters it.
 - **Rules the prompt enforces** (and the eval set checks):
   1. The first reply in a session states that Jeffrey AI is an AI representation of Jeffrey.
   2. Personal and professional claims come only from the corpus, with citations.
@@ -93,7 +95,7 @@ Validation happens twice: on the server before TTS, and again on the client befo
 
 ## 4. Provider-independent LLM layer
 
-Decision (2026-12-11): the implementation stays **provider-independent**. OpenAI and Anthropic models are benchmarked before a production model is chosen.
+~~Decision (2026-12-11): the implementation stays provider-independent; OpenAI and Anthropic are benchmarked.~~ **Superseded 2026-12-12:** OpenAI only for live reasoning (`src/server/providers/llm.ts`, Responses API, `store: false`, strict `json_schema`), plus a deterministic mock for tests. The provider seam stays small so tests never need a network. The comparison below is historical.
 
 ```ts
 interface ReplyProvider {
@@ -142,10 +144,10 @@ Harness: `evals/studio/bench.ts`, run against the same eval set and corpus.
 
 Candidates:
 
-- **Anthropic:** `claude-opus-5-5` at effort `low`, `claude-sonnet-5-5`, `claude-haiku-5-5`.
+- ~~Anthropic~~ (removed 2026-12-12).
 - **OpenAI:** `gpt-6.1-terra` and `gpt-6-luna` with `reasoning.effort: "none"`/`"low"`, and `gpt-6.2-sol` at low effort.
 
-The list is from current model pages and may change before the run.
+The list is from model pages read 2026-12-11. A2 re-checks available OpenAI identifiers, prices and structured streaming before benchmarking.
 
 Common settings: streaming on; history is the last 6 turns, text only; the system prompt plus corpus is the stable cached prefix. Anthropic: refusal fallback on, and `stop_reason: "refusal"` handled. OpenAI: `response.refusal.delta` handled the same way.
 
@@ -175,7 +177,7 @@ tour:<area>:<line> (pre-generated narration) shares speaking/interrupted
 Events come from:
 
 - UI: submit, mic down/up, interrupt, navigate.
-- `studio-api` SSE.
+- The `/api/turn/` SSE stream.
 - `AudioPlayer`: segment started or ended, drained.
 - Rive's output trigger `gestureFinished`.
 
@@ -183,16 +185,11 @@ There is no polling. Transitions are pure functions (testable without a browser)
 
 **Interruption and cancellation**, triggered by the stop button, Esc, starting a new question, or leaving the page:
 
-1. Abort the `fetch` (an `AbortController` per turn). The server aborts the Claude stream and cancels the TTS context.
+1. Abort the `fetch` (an `AbortController` per turn). The server aborts the LLM stream and cancels the TTS context.
 2. Stop scheduled audio sources immediately, with a 30 ms gain ramp to avoid clicks.
 3. Set `viseme=0`, `behaviour=listening`, and keep the partial transcript, marked "(interrupted)".
 
-The `AskJeffreySession` interface is extended, not replaced:
-
-- New events: `segment`, `directive`, `timing`, `audio`.
-- New capability flags.
-
-`/ask/` keeps the preview session until the studio session is approved.
+*(Revised 2026-12-12.)* The old `AskJeffreySession` interface and the text-only `/ask/` preview were retired with the Astro site. `/ask/` redirects permanently to the root, where the studio's own conversation client (`src/features/studio/conversation/client.ts`) speaks the wire protocol in `src/shared/contracts/protocol.ts`.
 
 ## 7. Pre-generated narration
 
@@ -207,7 +204,7 @@ The `AskJeffreySession` interface is extended, not replaced:
 
 | Control | Detail |
 |---|---|
-| Keys | Anthropic and Cartesia keys live only in the server's secret store. Never in the repo, the client, or logs. |
+| Keys | OpenAI and Cartesia keys live only in Cloudflare secret bindings (local: gitignored `.dev.vars`), read server-side through `cloudflare:workers`. Never in the repo, the client, RSC payloads, source maps or logs. Real providers stay off until `ALLOW_REAL_PROVIDERS=1`. |
 | Bot check | Cloudflare Turnstile (or equivalent) before the first live turn. Exchanged for an HttpOnly session cookie. |
 | Per-session limits | 20 turns, 500 input characters per turn, 30 s per voice clip, 600 characters of speech per reply |
 | Per-IP and global limits | Sliding-window rate limit. A daily spend ceiling (LLM tokens + TTS characters + STT seconds). Over the ceiling, the studio degrades to the text-only preview session and pre-generated narration. |

@@ -1,5 +1,14 @@
 {
-  "$comment": "Guard rails for scripts/studio/rive-sync.ts. allowedProjects: Rive project ids the studio may push to (add the dedicated 'Jeffrey Studio' project id once created). protectedFiles: pre-existing files never to be touched (Learnly scenes, earlier Jeffrey/Claude files).",
-  "allowedProjects": [],
-  "protectedFiles": [2680337, 2680422, 2662832, 2710650, 1353449, 1353452]
+  "$comment": "Guard rails for scripts/studio/rive-sync.ts. allowedProjects: Rive project ids the studio may push to (2097454 = 'Jeffrey Studio - capability lab', created 2026-12-12; test geometry only, never production art). protectedFiles: pre-existing files never to be touched (Learnly scenes, earlier Jeffrey/Claude files).",
+  "allowedProjects": [
+    2097454
+  ],
+  "protectedFiles": [
+    2680337,
+    2680422,
+    2662832,
+    2710650,
+    1353449,
+    1353452
+  ]
 }

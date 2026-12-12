@@ -8,9 +8,19 @@ Every item must be demonstrated on real devices and recorded in a G3 report (scr
 
 ## A. Preservation
 
-- [ ] Existing routes (`/`, `/work/`, `/writing/`, `/about/`, `/contact/`, `/ask/`) are visually and functionally unchanged.
-- [ ] Their JS payloads are unchanged. No Rive, audio or studio code loads outside `/studio/`.
-- [ ] `yarn build` (`astro check` + build) passes. CI stays build-only.
+- [ ] Existing URLs (`/work/`, `/work/<id>/`, `/writing/`, `/writing/<id>/`, `/about/`, `/contact/`, the résumé, feeds and sitemaps) keep their content, metadata and status codes. `/ask/` and the old résumé path redirect permanently. The root is the studio (ARCHITECTURE.md §1).
+- [ ] No Rive, audio or studio code loads outside the root. Content pages ship no studio JavaScript.
+- [ ] `yarn build`, `yarn check` and `yarn test` pass in CI. CI deploys nothing.
+
+## Visual quality is a first-class criterion (decision, Jeffrey, 2026-12-12)
+
+Visual quality is reviewed at every milestone and on every visible change, not left for the end. A change that works but looks unfinished is not done.
+
+- [ ] Nothing procedurally drawn or placeholder-quality is visible on any user-facing route or development preview. Until approved artwork exists, the studio shows a clean typographic development state.
+- [ ] Every visible change is reviewed in screenshots at desktop (1280 px) and phone (390 px) widths, in light and dark themes, before it is offered for review.
+- [ ] No horizontal overflow, clipped text, broken wrapping or misaligned columns at 360 px and above (the runtime suite fails on page overflow at 390 px).
+- [ ] Type hierarchy holds: one `h1` per page, and no secondary heading outranks it visually.
+- [ ] Test fixtures (such as the geometric rig in `tests/fixtures/rive/`) never ship in the build and are never captured in shared evidence.
 
 ## B. Visual quality (approved by Jeffrey, with the artist/animator signing off)
 
@@ -75,7 +85,7 @@ Every item must be demonstrated on real devices and recorded in a G3 report (scr
 ## G. Performance (real devices, measured)
 
 - [ ] Desktop: sustained **60 fps** while speaking. Mid-range Android: **≥ 45 fps** with no long frames over 50 ms during speech.
-- [ ] `/studio/` first meaningful paint shows the static poster in **≤ 2.5 s** on simulated Fast 4G. Rive and WASM load lazily after it.
+- [ ] The root's first meaningful paint shows the static poster in **≤ 2.5 s** on simulated Fast 4G. Rive and WASM load lazily after it.
 - [ ] Studio JS (excluding WASM) **≤ 150 KB** gzipped. WASM size and `.riv` size are recorded. The `.riv` for the slice is **≤ 1.5 MB**.
 - [ ] The canvas pauses when offscreen or the tab is hidden (`visibilitychange`). Only one WebGL context is on the page.
 - [ ] DPR is capped at 2. Memory is stable across 20 turns (no growth over 10% after GC).
@@ -93,6 +103,6 @@ Every item must be demonstrated on real devices and recorded in a G3 report (scr
   - The IPA → viseme map (every phoneme in Cartesia's documented inventory).
   - Lip-sync scheduling rules (anticipation, merging, bilabial hold).
   - Directive validation.
-- [ ] `check-rive-contract` passes. The `.riv` view model matches `contract.ts`.
-- [ ] Vendor code is isolated: only `render/` imports Rive, and only `services/studio-api` talks to Anthropic and Cartesia.
+- [ ] `yarn studio:rig` passes. The `.riv` view model matches `src/features/studio/animation/rig-contract.ts`.
+- [ ] Vendor code is isolated: only `src/features/studio/animation/rive-adapter.ts` imports Rive, and only `src/server/providers/` talks to OpenAI and Cartesia (enforced by `scripts/check-boundaries.mjs`).
 - [ ] The editable sources are committed (`.rev` in Git LFS, decompiled RML). The runtime `.riv` is reproducible from them.

@@ -1,0 +1,308 @@
+/* Ported from the scoped <style> of src/components/artifacts/SystemCanvas.astro.
+   Every selector is anchored on .canvas so the short class names stay local. */
+.canvas {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  font-family: var(--font-mono);
+  --fs: clamp(8.5px, 2.35cqi, 12.5px);
+  font-size: var(--fs);
+  color: var(--ink-muted);
+}
+
+.canvas .wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.canvas .wire,
+.canvas .packet {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.canvas .wire {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.canvas .packet {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 4 200;
+  stroke-dashoffset: 4;
+  opacity: 0;
+}
+
+.canvas .card {
+  position: absolute;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  border-radius: 0.75em;
+  padding: 0.9em 1em;
+  box-shadow: 0 18px 40px -28px rgb(var(--shadow-color) / 0.45);
+}
+.canvas .label {
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  margin-bottom: 0.7em;
+}
+.canvas .dim {
+  opacity: 0.7;
+}
+
+.canvas .sources {
+  left: 0;
+  top: 4%;
+  width: 40%;
+}
+.canvas .sources ul {
+  display: grid;
+  gap: 0.45em;
+}
+.canvas .sources li {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.canvas .ext {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+  background: var(--bg-sunken);
+  color: var(--ink-muted);
+}
+.canvas .meta {
+  margin-left: auto;
+  color: var(--ink-subtle);
+}
+
+.canvas .ingest {
+  left: 50%;
+  top: 6%;
+  width: 46%;
+}
+.canvas .steps {
+  display: flex;
+  gap: 0.4em;
+  color: var(--ink);
+}
+.canvas .steps span + span::before {
+  content: "→ ";
+  color: var(--ink-subtle);
+}
+.canvas .bar {
+  margin-top: 0.8em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.canvas .bar span {
+  display: block;
+  height: 100%;
+  width: 72%;
+  background: var(--signal);
+  border-radius: inherit;
+}
+
+.canvas .index {
+  left: 54%;
+  top: 34%;
+  width: 46%;
+}
+.canvas .matrix {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.45em;
+}
+.canvas .matrix span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.canvas .matrix span.hit {
+  background: var(--accent);
+  box-shadow: 0 0 0 0.25em var(--accent-wash);
+}
+
+.canvas .trace {
+  left: 0;
+  top: 50%;
+  width: 52%;
+}
+.canvas .trace {
+  overflow: hidden;
+}
+@container (max-width: 26rem) {
+  .canvas .meta {
+    display: none;
+  }
+}
+.canvas .trace ol {
+  display: grid;
+  gap: 0.55em;
+}
+.canvas .trace li {
+  display: grid;
+  grid-template-columns: 6.6em 1fr;
+  gap: 0.6em;
+  white-space: nowrap;
+}
+.canvas .trace b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.canvas .trace b::before {
+  content: "▸ ";
+  color: var(--accent);
+}
+.canvas .ok {
+  color: var(--signal-ink);
+}
+
+.canvas .answer {
+  left: 46%;
+  top: 79%;
+  width: 54%;
+}
+.canvas .line {
+  display: block;
+  height: 0.55em;
+  border-radius: 0.3em;
+  background: var(--bg-sunken);
+  margin-bottom: 0.5em;
+}
+.canvas .w90 {
+  width: 90%;
+}
+.canvas .w75 {
+  width: 75%;
+}
+.canvas .w55 {
+  width: 55%;
+}
+.canvas .cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.8em;
+}
+.canvas .cites span {
+  font-size: 0.85em;
+  padding: 0.2em 0.45em;
+  border-radius: 0.3em;
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line));
+  color: var(--accent-ink);
+  background: var(--accent-wash);
+}
+
+/* ---- Motion: one calm loop, ~6s, staggered along the pipeline ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .canvas .packet {
+    animation: canvas-travel 6s var(--ease-out-soft) infinite;
+  }
+  .canvas .p2 {
+    animation-delay: 1.2s;
+  }
+  .canvas .p3 {
+    animation-delay: 2.6s;
+  }
+  .canvas .p4 {
+    animation-delay: 4.2s;
+  }
+
+  .canvas .bar span {
+    animation: canvas-ingest 6s ease-in-out infinite;
+  }
+
+  .canvas .matrix span.hit {
+    animation: canvas-hit 6s ease-in-out infinite;
+    animation-delay: calc(1.8s + var(--d));
+  }
+
+  .canvas .trace li {
+    animation: canvas-trace 6s ease-out infinite;
+    animation-delay: calc(2.8s + var(--l) * 0.35s);
+  }
+
+  .canvas .cites span {
+    animation: canvas-cite 6s ease-out infinite;
+    animation-delay: 4.6s;
+  }
+}
+
+@keyframes canvas-travel {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 4;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  31%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes canvas-ingest {
+  0% {
+    width: 8%;
+  }
+  35%,
+  100% {
+    width: 100%;
+  }
+}
+@keyframes canvas-hit {
+  0%,
+  100% {
+    background: var(--line-strong);
+    box-shadow: none;
+  }
+  10%,
+  70% {
+    background: var(--accent);
+    box-shadow: 0 0 0 0.25em var(--accent-wash);
+  }
+}
+@keyframes canvas-trace {
+  0% {
+    opacity: 0.25;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+@keyframes canvas-cite {
+  0% {
+    opacity: 0.3;
+    transform: translateY(2px);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}

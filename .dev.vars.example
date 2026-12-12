@@ -1,0 +1,8 @@
+# Copy to .dev.vars (gitignored). Local Worker secrets only; never commit real values.
+# Leave keys empty to stay on mocks. Real providers also need ALLOW_REAL_PROVIDERS=1,
+# which stays off until the shared spend ceiling exists (A2).
+OPENAI_API_KEY=
+CARTESIA_API_KEY=
+CARTESIA_VOICE_ID=
+# Inert fake value for the secret-leak tests.
+STUDIO_CANARY_SECRET=canary-studio-7f3c9e2b-not-a-real-key

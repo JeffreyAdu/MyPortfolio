@@ -4,6 +4,8 @@ Status: **technical spike complete on mock providers. Real-provider measurements
 
 > The placeholder character is a throwaway measurement fixture. It will **not** be evolved into the production character. The production character's visual identity will be set separately, to a professional game-illustration standard. What carries forward is the **rig contract** (§2), which lets the artwork be replaced without code changes.
 
+> **Note, 2026-12-12.** Dated evidence, kept as written. Since then: the placeholder was withdrawn from every visible surface at Jeffrey's request; it survives only as the engine test fixture in `tests/fixtures/rive/`. The M1 screenshots were removed from the working tree and remain in git history (commit `face6a5`, `docs/studio/m1/*.png`). The tracked measurement summary moved to `docs/studio/m1/measurements/latest-mock-mock.json`. Paths below predate the Vinext migration; [a1/INVENTORY.md](a1/INVENTORY.md) maps every old path to its new home.
+
 ## 1. What was built
 
 | Piece | Where | Notes |

@@ -1,0 +1,37 @@
+/* Ported from the scoped <style> of src/components/mdx/Callout.astro.
+   Selectors are prefixed with .callout so they stay local without Astro's scoping. */
+.callout {
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-subtle);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-raised);
+}
+.callout.callout-decision {
+  border-left-color: var(--accent);
+}
+.callout.callout-tradeoff {
+  border-left-color: var(--signal);
+}
+.callout.callout-warning {
+  border-left-color: #c99400;
+}
+.callout .callout-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: 0.35rem;
+}
+.callout .callout-label span {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+.callout .callout-body p + p {
+  margin-top: 0.6em;
+}

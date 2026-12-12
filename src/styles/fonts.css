@@ -1,0 +1,120 @@
+/* Self-hosted fonts (SIL Open Font License), latin subset, with metric-matched
+ * fallbacks. Carried over byte-for-byte from the previous build; no runtime CDN. */
+@font-face{
+  font-family:Geist;
+  src:url("/fonts/geist-latin-italic.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight:300 700;
+  font-style:italic;
+}
+@font-face{
+  font-family:Geist;
+  src:url("/fonts/geist-latin-normal.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight:300 700;
+  font-style:normal;
+}
+@font-face{
+  font-family:"Geist fallback: Arial";
+  src:local("Arial");
+  font-display:swap;
+  font-weight:300 700;
+  font-style:italic;
+  size-adjust:103.1851%;
+  ascent-override:97.3978%;
+  descent-override:28.5894%;
+  line-gap-override:0%;
+}
+@font-face{
+  font-family:"Geist fallback: Arial";
+  src:local("Arial");
+  font-display:swap;
+  font-weight:300 700;
+  font-style:normal;
+  size-adjust:103.1851%;
+  ascent-override:97.3978%;
+  descent-override:28.5894%;
+  line-gap-override:0%;
+}:root{
+  --font-geist:Geist,"Geist fallback: Arial",ui-sans-serif,system-ui,sans-serif;
+}
+@font-face{
+  font-family:Newsreader;
+  src:url("/fonts/newsreader-latin-italic.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight:300 600;
+  font-style:italic;
+}
+@font-face{
+  font-family:Newsreader;
+  src:url("/fonts/newsreader-latin-normal.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight:300 600;
+  font-style:normal;
+}
+@font-face{
+  font-family:"Newsreader fallback: Times New Roman";
+  src:local("Times New Roman");
+  font-display:swap;
+  font-weight:300 600;
+  font-style:italic;
+  size-adjust:98.9538%;
+  ascent-override:74.2771%;
+  descent-override:26.7802%;
+  line-gap-override:0%;
+}
+@font-face{
+  font-family:"Newsreader fallback: Times New Roman";
+  src:local("Times New Roman");
+  font-display:swap;
+  font-weight:300 600;
+  font-style:normal;
+  size-adjust:98.9538%;
+  ascent-override:74.2771%;
+  descent-override:26.7802%;
+  line-gap-override:0%;
+}:root{
+  --font-newsreader:Newsreader,"Newsreader fallback: Times New Roman",Georgia,serif;
+}
+@font-face{
+  font-family:"Geist Mono";
+  src:url("/fonts/geist-mono-latin-italic.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight:400 600;
+  font-style:italic;
+}
+@font-face{
+  font-family:"Geist Mono";
+  src:url("/fonts/geist-mono-latin-normal.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight:400 600;
+  font-style:normal;
+}
+@font-face{
+  font-family:"Geist Mono fallback: Courier New";
+  src:local("Courier New");
+  font-display:swap;
+  font-weight:400 600;
+  font-style:italic;
+  size-adjust:99.9837%;
+  ascent-override:100.5164%;
+  descent-override:29.5048%;
+}
+@font-face{
+  font-family:"Geist Mono fallback: Courier New";
+  src:local("Courier New");
+  font-display:swap;
+  font-weight:400 600;
+  font-style:normal;
+  size-adjust:99.9837%;
+  ascent-override:100.5164%;
+  descent-override:29.5048%;
+}:root{
+  --font-geist-mono:"Geist Mono","Geist Mono fallback: Courier New",ui-monospace,SFMono-Regular,monospace;
+}

@@ -1,0 +1,139 @@
+{
+ "when": "2026-12-12T10:10:09.598Z",
+ "config": {
+  "llm": "mock:mock",
+  "tts": "mock",
+  "runs": 5,
+  "headless": true,
+  "base": "http://localhost:4173",
+  "browser": "chrome (installed)",
+  "platform": "win32"
+ },
+ "loadToRiveReadyMs": 2945,
+ "firstAudibleMs": {
+  "values": [
+   1148,
+   1115,
+   1157,
+   1080,
+   1099
+  ],
+  "p50": 1115.0639999284758
+ },
+ "clientOverheadMs": 125.50533333333442,
+ "server": {
+  "llmTtftMs": 357,
+  "firstSegmentMs": 779,
+  "ttsTtfbMs": 205,
+  "firstAudioMs": 982
+ },
+ "visemeWriteLagMs": {
+  "n": 1007,
+  "p50": 8.3,
+  "p95": 15.9,
+  "max": 22.9
+ },
+ "fpsWhileSpeaking": {
+  "n": 107,
+  "min": 58.47953216374269,
+  "p5": 60.02164714720744,
+  "p50": 60.15779092702169
+ },
+ "audio": {
+  "underruns": 0,
+  "interSegmentGapsMs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "segments": {
+  "accepted": 15,
+  "rejected": 0,
+  "dropped": []
+ },
+ "cancellation": {
+  "clientStopLatencyMs": 80.09999990463257,
+  "clientEventsAfterInterrupt": 0,
+  "serverAborted": true,
+  "serverEndedAfterAbortMs": 2,
+  "serverTtsCharsBilled": 141
+ },
+ "activity": {
+  "before": {
+   "sampler": false,
+   "rendering": true
+  },
+  "inactive": {
+   "sampler": false,
+   "rendering": false
+  },
+  "after": {
+   "sampler": false,
+   "rendering": true
+  },
+  "phaseAfterGoingInactiveMidTurn": "interrupted"
+ },
+ "usage": [
+  {
+   "type": "usage",
+   "turnId": "218f4404-80df-4ba9-be31-6bd2a2ffc0f7",
+   "inputTokens": 2753,
+   "cachedInputTokens": 0,
+   "outputTokens": 195,
+   "ttsChars": 322
+  },
+  {
+   "type": "usage",
+   "turnId": "4452ae0d-f68e-4a90-8f4e-21a563229cac",
+   "inputTokens": 2850,
+   "cachedInputTokens": 0,
+   "outputTokens": 172,
+   "ttsChars": 225
+  },
+  {
+   "type": "usage",
+   "turnId": "817ccbdb-1324-4b23-98e2-cbd67542dcb2",
+   "inputTokens": 2919,
+   "cachedInputTokens": 0,
+   "outputTokens": 187,
+   "ttsChars": 290
+  },
+  {
+   "type": "usage",
+   "turnId": "024bf624-4fb1-42ab-99f6-8fdb2092b931",
+   "inputTokens": 3004,
+   "cachedInputTokens": 0,
+   "outputTokens": 175,
+   "ttsChars": 252
+  },
+  {
+   "type": "usage",
+   "turnId": "b0256d04-5199-4467-8b9f-0c6e8c3c9258",
+   "inputTokens": 3079,
+   "cachedInputTokens": 0,
+   "outputTokens": 198,
+   "ttsChars": 325
+  }
+ ],
+ "resources": [
+  {
+   "name": "rive.DHAgflij.wasm",
+   "transfer": 2681398,
+   "decoded": 2681098
+  },
+  {
+   "name": "rig.riv",
+   "transfer": 6084,
+   "decoded": 5784
+  }
+ ],
+ "consoleErrors": []
+}

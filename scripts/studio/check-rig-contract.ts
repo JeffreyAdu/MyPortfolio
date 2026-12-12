@@ -2,7 +2,7 @@
  * Verifies that a Rive art project satisfies the rig contract, so a new
  * character can replace the placeholder without code changes.
  *
- *   node scripts/studio/check-rig-contract.ts [art/studio/placeholder]
+ *   node scripts/studio/check-rig-contract.ts [tests/fixtures/rive/placeholder]
  *
  * Uses `rive --data-dump` (offline; no publish quota). Exit 1 on any mismatch.
  */
@@ -10,9 +10,9 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, mkdtempSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { homedir, tmpdir } from "node:os";
-import { RIG_CONTRACT, RIG_CONTRACT_PLANNED, RIG_CONTRACT_VERSION } from "../../src/studio/render/rig-contract.ts";
+import { RIG_CONTRACT, RIG_CONTRACT_PLANNED, RIG_CONTRACT_VERSION } from "../../src/features/studio/animation/rig-contract.ts";
 
-const project = resolve(process.argv[2] ?? "art/studio/placeholder");
+const project = resolve(process.argv[2] ?? "tests/fixtures/rive/placeholder");
 const rive = process.env.RIVE_BIN ?? join(homedir(), ".rive", "bin", process.platform === "win32" ? "rive.exe" : "rive");
 const out = join(mkdtempSync(join(tmpdir(), "rig-")), "dump.json");
 execFileSync(rive, [".", "--verify"], { cwd: project, stdio: "inherit" });

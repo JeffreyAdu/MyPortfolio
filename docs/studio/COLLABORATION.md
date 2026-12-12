@@ -10,19 +10,19 @@ Three contributors work on this repository. The aim is that each one can work in
 | `src/content/projects/**`, `src/content/writing/**` | Jeffrey (production portfolio) | ChatGPT drafts by PR. **Claude does not edit these on the studio branch.** |
 | `docs/studio/**` | Shared. Each document records its author in git history. | ChatGPT reviews architecture and QA |
 | `evals/studio/cases/**`: eval prompts and expected behaviour | **ChatGPT** (QA) | Claude maintains the runner |
-| `src/studio/**`, `services/studio-api/**`, `scripts/studio/**`, `src/pages/studio-lab/**` | **Claude** | ChatGPT reviews |
+| `src/app/**`, `src/features/**`, `src/server/**`, `src/shared/**`, `scripts/**`, `tests/**` | **Claude** | ChatGPT reviews |
 | `art/studio/**` (exported parts, RML, `.rev`) | Jeffrey + ChatGPT (art), Claude (RML wiring) | One writer at a time. See ASSET_PIPELINE.md §4. |
-| Everything else (existing portfolio, `/ask`) | **Unchanged on `studio-dev`.** | |
+| Visual identity: character, world, typography and layout direction | **Jeffrey + ChatGPT** | Claude implements; visual quality is reviewed at every milestone, not at the end |
 
 ## Interfaces between content and code
 
-- Content is plain Markdown with validated front matter. Code reads it only through the `studio` content collection schema (`src/content.config.ts`) and the corpus builder (`scripts/studio/build-corpus.ts`). ChatGPT never needs to touch code to change what Jeffrey AI knows or how he sounds.
+- Content is plain Markdown with validated front matter. Code reads it only through the framework-neutral schema (`src/shared/contracts/content.ts`) and the corpus builder (`scripts/studio/build-corpus.ts`). ChatGPT never needs to touch code to change what Jeffrey AI knows or how he sounds.
 - **Approval is part of the data.** An entry reaches the model only when its front matter has `approvedBy: jeffrey` and an `approvedOn` date. Drafts can be merged without going live.
 - Stable ids: each entry's `id` becomes a `KnowledgeId` that citations and scene intents reference. **Renaming an id is a breaking change.** Note it in the PR.
 
 ## Branches and pull requests
 
-- `studio-dev` is the integration branch for the studio. It branches from `astro-redesign` and never touches `main`.
+- `studio-dev` is the integration branch for the studio. It branches from `astro-redesign` and never touches `main`. The Vinext migration lives on `app/vinext-migration` and merges into `studio-dev` only after review.
 - Work in short-lived branches off `studio-dev`, prefixed by contributor: `content/…` (ChatGPT), `app/…` (Claude), `art/…`. Open PRs into `studio-dev`.
 - A PR touches one ownership area where possible. Mixed PRs are split, with content and code in separate commits.
 - Reviews:

@@ -39,9 +39,9 @@ Constraints:
 
 ## 3. Runtime contract (view model `Jeffrey`)
 
-The application talks to the character **only** through this view model. No code touches node, bone or animation names. The contract is code: [`src/studio/render/rig-contract.ts`](../../src/studio/render/rig-contract.ts). `node scripts/studio/check-rig-contract.ts <art project>` checks a rig against it, and fails on any missing or renamed required property or enum value.
+The application talks to the character **only** through this view model. No code touches node, bone or animation names. The contract is code: [`src/features/studio/animation/rig-contract.ts`](../../src/features/studio/animation/rig-contract.ts). `yarn studio:rig [<art project>]` checks a rig against it, and fails on any missing or renamed required property or enum value.
 
-The M1 placeholder and the production character must both pass the check. That is what makes the artwork replaceable without code changes ([M1_REPORT.md](M1_REPORT.md) §2).
+The test fixture rig and the production character must both pass the check. That is what makes the artwork replaceable without code changes ([M1_REPORT.md](M1_REPORT.md) §2). *(2026-12-12: the M1 geometric placeholder was withdrawn from every visible surface at Jeffrey's request. It survives only as the engine test fixture in `tests/fixtures/rive/` and never ships.)*
 
 ### 3.1 v1 (required, enforced)
 
@@ -134,7 +134,7 @@ Cartesia phoneme timestamps use IPA ([TECHNICAL_RESEARCH](TECHNICAL_RESEARCH.md)
 
 `*` Diphthongs split at their midpoint into their two component shapes. Stress marks (ˈ ˌ) and length marks are ignored.
 
-**The map is data** (`src/studio/animation/visemes.ts`), not hard-coded in the rig. It is unit-tested against the phoneme inventory documented by Cartesia.
+**The map is data** (`src/features/studio/animation/visemes.ts`), not hard-coded in the rig. It is unit-tested against the phoneme inventory documented by Cartesia.
 
 ### Lip-sync scheduling rules
 
@@ -160,7 +160,8 @@ art/studio/character/
                               (diffable; state machine and view model edits happen here)
   REFERENCES.md               which approved photos were used (no photos in repo)
   CHANGELOG.md                contract changes and art revisions
-public/studio/riv/jeffrey.riv signed runtime export (built output, committed or produced in CI)
+jeffrey.riv                 runtime export, imported by src/features/studio/rig.ts
+                              (APPROVED_RIG_URL) once Jeffrey approves the artwork
 ```
 
 **Ownership protocol.** There is no merge between Editor and RML, and `rive pull` overwrites the local files. Only one side may be "checked out" at a time:

@@ -32,7 +32,10 @@
                 <Node name="band_floor" id="0:45"/>
                 <Node name="band_back" id="0:46"/>
                 <Node name="band_far" id="0:47"/>
-                <Node name="band_exterior" id="0:48"/>
+                <Node name="band_exterior" id="0:48">
+                    <!-- Assets: x, y = box / 2, scale 0.5 (assets are master px). The day state is added when delivered. -->
+                    <Image originX="0" originY="0" scaleX="0.5" scaleY="0.5" assetId="0:61" name="ext_city_view__evening" id="0:100"/>
+                </Node>
 
                 <Node name="anchors" id="0:50">
                     <Node x="643" y="629.5" name="anchor_chair_seat"/>
@@ -69,6 +72,7 @@
     </Artboard>
 
     <ImageAsset file="../reference/workstation-concept.png" name="workstation_concept_reference" id="0:60"/>
+    <ImageAsset file="../assets/ext_city_view__evening.png" name="ext_city_view__evening" id="0:61"/>
 
     <DataEnumCustom name="TimeOfDay" id="0:310">
         <DataEnumValue key="evening" value="Evening" id="0:311"/>

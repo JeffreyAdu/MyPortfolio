@@ -1,0 +1,82 @@
+{
+  "asset": "ext_city_view",
+  "state": "evening",
+  "name": "ext_city_view__evening",
+  "date": "2026-12-12",
+  "box": [
+    0,
+    0,
+    1745,
+    1061
+  ],
+  "source": {
+    "file": "ext_city_view__evening.png",
+    "sha256": "c31edebdd12b1314c17e5dddb46dece5cc747ee7acdfe7159590388bb8f95331",
+    "format": "PNG",
+    "mode": "RGB",
+    "size": [
+      1562,
+      1007
+    ]
+  },
+  "checks": [
+    {
+      "check": "format",
+      "status": "pass",
+      "detail": "PNG"
+    },
+    {
+      "check": "colour_profile",
+      "status": "pass",
+      "detail": "untagged, treated as sRGB"
+    },
+    {
+      "check": "bit_depth",
+      "status": "pass",
+      "detail": "RGB, 8-bit"
+    },
+    {
+      "check": "transparency",
+      "status": "pass",
+      "detail": "opaque"
+    },
+    {
+      "check": "size",
+      "status": "warn",
+      "detail": "1562x1007, not 1745x1061: conformed by scaling x1.206 and cropping to source px [113, 0, 1446, 879]; 17% below the target density; re-export at the exact size"
+    },
+    {
+      "check": "alignment",
+      "status": "warn",
+      "detail": "correlation 0.54 with the reference crop; best fit is -32, +15 master px, scale x0.960 (partly hidden in the reference, so a lower score is expected)"
+    }
+  ],
+  "transform": {
+    "scale": 1.2065,
+    "crop": [
+      113,
+      0,
+      1446,
+      879
+    ],
+    "method": "cover x1.08, crop by reference match (correlation 0.51)"
+  },
+  "alignment": {
+    "ncc": 0.537,
+    "scale": 0.96,
+    "offsetPx": [
+      -32,
+      15
+    ],
+    "note": "offsetPx moves the asset onto the reference; resolution about 9 master px"
+  },
+  "output": {
+    "file": "assets/ext_city_view__evening.png",
+    "size": [
+      1745,
+      1061
+    ],
+    "sha256": "51ae11678f997a0671620b97a64af35bf1314529f0a4f5cfd11802cb5bcbc4ac"
+  },
+  "verdict": "accepted_with_warnings"
+}

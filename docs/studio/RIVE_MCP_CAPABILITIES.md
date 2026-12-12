@@ -2,7 +2,10 @@
 
 Date: 2026-12-12. Server: Rive Desktop MCP (`rive` 0.9.1088, 42 tools), connected to Claude Code in this session. Earlier read-only enumeration: [a0/RIVE_DESKTOP_MCP.md](a0/RIVE_DESKTOP_MCP.md).
 
-**Status.** The tool surface below is confirmed from the live server's schemas. The hands-on experiments in §3 have **not run yet**: no file is open in Rive Desktop (`session_info` returns no tabs), and no MCP tool can create or open a file. They run as soon as Jeffrey opens an empty, dedicated file (see §5). Nothing has been written to any Rive file.
+**Status.** All nine experiments have run (§3). They ran in an isolated file, "Untitled" (file 2792365), in the project **"Jeffrey Studio — capability lab"** (project 2097454). Jeffrey created that project for this purpose, and it is the only project in `allowedProjects`.
+- Before the first write, `getCurrentFile` and `session_info` confirmed that the open file is in the lab project.
+- No Learnly file and no earlier Jeffrey file was opened.
+- Everything in the lab file is abstract test geometry: rectangles, bars, a dot. There is no character and nothing ships from it.
 
 ## 1. How Claude drives the editor
 
@@ -12,53 +15,74 @@ The MCP is a structured API into the open document, not screen control. Claude c
 - run the state machine headlessly;
 - render artboards to PNG with `capture_artboard`, which is how it inspects its own work visually.
 
-Computer use (desktop screen control) is not available in this VS Code session.
+Computer use (desktop screen control) is not available in this VS Code session. The local Rive CLI (`~/.rive/bin/rive.exe`, signed in) complements the MCP. It turns RML into `.riv` and `.rev` files and renders frames headlessly; see E4 and E9.
 
-## 2. Requirement by requirement (from the tool schemas)
+## 2. Requirement by requirement
 
-| Requirement | MCP support | Tools | Limits found |
+| Requirement | Verdict | Tools | Limits confirmed |
 |---|---|---|---|
-| Manipulate the editor directly | **Yes, structurally.** Create, rename, resize and arrange artboards; create groups, shapes and layouts; set any property by key; reparent, reorder, duplicate, delete; select; undo. | `open_file_editor`, `group_editor`, `path_editor`, `layout_editor`, `set_property_values`, `query_property_keys`, `reparent_objects`, `reorder_objects`, `duplicate_objects`, `delete_objects`, `select_objects` | Acts only on the open file. Cannot open, create or switch files. Meshes and N-slicers cannot be duplicated. |
-| Import sophisticated artwork | **Yes.** PNG, JPEG, WebP, SVG, fonts and audio up to 10 MB each. An SVG becomes an editable shape hierarchy; an image becomes an Image shape. A whole `.rev` (up to 100 MB) can be imported into an empty open file or created as a new file in the open file's project. | `upload_asset`, `assets_tool` (`addImageInstance`, `addSvgInstance`, `addImagesAsSolo`), `upload_rev` | One asset per call. Placing an asset is a separate step. |
-| Skeletal structures, bone hierarchies | **Yes.** Root bones and chains in one call, by length and rotation or by head and tail points. | `create_bones` | Moving existing bones is done through `set_property_values`. |
-| Bind meshes, configure deformation | **Yes.** Generate a traced mesh from an image (detail 0–1, subdivisions 0–4), bind bones to image meshes or vector paths, auto-weight (blend 0–1, up to 4 influences), inspect weights. | `mesh_rigging_tool` | **No per-vertex weight painting.** Fine weight correction is Editor work. |
-| Inverse kinematics | **Not available through the MCP.** No tool creates constraints: IK, Follow Path, translation, distance or transform. | none | Route 1: add constraints in the Editor UI. Route 2: author them in RML (the M1 rig already used two-bone and look-at IK) and bring them in as a `.rev` through `upload_rev`. Route 2 is to be verified (E4). |
-| Timelines and keyframes | **Yes.** Create timelines; add, change and delete keys with hold, linear, cubic, overshoot or elastic interpolation; reverse and distribute keys. | `animation_editor` | Keys are written per property key, so animators' curve polish is still Editor work. |
-| State machines and data binding | **Yes.** State machines, layers, states, transitions, conditions on view-model properties, listeners (pointer, keyboard, view model). View models, enums, instances, binds, converters (formula, range map). Headless simulation verifies a machine actually runs. | `animation_editor` (incl. `simulateStateMachine`), `viewmodel_editor`, `create_listeners`, `property_group_editor` | Converters cannot be deleted through the MCP. |
-| Multiple artboards, environmental assets | **Yes.** Create many artboards; nest an artboard as a component (Node, Leaf or Layout mode) or as a data-driven component list; manage the asset library. | `open_file_editor`, `component_editor`, `assets_tool`, `list_artboards` | A draw-order rule cannot cross a component boundary ([Rive docs](https://rive.app/docs/editor/fundamentals/components.md)). |
-| Scripting (Luau, WGSL) | **Yes.** Create, edit, compile and test scripts; place node, layout and transition scripts. | `manage_scripts`, `text_editor`, `get_scripts`, `recompile_all_scripts`, `script_diagnostics`, `run_tests`, `get_scripting_reference` | Rive does not document how mature scripting is in the web runtime. Production code paths should not depend on it until a test confirms it. |
-| Verification | **Yes.** Render artboards to PNG, validate structure, read the console, export `.riv` or `.rev` to disk. | `capture_artboard`, `validate_structure`, `read_console`, `export_file` | A `.rev` backup export may be refused on the current plan. `.riv` export works on all plans. |
+| Manipulate the editor directly | **Yes, structurally** (E1, E8). Create, rename, resize and arrange artboards; groups, shapes, layouts; set any property by key; reparent, reorder, duplicate, delete. | `open_file_editor`, `group_editor`, `path_editor`, `set_property_values`, `reorder_objects`, `duplicate_objects`, `rename_objects` | Acts only on the open file. It cannot open, create or switch files. `group_editor` ignores x/y on creation, so position is set by property key afterwards. |
+| Import sophisticated artwork | **Yes, with rules** (E2). WebP imports exactly. SVG becomes an editable shape hierarchy. | `upload_asset`, `assets_tool` | SVG CSS `<style>` classes are dropped: fills fall back to black. `<text>` becomes Rive text that needs a font. **Source SVG must use inline fills and outlined text.** Uploaded assets default to `includeInExport: false` (referenced or hosted), which suits the referenced-asset plan. |
+| Skeletal structures, bone hierarchies | **Yes** (E3). | `create_bones` | Bind by object id, not by name. |
+| Bind meshes, configure deformation | **Yes** (E3). Auto-weighting a path to a 3-bone chain gave a smooth bend. | `mesh_rigging_tool` | **No per-vertex weight painting.** Fine weights are Editor work, or RML. |
+| Inverse kinematics | **Yes, but not through the MCP** (E4). The MCP cannot create any constraint. The RML route works: write the constraint in RML, verify and render it with the CLI, write a `.rev`, then `upload_rev` it as a new file in the lab project. | Rive CLI + `upload_rev` | Imported via `.rev`, so the result is a new file, not a merge into an existing one. Constraint tuning in an open file is Editor work. |
+| Timelines and keyframes | **Yes** (E5). Cubic and elastic keys; the state machine plays them. | `animation_editor` | Curve polish is still Editor work. |
+| State machines and data binding | **Yes** (E6, E9). Conditions on view-model properties; binds to transform, scale and opacity. Verified at runtime in a browser. | `animation_editor`, `viewmodel_editor` | `simulateStateMachine` did **not** take a boolean's return transition (true → false), but the web runtime did. Use the simulator for a first check and the runtime harness for the verdict. The design view shows authored values, not bound ones. A scale bind gets an automatic ×0.01 converter, so zoom is a percentage. |
+| Occlusion and depth | **Yes, with a pattern** (E7). Static order via `reorder_objects`. Dynamic order uses a bound-opacity "front copy" of the occluder. | `reorder_objects`, `duplicate_objects`, binds | The MCP cannot create draw-order rules. Rules also cannot cross a component boundary ([Rive docs](https://rive.app/docs/editor/fundamentals/components.md)). |
+| Multiple artboards, environmental assets | **Yes** (E1, E8). A nested artboard component renders inside the environment's camera group. | `component_editor`, `list_artboards` | See the export defect below. |
+| Verification | **Yes.** `capture_artboard`, `validate_structure`, `.riv` and `.rev` export. `.rev` export worked on this plan. | `capture_artboard`, `export_file` | **Defect found:** the editor's `.riv` export left out the `Env` artboard (the one with the view model, binds and nested component) while including `Rig` and `Prop`. Toggling `includeInExport` made no difference, and `validate_structure` reports the file as valid. The same document exported as `.rev` and built with the CLI includes `Env` and works. |
 
-## 3. Experiments (pending an open file)
+## 3. Experiment results (2026-12-12)
 
-Each experiment uses abstract test geometry: rectangles, a segmented bar, a test image. It is **not** a character, and nothing from it ships. The file is used only for these tests.
-
-| # | Confirms | Method | Pass when |
+| # | Confirms | Result | Evidence |
 |---|---|---|---|
-| E1 | Direct manipulation, multiple artboards | Create `Env` (1920×1080) and `Prop` artboards; arrange, rename, resize; undo | `list_artboards` and a capture match |
-| E2 | Importing artwork | Upload a layered SVG (an existing project asset) and a WebP image; instantiate both | Captured output matches the source, and SVG layers stay editable |
-| E3 | Bones, mesh, deformation | 3-bone chain on a bar path and on a meshed image; auto-weight; key a bend | Capture at rest and bent shows a smooth deformation; `querySkin` shows weights |
-| E4 | IK (RML route) | Build a small RML rig with an IK constraint using the Rive CLI, upload it as a new file with `upload_rev`, key the target | IK solves in a capture and survives the round trip |
-| E5 | Timelines | Key position, rotation and opacity with cubic and elastic interpolation | `queryKeyFrames` and captures at key times |
-| E6 | State machine, data binding | View model `Scene {cameraX, cameraY, zoom, area: enum}`; bind a camera group's transform; transitions on `area` | `simulateStateMachine` reaches every state; captures differ as bound |
-| E7 | Occlusion | Draw-order rules ("above" or "below" a furniture shape), switched by a bound enum | A test marker renders behind, then in front of, the same object |
-| E8 | Environment composition | Nest `Prop` as a component in `Env`; feathered shadow; additive light overlay | Captures show nesting, shadow and light at 1x and 2x |
-| E9 | Runtime round trip | Export `.riv`; load it through the app's Rive adapter in the test harness only; drive the bound camera from JS | The page renders it, and the binding report lists the properties |
+| E1 | Direct manipulation, multiple artboards | **Pass.** `Env` 1920×1080, `Prop` 400×400 (component), `Rig` 800×600. | `list_artboards`, captures |
+| E2 | Importing artwork | **Pass, with rules.** The WebP (512×256) placed as an Image. `public/favicon.svg` imported as an editable Node tree (2 rectangles + text), but lost its class-based fills and system font. | capture of `Prop`, hierarchy |
+| E3 | Bones, mesh, deformation | **Pass.** 18-vertex bar path, 3-bone chain, auto-weighted. A 30°/35° bend deformed smoothly. | `querySkin`, captures at rest and bent |
+| E4 | IK (RML route) | **Pass.** Two-bone chain with `IKConstraint parentBoneCount=1` and a keyed target. CLI frames at 1 and 60 show the chain reaching the target. `.rev` uploaded as new lab file 2792370. | CLI screenshots, `upload_rev` result |
+| E5 | Timelines | **Pass.** Rotation keys with cubic and elastic interpolation. The state machine enters the `Bend` state. | `simulateStateMachine` |
+| E6 | State machine, data binding | **Pass.** View model `Scene` with cameraX, cameraY, zoom, occluderFront, lampOn, walk, area (enum) and depth (enum). The camera group's x/y/scale and the occluder's opacity are bound. `Glow off ⇄ Glow on` follows `lampOn`. | simulator (driven run vs undriven run), runtime harness |
+| E7 | Occlusion | **Pass (pattern).** The marker renders behind and in front of the same occluder, by static order and by the bound front copy. | captures, runtime shots 03/04 |
+| E8 | Environment composition | **Pass.** Depth bands, a feathered contact shadow, a feathered glow, and `Prop` nested as a component inside the camera group. | captures |
+| E9 | Runtime round trip | **Pass via the CLI build; editor `.riv` export defective (§2).** In headless Chrome with `@rive-app/webgl2` 2.59.0 and the wasm served locally, `autoBind` exposed the view model, and JS writes changed the render. | below |
+
+E9 detail: the scene was loaded once, and each property was written from JS. All screenshots are local only (scratchpad).
+
+| Write | Effect |
+|---|---|
+| zoom 160 | scales the whole view |
+| cameraX 1300 | pans it |
+| occluderFront 100 → 0 | the marker goes behind, then in front (1,497 px change, localized) |
+| lampOn true | glow on |
+| lampOn false | glow off |
+
+No external requests were made.
+
+Findings that change how we author:
+
+- **Camera sign.** Binding cameraX to the group's x moves the world *with* the value. A camera that pans right needs the inverse: a converter or an authored "world offset" property. Fixed shots avoid the question.
+- **Runtime names.** In this build, state and animation names reached the runtime as empty strings (`onStateChange` reported `""`). The app must not depend on state names. It reads view-model values and events, which is what the rig contract already does.
+- **Export path.** Until the editor's export defect is understood, the release path is: editor → `.rev` → `rive create --from-rev` → CLI build → `yarn studio:rig` → runtime harness. That route is scriptable and was the one that worked.
 
 ## 4. Recommended asset production workflow
 
 1. **Art direction (Jeffrey and ChatGPT).** Style frames, environment composition, character design. Nothing below starts on an area until its frames are approved.
-2. **Painted and drawn parts (artist).** Separated layers for each depth band (back wall, furniture, foreground occluders) and each character part, following ASSET_PIPELINE.md naming. Raster as WebP at 1x/2x display size; vector where shapes must stay crisp when zoomed.
+2. **Painted and drawn parts (artist).** Separated layers for each depth band (back wall, furniture, foreground occluders) and each character part, following ASSET_PIPELINE.md naming.
+   - Raster as WebP at 1x/2x display size.
+   - Vector as SVG with **inline fills and outlined text** (E2).
 3. **Assembly (Claude, through the MCP).**
    - import the parts;
    - build artboards, depth groups, components, bones and meshes, with auto-weights as a starting point;
    - build view models, state machines and listeners;
    - check every step with `capture_artboard`, then review the captures at desktop and phone framings before anything is shown.
-4. **Constraints.** IK and Follow Path are added in the Editor, or in RML through `.rev` if E4 passes.
+4. **Constraints.** IK and Follow Path go in through RML and the CLI as a `.rev` (E4), or in the Editor.
 5. **Polish (Jeffrey, or a contracted animator, in the Editor).** Per-vertex weights, acting, curve polish. The MCP covers structure; craft stays human.
-6. **Contract check.** `yarn studio:rig` against the exported file. `APPROVED_RIG_URL` changes only after Jeffrey approves the captures.
+6. **Build and verify.** Export `.rev`, then build with the CLI, run `yarn studio:rig`, then run the headless runtime harness that drives the view model and captures frames (E9). `APPROVED_RIG_URL` changes only after Jeffrey approves the captures.
 7. **Single writer.** One side edits a file at a time (ASSET_PIPELINE.md §4). The Learnly files and earlier Jeffrey files listed in `art/studio/rive-sync.config.json` are never opened for editing.
 
-## 5. What Jeffrey needs to do
+## 5. Open items
 
-Open Rive Desktop and create one new, empty file named **`Jeffrey Studio — capability lab`**. Put it in a new project, not the Learnly one, and leave it as the active tab. Then add that project's id to `allowedProjects` in `art/studio/rive-sync.config.json`. Before writing anything, Claude checks the open file with `getCurrentFile`, and stops if it is not this file.
+- **Editor `.riv` export omits `Env`.** It is reproducible in lab file 2792365. Next step: bisect `Env` (remove the nested component, then the binds) in a copy, then report it to Rive with the file id. Not blocking, because the CLI route works.
+- **Simulator boolean return transition.** The simulator does not take it; the runtime does. Not blocking.
+- **Web runtime version.** The app pins `@rive-app/webgl2` 2.59.0. Recheck once the editor export is fixed.
+- **Lab files.** 2792365 (MCP experiments) and 2792370 (IK) stay in the lab project as reference and never ship.
